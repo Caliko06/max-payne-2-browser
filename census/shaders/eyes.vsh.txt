@@ -1,0 +1,139 @@
+# eyes.vsh  (vs.1.1)
+source: MP2_Init.ras d4 + MP2_Data.ras d299, 1879 B
+driver creation: e2_d3d8_driver_mfc.dll 0x10003ee7 CreateVertexShader(usage 0x10 software) and 0x10003f43 CreateVertexShader(usage 0, hardware), after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: KF2MFC 0x10006cba (shaders.txt [Eyes])
+for: eye shading, same layout as skin.vsh plus uv offset c16
+gate: same as skin.vsh
+opcodes: add dp3 dp4 m4x4 max mov mul rcp rsq sub
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): decoded
+tokens (115 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  fffe0101 00000014 c00f0000 90e40000 a0e40000 00000002 e00f0000 90e40002
+  a0e40010 00000001 e00f0001 90e40001 00000003 800f0000 a0e40004 90e40000
+  00000008 80080000 80e40000 80e40000 00000007 80080000 80ff0000 00000005
+  80070000 80e40000 80ff0000 00000002 800f0000 a0e4000f 80e40000 00000008
+  80080000 80e40000 80e40000 00000007 80080000 80ff0000 00000005 e0070002
+  80e40000 80ff0000 00000008 800f0000 90e40001 a0e40005 0000000b 800f0000
+  80e40000 a0ff0005 00000005 800f0000 80e40000 a0e40007 00000002 d00f0000
+  80e40000 a0e40006 00000009 80010000 90e40000 a0e4000a 00000003 80010000
+  a000000b 80000000 00000005 c00f0001 80000000 a055000b 00000003 800f0000
+  a0e4000c 90e40000 00000001 80010002 90ff0000 00000008 80040002 80e40000
+  80e40000 00000007 80020004 80aa0002 00000006 80020002 80550004 00000008
+  80010003 80e40002 a0e4000e 00000006 80010003 80000003 00000005 80070000
+  80e40000 80550004 00000008 800f0001 80e40000 90e40001 00000005 800f0001
+  80e40001 80000003 0000000b 800f0001 80e40001 a0ff0005 00000005 d00f0001
+  80e40001 a0e4000d 0000ffff
+MP1 sm1.c disassembly of these tokens:
+    vs_1_1
+    m4x4 oPos, v0, c0
+    add oT0, v2, c16
+    mov oT1, v1
+    sub r0, c4, v0
+    dp3 r0.w, r0, r0
+    rsq r0.w, r0.wwww
+    mul r0.xyz, r0, r0.wwww
+    add r0, c15, r0
+    dp3 r0.w, r0, r0
+    rsq r0.w, r0.wwww
+    mul oT2.xyz, r0, r0.wwww
+    dp3 r0, v1, c5
+    max r0, r0, c5.wwww
+    mul r0, r0, c7
+    add oD0, r0, c6
+    dp4 r0.x, v0, c10
+    sub r0.x, c11.xxxx, r0.xxxx
+    mul oFog, r0.xxxx, c11.yyyy
+    sub r0, c12, v0
+    mov r2.x, v0.wwww
+    dp3 r2.z, r0, r0
+    rsq r4.y, r2.zzzz
+    rcp r2.y, r4.yyyy
+    dp3 r3.x, r2, c14
+    rcp r3.x, r3.xxxx
+    mul r0.xyz, r0, r4.yyyy
+    dp3 r1, r0, v1
+    mul r1, r1, r3.xxxx
+    max r1, r1, c5.wwww
+    mul oD1, r1, c13
+  sm1_wgsl output: 4807 bytes (not validated by a WGSL compiler)
+--- source ---
+vs.1.1
+
+;dcl_position0	v0
+;dcl_normal0		v1
+;dcl_texcoord0	v2
+
+; c0-c3		= local to view + projection
+; c4		= cam pos in object space
+; c5		= L dir in object space
+; c5.w		= 0
+; c6		= light color graze
+; c7		= delta light color (light color - light color graze)
+; c8-c10	= object to camera matrix for fogging
+; c11.x		= fog_end
+; c11.y		= 1 / ( fog_end - fog_start )
+; c12		= point light pos in object space
+; c13		= point light color
+; c14		= point light attenuation
+; c15		= L dir for eye specular
+; c16		= uv offset for eye shader
+;
+; out:
+; oT0	= uv
+; oT1	= N
+; oT2	= H
+; oT3	= world space N
+; oD0	= light color
+
+	m4x4	oPos, v0, c0
+;	mov		oT0, v2
+	add		oT0, v2, c16
+	mov		oT1, v1
+
+	; calc V
+	sub		r0, c4, v0			; cam pos - vertex pos
+	dp3		r0.w, r0, r0			; normalize V
+	rsq		r0.w, r0.w
+	mul		r0.xyz, r0, r0.w
+		
+	; calc H = ( L + V ) / 2
+	add		r0, c15, r0	
+	dp3		r0.w, r0, r0		; normalize H
+	rsq		r0.w, r0.w
+	mul		oT2.xyz, r0, r0.w
+	
+	; calc light color
+	dp3		r0, v1, c5			; N.L
+	max		r0, r0, c5.w
+	mul		r0, r0, c7
+	add		oD0, r0, c6
+
+	; calculate vertex fog
+	dp4		r0.x, v0, c10
+	sub		r0.x, c11.x, r0.x
+	mul		oFog, r0.x, c11.y
+
+	; point light - with attenuation
+
+	sub		r0, c12, v0			; light pos - vertex pos
+	mov		r2.x, v0.w			; r2.x = 1.0
+	dp3		r2.z, r0, r0		; r2.z = d^2
+	rsq		r4.y, r2.z			; r4.y = 1.0 / d
+	rcp		r2.y, r4.y			; r2.y = d
+	dp3		r3.x, r2, c14 
+	rcp		r3.x, r3.x			; r3.x = attenuation factor
+	mul		r0.xyz, r0, r4.y	; r0 = normalized L
+	dp3		r1, r0, v1			; N.L
+	mul		r1, r1, r3.x		; attenuate
+	max		r1, r1, c5.w		; clamp > 0
+	mul		oD1, r1, c13		; modulate with light color
+
+/*
+	; point light - no attenuation
+	sub		r0, c12, v0			; light pos - vertex pos
+	dp3		r0.w, r0, r0
+	rsq		r0.w, r0.w
+	mul		r0.xyz, r0, r0.w	; normalized L
+	dp3		r1, r0, v1
+	max		r1, r1, c5.w
+	mul		oD1, r1, c13
+*/

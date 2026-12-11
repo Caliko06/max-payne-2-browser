@@ -1,0 +1,70 @@
+# function	module	seed	unicorn stop	lifted stop	class (difftest_full run 8 cases, 2026-12-08)
+0x1000b270	rlmfc.dll	call	mem 100000a8	return address changed	random_target: random input overflows a 0x100-byte stack buffer, the smashed return lands in the image header
+0x1084a65f	e2_d3d8_driver_mfc.dll	call	mem 1085e65d	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x10c26f10	x_shareddbmfc.dll	call	ret	ret	reference: QEMU 5 keeps an sNaN on fld m32/m64; the SDM (and the lift) quiets it
+0x11673860	x_physicalsimulationmfc.dll	call	mem 12c2a3a3	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x11a01180	x_modesmfc.dll	call	import e001b080	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x12217970	kf2mfc.dll	call	mem 1303fa3b	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x1240f614	psyslibmfc.dll	call	fault	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x12c06144	mfc71.dll	data	mem 12c06145	mem 12c06145	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c0810c	mfc71.dll	data	mem 12c08122	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c086f0	mfc71.dll	data	jump d6d351dd	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c08830	mfc71.dll	data	jump 83fa9b00	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c0b100	mfc71.dll	data	mem 12c0b103	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c0b158	mfc71.dll	data	mem 12c0b15b	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c18c40	mfc71.dll	data	mem 12c18c43	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c18c54	mfc71.dll	data	invalid	fault	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c18cd8	mfc71.dll	data	mem 12c18cdb	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c18d38	mfc71.dll	data	invalid	fault	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c1aa40	mfc71.dll	call	import fbc1aa56	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c1ab28	mfc71.dll	call	import fbc1ab3e	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c248d4	mfc71.dll	data	jump 29d50bfb	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c286c0	mfc71.dll	data	mem 12c286d1	mem 12c286d1	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2a284	mfc71.dll	data	mem 12c2a28a	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2a5ec	mfc71.dll	data	mem 12c2a5ec	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2b1fc	mfc71.dll	data	mem 12c2b200	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2cdec	mfc71.dll	data	fault	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2e9e8	mfc71.dll	data	jump 7e5afcbc	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2ec8c	mfc71.dll	data	mem 12c2ec8e	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2f03c	mfc71.dll	data	ret	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2f0e8	mfc71.dll	data	ret	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c2f9b4	mfc71.dll	data	fault	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c34cf0	mfc71.dll	data	mem 12c34cf0	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c37a04	mfc71.dll	data	mem 12c37a07	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c37d54	mfc71.dll	data	jump 8ef79024	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c40a40	mfc71.dll	data	jump a9b	fault	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c421f8	mfc71.dll	data	jump 224b	fault	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c42264	mfc71.dll	data	mem 12c42268	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c422c0	mfc71.dll	data	mem 12c422f0	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c422ec	mfc71.dll	data	mem 12c422f0	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c4255c	mfc71.dll	data	mem 12c42563	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c4257c	mfc71.dll	data	mem 12c42580	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c4258c	mfc71.dll	data	mem 12c42590	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c425cc	mfc71.dll	data	mem 12c425e2	mem 12c425e2	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c45dd0	mfc71.dll	data	fault	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c45f24	mfc71.dll	data	mem 12c45f29	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c465c8	mfc71.dll	data	mem 12c465c8	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c47368	mfc71.dll	data	mem 12c4736b	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c473e0	mfc71.dll	data	fault	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c47e58	mfc71.dll	data	mem 12c47e5d	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c4a57d	mfc71.dll	call	jump 4082ba17	jump 12046d0c	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x12c5c68c	mfc71.dll	data	mem 12c5c698	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c5c71e	mfc71.dll	data	mem 12cfea5a	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x12c6e2d8	mfc71.dll	data	jump e333	import e001b090	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12c92064	mfc71.dll	data	ret	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x12cac6e8	mfc71.dll	data	jump c7fb17e1	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12cc6712	mfc71.dll	data	mem 12c38b47	no lifted function	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12cd5924	mfc71.dll	data	fault	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12cd7220	mfc71.dll	data	mem 12cd7227	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12cd7284	mfc71.dll	data	mem 12cd728b	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x12e333a4	msvcr71.dll	call	ret	ret	limit: msvcr71 sets PC=64 (fcw 0x133f); the lift models x87 in double, 1 ulp off
+0x12e3361f	msvcr71.dll	call	ret	ret	limit: msvcr71 sets PC=64 (fcw 0x133f); the lift models x87 in double, 1 ulp off
+0x130077bb	msvcp71.dll	call	ret	ret	reference: QEMU 5 keeps an sNaN on fld m32/m64; the SDM (and the lift) quiets it
+0x130077de	msvcp71.dll	call	ret	ret	reference: QEMU 5 keeps an sNaN on fld m32/m64; the SDM (and the lift) quiets it
+0x13007801	msvcp71.dll	call	ret	ret	reference: QEMU 5 keeps an sNaN on fld m32/m64; the SDM (and the lift) quiets it
+0x4791e0	maxpayne2.exe	data	mem 12c38606	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x47a680	maxpayne2.exe	call	ret	ret	reference: QEMU 5 keeps an sNaN on fld m32/m64; the SDM (and the lift) quiets it
+0x490202	maxpayne2.exe	data	jump 881b08db	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x4d31ac	maxpayne2.exe	data	mem 1180703f	no lifted function	random_target: an indirect call/jump on random data reaches mid-instruction bytes no image references (harness now skips)
+0x4d4554	maxpayne2.exe	data	mem 4d4557	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps
+0x4dff11	maxpayne2.exe	data	mem 4a5d3f	invalid	junk: not a function start (data-seed or mid-data); Unicorn executes encodings that #UD on hardware (8F /7, LOCK on non-RMW, FF /7, C4/C5 reg) or random jumps

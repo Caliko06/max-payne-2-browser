@@ -1,0 +1,11 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /game/
+Disallow: /img/
+Disallow: /out/
+Disallow: /packs/
+Disallow: /snap/
+Disallow: /movies/
+
+Sitemap: https://maxpayne2.cc/sitemap.xml

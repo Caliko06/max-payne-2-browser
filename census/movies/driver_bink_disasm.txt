@@ -1,0 +1,394 @@
+100241c0  mov dword ptr [esp + 8], edx
+100241c4  cdq 
+100241c5  mov ecx, 0x3e8
+100241ca  idiv ecx
+100241cc  mov dword ptr [0x1007e47c], edx
+100241d2  pop esi
+100241d3  add esp, 0x10
+100241d6  ret 4
+100241d9  int3 
+100241da  int3 
+100241db  int3 
+100241dc  int3 
+100241dd  int3 
+100241de  int3 
+100241df  int3 
+100241e0  mov dword ptr [0x1007e4a4], 1
+100241ea  mov dword ptr [0x1007e4a8], 2
+100241f4  mov dword ptr [0x1007e484], 3
+100241fe  mov dword ptr [0x1007e49c], 4
+10024208  mov dword ptr [0x1007e488], 5
+10024212  mov dword ptr [0x1007e4a0], 6
+1002421c  mov dword ptr [0x1007e48c], 9
+10024226  mov dword ptr [0x1007e490], 0xa
+10024230  mov dword ptr [0x1007e494], 8
+1002423a  mov dword ptr [0x1007e498], 7
+10024244  ret 
+10024245  int3 
+10024246  int3 
+10024247  int3 
+10024248  int3 
+10024249  int3 
+1002424a  int3 
+1002424b  int3 
+1002424c  int3 
+1002424d  int3 
+1002424e  int3 
+1002424f  int3 
+10024250  sub esp, 0x1c
+10024253  push ebx
+10024254  push edi
+10024255  mov ebx, eax
+10024257  call dword ptr [0x10058160]   ; BinkDoFrame
+1002425d  lea eax, [esp + 4]
+10024261  push eax
+10024262  lea ecx, [esp + 0xc]
+10024266  push ecx
+10024267  lea edx, [esp + 0x14]
+1002426b  push edx
+1002426c  lea eax, [esp + 0x1c]
+10024270  push eax
+10024271  lea ecx, [esp + 0x24]
+10024275  push ecx
+10024276  lea edx, [esp + 0x2c]
+1002427a  push edx
+1002427b  lea edx, [esp + 0x34]
+1002427f  mov ecx, esi
+10024281  call 0x10025420
+10024286  test eax, eax
+10024288  je 0x1002430c
+1002428e  neg ebx
+10024290  sbb ebx, ebx
+10024292  push ebp
+10024293  mov ebp, dword ptr [0x10058164]   ; BinkCopyToBufferRect
+10024299  and ebx, 0x80000000
+1002429f  nop 
+100242a0  mov eax, dword ptr [esp + 0x18]
+100242a4  mov ecx, dword ptr [eax*4 + 0x1007e484]
+100242ab  mov edx, dword ptr [esp + 8]
+100242af  mov eax, dword ptr [esp + 0xc]
+100242b3  or ecx, ebx
+100242b5  push ecx
+100242b6  mov ecx, dword ptr [esp + 0x14]
+100242ba  push edx
+100242bb  mov edx, dword ptr [esp + 0x1c]
+100242bf  push eax
+100242c0  mov eax, dword ptr [edi + 4]
+100242c3  push ecx
+100242c4  mov ecx, dword ptr [esp + 0x2c]
+100242c8  push edx
+100242c9  mov edx, dword ptr [esp + 0x34]
+100242cd  push 0
+100242cf  push 0
+100242d1  push eax
+100242d2  push ecx
+100242d3  push edx
+100242d4  push edi
+100242d5  call ebp
+100242d7  mov ecx, esi
+100242d9  call 0x10025440
+100242de  lea eax, [esp + 8]
+100242e2  push eax
+100242e3  lea ecx, [esp + 0x10]
+100242e7  push ecx
+100242e8  lea edx, [esp + 0x18]
+100242ec  push edx
+100242ed  lea eax, [esp + 0x20]
+100242f1  push eax
+100242f2  lea ecx, [esp + 0x28]
+100242f6  push ecx
+100242f7  lea edx, [esp + 0x30]
+100242fb  push edx
+100242fc  lea edx, [esp + 0x38]
+10024300  mov ecx, esi
+10024302  call 0x10025420
+10024307  test eax, eax
+10024309  jne 0x100242a0
+1002430b  pop ebp
+1002430c  pop ebx
+1002430d  add esp, 0x1c
+10024310  ret 
+10024311  int3 
+10024312  int3 
+10024313  int3 
+10024314  int3 
+10024315  int3 
+10024316  int3 
+10024317  int3 
+10024318  int3 
+10024319  int3 
+1002431a  int3 
+1002431b  int3 
+1002431c  int3 
+1002431d  int3 
+1002431e  int3 
+1002431f  int3 
+10024320  sub esp, 0x3c
+10024323  push ebx
+10024324  mov ebx, ecx
+10024326  mov al, byte ptr [ebx + 0x151]
+1002432c  test al, al
+1002432e  push ebp
+1002432f  push esi
+10024330  push edi
+10024331  mov dword ptr [esp + 0x2c], ebx
+10024335  mov byte ptr [esp + 0x13], 0
+1002433a  je 0x10024346
+1002433c  mov eax, dword ptr [ebx]
+1002433e  call dword ptr [eax + 0x34]
+10024341  mov byte ptr [esp + 0x13], 1
+10024346  mov ecx, dword ptr [0x10058168]   ; BinkOpenDirectSound
+1002434c  xor edi, edi
+1002434e  push edi
+1002434f  push ecx
+10024350  call dword ptr [0x10058148]   ; BinkSetSoundSystem
+10024356  mov al, byte ptr [esp + 0x54]
+1002435a  test al, al
+1002435c  jne 0x10024362
+1002435e  push edi
+1002435f  push edi
+10024360  jmp 0x10024371
+10024362  mov edx, dword ptr [esp + 0x58]
+10024366  lea eax, [esp + 0x54]
+1002436a  push eax
+1002436b  mov dword ptr [esp + 0x58], edx
+1002436f  push 1
+10024371  call dword ptr [0x1005814c]   ; BinkSetSoundTrack
+10024377  mov ecx, dword ptr [esp + 0x50]
+1002437b  push 0x4000
+10024380  push ecx
+10024381  call dword ptr [0x10058150]   ; BinkOpen
+10024387  mov ebp, eax
+10024389  cmp ebp, edi
+1002438b  jne 0x100243a8
+1002438d  mov al, byte ptr [esp + 0x13]
+10024391  test al, al
+10024393  je 0x1002439c
+10024395  mov edx, dword ptr [ebx]
+10024397  mov ecx, ebx
+10024399  call dword ptr [edx + 0x30]
+1002439c  xor al, al
+1002439e  pop edi
+1002439f  pop esi
+100243a0  pop ebp
+100243a1  pop ebx
+100243a2  add esp, 0x3c
+100243a5  ret 0xc
+100243a8  call 0x100241e0
+100243ad  fild dword ptr [ebx + 0x108]
+100243b3  mov eax, dword ptr [ebx + 0x108]
+100243b9  test eax, eax
+100243bb  lea esi, [ebx + 0x108]
+100243c1  jge 0x100243c9
+100243c3  fadd dword ptr [0x1005b75c]
+100243c9  mov ecx, dword ptr [ebx + 0x10c]
+100243cf  fstp dword ptr [esp + 0x54]
+100243d3  test ecx, ecx
+100243d5  fild dword ptr [ebx + 0x10c]
+100243db  jge 0x100243e3
+100243dd  fadd dword ptr [0x1005b75c]
+100243e3  fstp dword ptr [esp + 0x1c]
+100243e7  mov edx, dword ptr [ebp]
+100243ea  test edx, edx
+100243ec  fld dword ptr [esp + 0x54]
+100243f0  fdiv dword ptr [esp + 0x1c]
+100243f4  fstp dword ptr [esp + 0x14]
+100243f8  fild dword ptr [ebp]
+100243fb  jge 0x10024403
+100243fd  fadd dword ptr [0x1005b75c]
+10024403  mov eax, dword ptr [ebp + 4]
+10024406  fstp dword ptr [esp + 0x50]
+1002440a  test eax, eax
+1002440c  fild dword ptr [ebp + 4]
+1002440f  jge 0x10024417
+10024411  fadd dword ptr [0x1005b75c]
+10024417  fstp dword ptr [esp + 0x20]
+1002441b  mov dword ptr [esp + 0x28], edi
+1002441f  fld dword ptr [esp + 0x50]
+10024423  mov dword ptr [esp + 0x24], edi
+10024427  fdiv dword ptr [esp + 0x20]
+1002442b  fstp dword ptr [esp + 0x18]
+1002442f  fld dword ptr [esp + 0x54]
+10024433  fdiv dword ptr [esp + 0x50]
+10024437  fstp dword ptr [esp + 0x58]
+1002443b  fld dword ptr [esp + 0x1c]
+1002443f  fdiv dword ptr [esp + 0x20]
+10024443  fstp dword ptr [esp + 0x54]
+10024447  fld dword ptr [esp + 0x14]
+1002444b  fcomp dword ptr [esp + 0x18]
+1002444f  fnstsw ax
+10024451  test ah, 0x41
+10024454  jne 0x10024490
+10024456  fld dword ptr [esp + 0x18]
+1002445a  mov ecx, dword ptr [esi]
+1002445c  test ecx, ecx
+1002445e  fdiv dword ptr [esp + 0x14]
+10024462  fmul dword ptr [esp + 0x58]
+10024466  fstp dword ptr [esp + 0x58]
+1002446a  fild dword ptr [esi]
+1002446c  jge 0x10024474
+1002446e  fadd dword ptr [0x1005b75c]
+10024474  fstp dword ptr [esp + 0x28]
+10024478  fld dword ptr [esp + 0x50]
+1002447c  fmul dword ptr [esp + 0x58]
+10024480  fsubr dword ptr [esp + 0x28]
+10024484  fmul dword ptr [0x10059d10]
+1002448a  fstp dword ptr [esp + 0x28]
+1002448e  jmp 0x100244e4
+10024490  fld dword ptr [esp + 0x14]
+10024494  mov edx, dword ptr [ebx + 0x10c]
+1002449a  test edx, edx
+1002449c  fdiv dword ptr [esp + 0x18]
+100244a0  fmul dword ptr [esp + 0x54]
+100244a4  fstp dword ptr [esp + 0x54]
+100244a8  fild dword ptr [ebx + 0x10c]
+100244ae  jge 0x100244b6
+100244b0  fadd dword ptr [0x1005b75c]
+100244b6  mov eax, dword ptr [ebp + 4]
+100244b9  fstp dword ptr [esp + 0x24]
+100244bd  test eax, eax
+100244bf  fild dword ptr [ebp + 4]
+100244c2  jge 0x100244ca
+100244c4  fadd dword ptr [0x1005b75c]
+100244ca  fstp dword ptr [esp + 0x50]
+100244ce  fld dword ptr [esp + 0x50]
+100244d2  fmul dword ptr [esp + 0x54]
+100244d6  fsubr dword ptr [esp + 0x24]
+100244da  fmul dword ptr [0x10059d10]
+100244e0  fstp dword ptr [esp + 0x24]
+100244e4  mov edx, dword ptr [ebx + 0x100]
+100244ea  sub esp, 0x34
+100244ed  mov edi, esp
+100244ef  mov ecx, 0xd
+100244f4  rep movsd dword ptr es:[edi], dword ptr [esi]
+100244f6  mov ecx, dword ptr [0x10073ca4]
+100244fc  call 0x10024800
+10024501  mov ebx, eax
+10024503  test ebx, ebx
+10024505  jne 0x1002452b
+10024507  push ebp
+10024508  call dword ptr [0x10058154]   ; BinkClose
+1002450e  mov al, byte ptr [esp + 0x13]
+10024512  test al, al
+10024514  je 0x1002451f
+10024516  mov ecx, dword ptr [esp + 0x2c]
+1002451a  mov edx, dword ptr [ecx]
+1002451c  call dword ptr [edx + 0x30]
+1002451f  xor al, al
+10024521  pop edi
+10024522  pop esi
+10024523  pop ebp
+10024524  pop ebx
+10024525  add esp, 0x3c
+10024528  ret 0xc
+1002452b  mov eax, dword ptr [ebp + 4]
+1002452e  mov edx, dword ptr [ebp]
+10024531  push 0x100
+10024536  push 0
+10024538  push eax
+10024539  mov ecx, ebx
+1002453b  call 0x10025470
+10024540  mov esi, eax
+10024542  mov eax, 1
+10024547  mov edi, ebp
+10024549  call 0x10024250
+1002454e  push ebp
+1002454f  call dword ptr [0x10058158]   ; BinkNextFrame
+10024555  mov ecx, dword ptr [ebp + 0xc]
+10024558  cmp ecx, dword ptr [ebp + 8]
+1002455b  je 0x10024632
+10024561  push 1
+10024563  push 0
+10024565  push 0
+10024567  push 0
+10024569  lea edx, [esp + 0x40]
+1002456d  push edx
+1002456e  call dword ptr [0x10058138]
+10024574  test eax, eax
+10024576  je 0x100245ce
+10024578  mov eax, dword ptr [esp + 0x34]
+1002457c  cmp eax, 0x100
+10024581  je 0x10024632
+10024587  cmp eax, 0x104
+1002458c  je 0x10024632
+10024592  cmp eax, 8
+10024595  je 0x10024632
+1002459b  cmp eax, 0x207
+100245a0  je 0x10024632
+100245a6  cmp eax, 0x209
+100245ab  je 0x10024632
+100245b1  cmp eax, 0x12
+100245b4  je 0x10024632
+100245b6  lea eax, [esp + 0x30]
+100245ba  push eax
+100245bb  call dword ptr [0x10058134]
+100245c1  lea ecx, [esp + 0x30]
+100245c5  push ecx
+100245c6  call dword ptr [0x1005813c]
+100245cc  jmp 0x10024626
+100245ce  push ebp
+100245cf  call dword ptr [0x1005815c]   ; BinkWait
+100245d5  test eax, eax
+100245d7  jne 0x1002461c
+100245d9  mov eax, 1
+100245de  mov edi, ebp
+100245e0  call 0x10024250
+100245e5  mov ecx, ebx
+100245e7  call 0x100248f0
+100245ec  mov edx, dword ptr [esp + 0x54]
+100245f0  mov eax, dword ptr [esp + 0x58]
+100245f4  mov ecx, dword ptr [esp + 0x24]
+100245f8  push 0x3f800000
+100245fd  push edx
+100245fe  mov edx, dword ptr [esp + 0x30]
+10024602  push eax
+10024603  push ecx
+10024604  push edx
+10024605  mov ecx, esi
+10024607  call 0x10025400
+1002460c  mov ecx, ebx
+1002460e  call 0x10024930
+10024613  push ebp
+10024614  call dword ptr [0x10058158]   ; BinkNextFrame
+1002461a  jmp 0x10024626
+1002461c  push 0x1f4
+10024621  call 0x10024100
+10024626  mov eax, dword ptr [ebp + 0xc]
+10024629  cmp eax, dword ptr [ebp + 8]
+1002462c  jne 0x10024561
+10024632  mov ecx, esi
+10024634  call 0x100254d0
+10024639  push ebp
+1002463a  call dword ptr [0x10058154]   ; BinkClose
+10024640  mov ecx, ebx
+10024642  call 0x100248e0
+10024647  mov al, byte ptr [esp + 0x13]
+1002464b  test al, al
+1002464d  je 0x10024658
+1002464f  mov ecx, dword ptr [esp + 0x2c]
+10024653  mov edx, dword ptr [ecx]
+10024655  call dword ptr [edx + 0x30]
+10024658  pop edi
+10024659  pop esi
+1002465a  pop ebp
+1002465b  mov al, 1
+1002465d  pop ebx
+1002465e  add esp, 0x3c
+10024661  ret 0xc
+10024664  int3 
+10024665  int3 
+10024666  int3 
+10024667  int3 
+10024668  int3 
+10024669  int3 
+1002466a  int3 
+1002466b  int3 
+1002466c  int3 
+1002466d  int3 
+1002466e  int3 
+1002466f  int3 
+10024670  sub esp, 0x70
+10024673  push ebx
+10024674  mov eax, 3
+10024679  mov edx, 1
+1002467e  push ebp

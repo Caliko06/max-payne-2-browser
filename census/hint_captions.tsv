@@ -1,0 +1,46 @@
+chapter	step	target	caption
+03_First_Hospital	ff0	::intensive::t_toggle_cine_030.t_activate	Lost? Head for the intensive care ward.
+03_First_Hospital	ff1	::surgery_area::t_035.t_activate	Lost? Head for the surgery area.
+03_First_Hospital	ff2	::surgery_area::t_rain01.t_activate	Lost? Head for the surgery area.
+03_First_Hospital	ff3	::lobby::Trigger_00.t_activate	Lost? Head for the lobby.
+03_First_Hospital	exit	::morgue::camera4.start	Lost? This chapter ends at the morgue.
+04_Warehouse	ff0	::hall01::t_cine.t_activate	Lost? Head for the main hall.
+04_Warehouse	ff1	::hall01::t_cinematic_110.t_activate	Lost? Head for the main hall.
+04_Warehouse	ff2	::workshop::t_cinematic_130.t_activate	Lost? Head for the workshop.
+04_Warehouse	ff3	::hall01::t_cinematic_135.t_activate	Lost? Head for the main hall.
+04_Warehouse	exit	::backside::end_cine_safetrigger.t_activate	Lost? This chapter ends at the back of the warehouse.
+05_First_Vodka	ff0	::15_lobbybar::2nd_lobby_group_death_counter.start_cine160	Lost? Head for the lobby bar.
+05_First_Vodka	exit	::17_endroom::end_trigger.t_activate	Lost? This chapter ends at the last room.
+06_First_Dream	ff0	::10_Interrogation::Trigger_00.t_activate	Lost? Head for the interrogation room.
+06_First_Dream	exit	::10_Interrogation::Interrogation_Master.ondeath	Lost? Kill everyone in the interrogation room.
+07_Maxs_Apartment	ff0	::basement::t_janitor.t_activate	Lost? Head for the basement.
+07_Maxs_Apartment	exit	::End_Room01::t_speak.t_activate	Lost? This chapter ends at the end room.
+07_Maxs_Apartment_B	ff0	::hall::t_hooker02.cinematic_250	Lost? Head for the hallway.
+07_Maxs_Apartment_B	exit	::yard::t_enemies02.ondeath	Lost? Clear the enemies in the yard.
+08_First_Address_Unknown	exit	::monas_place::door::leftside_push.t_activate	Lost? This chapter ends at a door inside Mona's place.
+09_Upper_East_Side	ff0	::floor23::Mesh_03::Prefab_46::prefab::door::rightside_push.t_activate	Lost? Head for floor 23.
+09_Upper_East_Side	exit	::shaft2::elevator::t_cinematique.t_activate	Lost? This chapter ends at the elevator in the shaft.
+10_Police_Station	ff0	::startroom::t_max_write_report.t_activate	Lost? Head for the report desk in the first room.
+10_Police_Station	ff1	::startroom::door::rightside_push.t_activate	Lost? Head for the door out of the first room.
+10_Police_Station	ff2	::cells::t_mona.t_activate	Lost? Head for the cells.
+10_Police_Station	ff3	::entrance_to_cells::t_bomb.t_activate	Lost? Head for the entrance to the cells.
+10_Police_Station	exit	::garage::t_end.t_activate	Lost? This chapter ends at the garage.
+11_Second_Address_Unknown	ff0	::noir_street_1::Prefab_163::prefab::door::rightside_push.t_activate	Lost? Head for the street.
+11_Second_Address_Unknown	exit	::reception_area::t_end.t_activate	Lost? This chapter ends at the reception area.
+12_Condemned_Building	exit	::7_b_corridor03::Mesh_01.t_activate	Lost? This chapter ends at the far corridor.
+12_Condemned_Building_B	exit	::7_corridor_entrance::t_01.rightside_open	Lost? This chapter ends at the corridor entrance.
+13_Construction_Site	exit	::endroom::level_end.t_activate	Lost? This chapter ends at the last room.
+13_Construction_Site_B	ff0	::yard10::t_cinematic_540.t_activate	Lost? Head for the yard.
+13_Construction_Site_B	exit	::room12::end_trigger.t_activate	Lost? This chapter ends at the last room.
+13_Construction_Site_C	exit	::second_yard::elevator::t_move.t_activate	Lost? This chapter ends at the red elevator in the second yard.
+14_Second_Dream	exit	::15_endroom::Trigger_01.t_activate	Lost? This chapter ends at the last room.
+15_Second_Hospital	exit	::garage::end_trigger.t_activate	Lost? This chapter ends at the parking garage.
+16_Second_Vodka	exit	::15_back::Prefab_94::prefab::collision01.ondeath	Lost? This chapter ends at the back hallway.
+17_Crackhouse	ff0	::StartRoom_cine::t_cine.t_activate	Lost? Head for the starting room.
+17_Crackhouse	exit	::alley_last05::Max_in_out_state::trigger_out.t_activate	Lost? This chapter ends at the end of the alley.
+18_Gognittis_Lot	exit	::Backstreet::rain_street.open	Lost? This chapter ends at the back street.
+19_Third_Address_Unknown	exit	::backdrops_vortex::backdrop::Mesh_01::fire02::fire_large.down	Lost? This chapter ends at the burning area.
+20_Third_Dream	exit	::10_end_corridor::Trigger_00.t_activate	Lost? This chapter ends at the end of the corridor.
+21_The_Manor	ff0	::entrance::manor_explosive2::prefab::detonator.ondeath	Lost? Head for the detonator at the manor entrance.
+21_The_Manor	exit	::backyard::Max_in_out_state::trigger_out.t_activate	Lost? This chapter ends at the backyard.
+21_The_Manor_B	exit	::end_combat::basket2::hole_intact.ondeath	Lost? Finish the final fight.

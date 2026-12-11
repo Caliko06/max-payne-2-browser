@@ -1,0 +1,21 @@
+# MaxPayne2.cc: Max Payne 2 in your browser
+
+> The original PC game Max Payne 2: The Fall of Max Payne (v1.01, Remedy Entertainment and Rockstar Games, 2003), played free in a browser tab on a computer or a phone. No download, no install, no account. A fan project, not affiliated with Remedy or Rockstar.
+
+- Play: https://maxpayne2.cc/
+- How to play (devices, controls, saves, embedding): https://maxpayne2.cc/guide.html
+- Embeddable card for other sites: https://maxpayne2.cc/embed.html
+
+## What it is
+
+- The real PC game in English, with its own story, bullet time and shootdodge, Havok physics, graphic-novel panels, cutscenes, music and voices.
+- Browsers: Chrome and Safari, on desktop and on phones. Firefox is not supported.
+- Phones run a light version (30 fps, low memory, touch controls, landscape). Desktops use keyboard and mouse or a gamepad.
+- Saves stay in the browser's own storage (OPFS) and survive a reload.
+- The game data streams from the site when needed, so there is no separate download step.
+
+## How it works
+
+- Static recompilation, not emulation: `MaxPayne2.exe` and its 26 DLLs were translated ahead of time from x86 machine code to C and compiled to WebAssembly.
+- A small host layer stands in for Windows, DirectX 8 and DirectInput. Direct3D 8 drawing runs on WebGPU, or on WebGL 2 where WebGPU is missing.
+- The page needs SharedArrayBuffer (threads), so it is served cross-origin isolated (COOP/COEP). That is also why other sites embed a card that opens the game rather than the game itself.

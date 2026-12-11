@@ -1,0 +1,12 @@
+shader	version	tokens	MP1_sm1c	opcodes	requested_by
+skin.vsh	vs.1.1	117	decoded	add dp3 dp4 m4x4 max mov mul rcp rsq sub	KF2MFC 0x10006cba setVertexShaderFromFile (path from data\shaders.txt VShader, 14 of 15 sections; [Eyes] uses eyes.vsh)
+skin.psh	ps.1.4	92	REFUSED texcoord in ps_1_4	add dp3 mad mul phase sub texcrd texld	KF2MFC 0x10006d6a setPixelShaderFromFile (shaders.txt PShader)
+eyes.vsh	vs.1.1	115	decoded	add dp3 dp4 m4x4 max mov mul rcp rsq sub	KF2MFC 0x10006cba (shaders.txt [Eyes])
+eyes.psh	ps.1.4	78	REFUSED texcoord in ps_1_4	add dp3 mad mul phase sub texcrd texld	KF2MFC 0x10006d6a (shaders.txt [Eyes])
+blur.vsh	vs.1.1	25	decoded	add m4x4 mov	X_GameObjectsMFC 0x100767f7 -> X_QuadRenderer ctor (X_HelpersMFC 0x10004afb setVertexShaderFromFile)
+blur.psh	ps.1.1	29	decoded	mad mul tex	X_GameObjectsMFC 0x100767f7 -> X_HelpersMFC 0x10004b1a setPixelShaderFromFile
+shadowreceiver.psh	ps.1.1	29	decoded	add lrp mad tex	X_GameObjectsMFC 0x10073054 setPixelShaderFromFile
+shadowreceiver_fast.psh	ps.1.1	18	decoded	add lrp mad tex	X_GameObjectsMFC 0x100730d3 setPixelShaderFromFile
+contrastremap.vsh	vs.1.1	22	decoded	m4x4 mov sub	MaxPayne2.exe 0x47b862 -> X_QuadRenderer (X_HelpersMFC 0x10004afb)
+contrastremap.psh	ps.1.1	15	REFUSED ps_1_1: opcode 71 not known	lrp tex texm3x2pad texm3x2tex	MaxPayne2.exe 0x47b862 -> X_HelpersMFC 0x10004b1a
+kf2_gouraud2.psh	ps.1.0	15	REFUSED ps_1_0 is not shader model 1	mad mul tex	KF2MFC 0x10005cb2 P_Material::setPixelShader(name, source)

@@ -1,0 +1,35 @@
+machine	level	tag	RN_DRVFAST	condition	valid	screen_fps	screen_ms_p50/p95/p99	screen_ms_max	game_ms_p50/p95/p99	draws_p50
+air (M5)	01_Survival	ac0_s01_1	0	alone	yes	60	16.67/16.67/16.67	16.67	6.81/8.09/8.57	120
+air (M5)	01_Survival	ac0_s01_3	0	alone	yes	59.97	16.67/16.67/16.67	33.33	8.18/11.58/14.5	119
+air (M5)	01_Survival	ac1_s01_1	1	alone	yes	60	16.67/16.67/16.67	16.67	6.29/7.41/8.24	118
+air (M5)	01_Survival	ac1_s01_2	1	alone	yes	60	16.67/16.67/16.67	16.67	7.38/9.69/10.67	124
+air (M5)	01_Survival	ac1_s01_3	1	alone	no (menu)	59.4	16.67/16.67/16.67	283.32	6.22/7.51/8.45	118
+air (M5)	01_Survival	b2_s01	0 (before 7fdeadc)	alone, Air load not logged (other lanes played there that hour)	yes	59.28	16.67/16.67/33.33	83.33	13.58/18.3/21.48	125
+air (M5)	01_Survival	p2_s01	1	RN_PROF build, profiler on	yes	60	16.67/16.67/16.67	16.67	6.22/9.1/10.11	122
+air (M5)	01_Survival	p_s01	0 (before 7fdeadc)	RN_PROF build, profiler on	yes	60	16.67/16.67/16.67	16.67	7.87/12.23/14.79	119
+air (M5)	01_Survival	x3_s01_1	1	3 fights at once	yes	59.04	16.67/16.67/33.33	116.66	10.58/16.85/22.52	120
+air (M5)	01_Survival	x3_s01_2	1	3 fights at once	yes	58.57	16.67/16.67/33.33	333.32	10.28/17.17/24.67	126
+air (M5)	01_Survival	x3_s01_3	1	3 fights at once	yes	59.94	16.67/16.67/16.67	33.34	8.57/12.94/15.32	118
+air (M5)	13_Construction_Site_C	ac0_c13_1	0	alone	yes	60	16.67/16.67/16.67	16.67	6.26/8.1/8.78	111
+air (M5)	13_Construction_Site_C	ac0_c13_2	0	alone	yes	60	16.67/16.67/16.67	16.67	6.58/8.26/8.99	115
+air (M5)	13_Construction_Site_C	ac1_c13_1	1	alone	yes	60	16.67/16.67/16.67	16.67	5.78/7.12/8.04	107
+air (M5)	13_Construction_Site_C	ac1_c13_2	1	alone	yes	60	16.67/16.67/16.67	16.67	6.05/7.52/8.19	112
+air (M5)	13_Construction_Site_C	b2_c13	0 (before 7fdeadc)	alone, Air load not logged (other lanes played there that hour)	yes	59.84	16.67/16.67/16.67	99.99	10.07/13.53/15.98	108
+mini (M4)	01_Survival	mc0_s01	0	alone	yes	59.94	16.67/16.67/16.67	33.33	10.29/14.62/17.46	122
+mini (M4)	01_Survival	mc1_s01	1	alone	yes	60	16.67/16.67/16.67	16.67	8.34/11.51/13.3	120
+mini (M4)	13_Construction_Site_C	mc0_c13	0	alone	yes	60	16.67/16.67/16.67	16.67	8.2/11.92/13.8	111
+mini (M4)	13_Construction_Site_C	mc1_c13	1	alone	no (menu)	59.37	16.67/16.67/16.67	333.32	1.39/9.85/12.69	18
+mini (M4)	13_Construction_Site_C	md0_c13	0	alone	yes	60	16.67/16.67/16.67	16.67	7.76/11.3/13.82	109
+mini (M4)	13_Construction_Site_C	md1_c13	1	alone	yes	60	16.67/16.67/16.67	16.67	7.84/11.56/13.95	112
+air (M5)	01_Survival	r4d6_s1	0	release r_4d61879 (old visual defaults), alone, 25 s fight, pair 1 of 2	yes	60	16.67/16.67/16.67	16.67	6.96/8.72/9.81	128
+air (M5)	01_Survival	r4d6_s2	0	release r_4d61879, alone, 25 s fight, pair 2 of 2	yes	60	16.67/16.67/16.67	16.67	7.13/8.29/9.39	120
+air (M5)	01_Survival	rd70_s1	0	release r_d70aacf (new High defaults), alone, 25 s fight, pair 1	yes	60	16.67/16.67/16.67	16.67	7.36/9.02/9.88	123
+air (M5)	01_Survival	rd70_s2	0	release r_d70aacf, alone, 25 s fight, pair 2	yes	60	16.67/16.67/16.67	16.67	7.11/10.22/12.41	126
+air (M5)	01_Survival	rd70_s3	0	r_d70aacf, alone, 25 s fight, against medium (pair 1); same build as rd70_s1	yes	60	16.67/16.67/16.67	16.67	6.81/8.29/8.95	124
+air (M5)	01_Survival	rd70_s4	0	r_d70aacf, alone, 25 s fight, against medium (pair 2)	yes	60	16.67/16.67/16.67	16.67	7.53/8.98/9.75	124
+air (M5)	01_Survival	rd70_s5	0	r_d70aacf, alone, 25 s fight, against RN_QUALITY=2 (pair 1)	yes	60	16.67/16.67/16.67	16.67	7.02/8.34/9.67	125
+air (M5)	01_Survival	rd70_s6	0	r_d70aacf, alone, 25 s fight, against RN_QUALITY=2 (pair 2)	yes	60	16.67/16.67/16.67	16.67	7.41/8.97/10.07	124
+air (M5)	01_Survival	rd70_med1	0	r_d70aacf + ?env=RN_QUALITY=1 (Medium: half-res textures, no AF, shadows 1, no high-detail), pair 1	yes	60	16.67/16.67/16.67	16.67	6.46/7.51/8.36	123
+air (M5)	01_Survival	rd70_med2	0	r_d70aacf + ?env=RN_QUALITY=1, pair 2	yes	60	16.67/16.67/16.67	16.67	6.31/7.38/7.97	116
+air (M5)	01_Survival	rd70_q2_1	0	r_d70aacf + ?env=RN_QUALITY=2 (High minus AF/post-process tier), pair 1	yes	60	16.67/16.67/16.67	16.67	7.68/9.09/9.73	125
+air (M5)	01_Survival	rd70_q2_2	0	r_d70aacf + ?env=RN_QUALITY=2, pair 2	yes	60	16.67/16.67/16.67	16.67	7.63/9.01/9.76	124

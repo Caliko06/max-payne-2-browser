@@ -1,0 +1,27 @@
+# image	has_rdata	relocs	census_fn	build_fn	rtti_slots	rtti_miss_fn	rtti_miss_bld	eh_targets	eh_miss_fn	eh_miss_bld	crt_initterm	crt_miss_fn	crt_miss_bld	ptr_text_miss_bld	ptr_data_miss_bld	total_miss_fn	total_miss_bld	table_c_miss	notes
+maxpayne2.exe	1	0	11269	11274	2534	0	0	4248	5	0	183	0	0	0	0	5	0	0	no-relocs
+rlmfc.dll	1	6264	1401	1401	47	0	0	530	0	0	0	0	0	0	0	0	0	0	-
+grphmfc.dll	1	1617	549	550	14	0	0	128	1	0	0	0	0	0	0	1	0	0	-
+e2mfc.dll	1	10257	2632	2632	287	0	0	725	0	0	0	0	0	0	0	0	0	0	-
+sndmfc.dll	1	2235	668	669	93	0	0	164	1	0	0	0	0	0	0	1	0	0	-
+e2_d3d8_driver_mfc.dll	1	8787	2082	2085	306	0	0	496	3	0	0	0	0	0	0	3	0	0	-
+x_shareddbmfc.dll	1	11929	3045	3045	61	0	0	1464	0	0	0	0	0	0	0	0	0	0	-
+x_helpersmfc.dll	1	933	312	312	50	0	0	69	0	0	0	0	0	0	0	0	0	0	-
+x_messagemfc.dll	1	3106	881	881	33	0	0	335	0	0	0	0	0	0	0	0	0	0	-
+x_levelmfc.dll	1	2256	768	768	34	0	0	248	0	0	0	0	0	0	0	0	0	0	-
+x_levelruntimemfc.dll	1	1593	795	795	58	0	0	238	0	0	0	0	0	0	0	0	0	0	-
+x_physicalsimulationmfc.dll	1	17826	3845	3847	329	0	0	1262	2	0	0	0	0	0	0	2	0	0	-
+x_audiomfc.dll	1	6227	1496	1496	266	0	0	524	0	0	0	0	0	0	0	0	0	0	-
+x_modesmfc.dll	1	4835	1341	1341	216	0	0	465	0	0	0	0	0	0	0	0	0	0	-
+x_basicmodesmfc.dll	1	9523	2108	2108	419	0	0	827	0	0	0	0	0	0	0	0	0	0	-
+x_inputmfc.dll	1	2100	476	476	28	0	0	142	0	0	0	0	0	0	0	0	0	0	-
+x_gameobjectsmfc.dll	1	60581	13443	13443	2476	0	0	5249	0	0	0	0	0	0	0	0	0	0	-
+kf2mfc.dll	1	7414	2538	2538	231	0	0	989	0	0	0	0	0	0	0	0	0	0	-
+psyslibmfc.dll	1	1972	672	672	67	0	0	213	0	0	0	0	0	0	0	0	0	0	-
+t_graphmfc.dll	1	551	170	170	13	0	0	48	0	0	0	0	0	0	0	0	0	0	-
+sysinfo.dll	1	1019	197	197	2	0	0	38	0	0	0	0	0	0	0	0	0	0	-
+eax.dll	1	1745	520	520	0	0	0	17	0	0	3	0	0	0	52	52	52	0	data_unaligned_tbl:52
+mfc71.dll	0	31094	11967	12689	2306	0	0	2640	722	0	0	0	0	0	0	722	0	0	no-.rdata
+msvcr71.dll	1	5243	1782	1783	5	0	0	263	1	0	4	0	0	0	0	1	0	0	-
+msvcp71.dll	1	5971	3072	3072	264	0	0	1090	0	0	0	0	0	0	0	0	0	0	-
+TOTAL	24	205078	68029	68764	10139	0	0	22412	735	0	190	0	0	0	52	787	52	0	aux_merged_in_build=yes

@@ -1,0 +1,9 @@
+game/
+build/
+ref/
+out/
+*.iso
+__pycache__/
+.DS_Store
+node_modules/
+.venv/

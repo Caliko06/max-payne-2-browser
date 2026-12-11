@@ -1,0 +1,30 @@
+# shadowreceiver_fast.psh  (ps.1.1)
+source: MP2_Init.ras d4 + MP2_Data.ras d299, 185 B
+driver creation: e2_d3d8_driver_mfc.dll 0x10004189 CreatePixelShader, after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: X_GameObjectsMFC 0x100730d3 setPixelShaderFromFile
+for: dynamic shadow receiver without blur
+gate: X_GameObjectsMFC 0x1007227e PixelShaderVersion >= 1.1
+opcodes: add lrp mad tex
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): decoded
+tokens (18 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  ffff0101 00000042 b00f0000 00000004 800f0000 90e40000 91e40000 a0e40000
+  00000002 811f0000 80e40000 a0e40001 00000012 800f0000 80e40000 a0e40000
+  b0e40000 0000ffff
+MP1 sm1.c disassembly of these tokens:
+    ps_1_1
+    tex t0
+    mad r0, v0, -v0, c0
+    add_sat_x2 r0, r0, c1
+    lrp r0, r0, c0, t0
+  sm1_wgsl output: 2760 bytes (not validated by a WGSL compiler)
+--- source ---
+ps.1.1
+
+; c0 = ( 1.0 1.0 1.0 1.0 )
+; c1 = fade & blur bias
+
+tex		t0	; t0 = sharp
+
+mad		r0, v0, -v0, c0
+add_x2_sat	r0, r0, c1	; r0 = fade (*2)
+lrp		r0, r0, c0, t0	; r0 = faded

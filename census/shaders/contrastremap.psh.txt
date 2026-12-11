@@ -1,0 +1,22 @@
+# contrastremap.psh  (ps.1.1)
+source: MP2_Init.ras d4 + MP2_Data.ras d299, 240 B
+driver creation: e2_d3d8_driver_mfc.dll 0x10004189 CreatePixelShader, after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: MaxPayne2.exe 0x47b862 -> X_HelpersMFC 0x10004b1a
+for: luminance -> ramp texture lookup (texm3x2pad/texm3x2tex), lerp by c4
+gate: same as contrastremap.vsh
+opcodes: lrp tex texm3x2pad texm3x2tex
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): REFUSED ps_1_1: opcode 71 not known
+tokens (15 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  ffff0101 00000042 b00f0000 00000047 b00f0001 b0e40000 00000048 b00f0002
+  b0e40000 00000012 800f0000 a0e40004 b0e40002 b0e40000 0000ffff
+--- source ---
+ps.1.1
+
+; c0 = amount
+
+tex         t0              ; primary sample
+
+texm3x2pad  t1, t0          ; u coordinate along the intensity ramp
+texm3x2tex  t2, t0          ; v coordinate == 0, since t2 == 0
+
+lrp         r0, c4, t2, t0

@@ -1,0 +1,5 @@
+Reproducers for census/blockers.tsv rows B12 B29 B38 B39 B49 B51 (lane F, 2026-12-09). Run from the repo root; none is part of the build.
+b12_sites.py + b12_difftest.py: or/xor + signed jcc sites, then difftest with a coverage hook (needs a scratch tree with build/gen, build/dobj, tools/recomp/{patches,difftest_rt}.py/c; env B12_SITES B12_COV B12_OUT, RN_FUNCS=@list).
+b29_*: difftest of host/fast_mp2.h stand-ins (header copy with rt.h) against Unicorn running msvcr71; inputs crafted (overlaps, sizes, high bytes). Copy header to inc/fast_mp2_t.h, rt to inc/difftest_rt29.c.
+b49_*: apply the diff to host/d3d8.c in a scratch copy, run native with RN_DXTDUMP=<dir>, then b49_dxt_oracle.py (D=dump dir inside script).
+b38_b39_eh_census.py: census/eh targets against build/gen/table.c, SEH filter classes.

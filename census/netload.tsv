@@ -1,0 +1,10 @@
+scenario	run	seconds	MB	milestone	throttle
+open_to_menu	1	124.3	228	menu	20,40
+01_Survival	1	162.5	276	leveldone	20,40
+menu_to_01_Survival	1	40.6	49	leveldone-menu	20,40
+03_First_Hospital	1	191.6	329	leveldone	20,40
+menu_to_03_First_Hospital	1	61.0	102	leveldone-menu	20,40
+01_Survival	2	155.3	277	leveldone	20,40
+menu_to_01_Survival	2	30.0	49	leveldone-menu	20,40
+03_First_Hospital	2	179.0	329	leveldone	20,40
+menu_to_03_First_Hospital	2	58.9	102	leveldone-menu	20,40

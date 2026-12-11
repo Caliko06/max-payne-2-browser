@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Max Payne 2 in your browser</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maxpayne2.cc/">
+<style>
+  /* The card other sites embed (web/guide.html#share): poster + Play, opening the game in its own tab, which the game
+     needs for cross-origin isolation (SharedArrayBuffer). Fills whatever box the iframe gives it. */
+  :root { --red: #b52a21; --on: #f3efe6; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  a { position: relative; display: block; height: 100%; color: var(--on); text-decoration: none; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,.9) 100%); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: clamp(10px, 4vw, 20px); }
+  .t { font-size: clamp(11px, 2.6vw, 14px); line-height: 1.35; color: #d8d2c6; text-shadow: 0 1px 2px #000; }
+  .play { flex: none; background: var(--red); color: #fff; font-weight: 650; font-size: clamp(13px, 3vw, 16px); padding: .7em 1.2em; border-radius: 6px; transition: transform 120ms ease-out, filter 120ms ease-out; }
+  a:hover .play { filter: brightness(1.12); }
+  a:active .play { transform: scale(.97); }
+  a:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+  @media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+</style>
+</head>
+<body>
+<a href="https://maxpayne2.cc/" target="_blank" rel="noopener">
+  <img src="share.jpg" alt="Max Payne 2's own main menu, running in a browser tab">
+  <span class="shade"></span>
+  <span class="bar"><span class="t">The original PC game, free in your browser</span><span class="play">Play</span></span>
+</a>
+</body>
+</html>

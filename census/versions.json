@@ -1,0 +1,1388 @@
+{
+ "note": "Byte fingerprints measured in this repo. Every hash is SHA-256 of the file as shipped; pe_timestamp is the PE TimeDateStamp (compile stamp), not the file mtime.",
+ "builds": {
+  "retail-1.0-cd": {
+   "label": "Retail CD 1.0, English (4 discs: Install 1, Install 2, Play). Archive.org item max-payne-2-2003.",
+   "exe": {
+    "size": 2669317,
+    "sha256": "b8d935bfe6a73c7b2dc25759f69f3dd379c0fc077aad209581b4308e2ce2e66b",
+    "pe_timestamp": "2003-09-26T11:49:04Z",
+    "file_version": "1, 0, 98, 0",
+    "image_base": "0x400000",
+    "entry": "0x194347",
+    "sections": [
+     ".text",
+     ".rdata",
+     ".data",
+     ".jfwhz",
+     ".kwllwk",
+     ".idata",
+     ".rsrc"
+    ]
+   },
+   "modules": {
+    "e2driver/binkw32.dll": {
+     "size": 375808,
+     "sha256": "2d0ae23a6175dc7b635c402a5e7e9542e923c0d1c376a8c5ef876ca0d5959d23",
+     "pe_timestamp": "2003-04-17T02:19:57Z",
+     "image_base": "0x30000000",
+     "entry": "0x6ab1",
+     "sections": [
+      ".text",
+      "BINK",
+      "BINK16",
+      "BINK4444",
+      "BINK5551",
+      "BINK32",
+      "BINK32A",
+      "BINK16X2",
+      "BINK32X2",
+      "BINK16MX",
+      "BINK32MX",
+      "BINK16M",
+      "BINK32M",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINK32R",
+      "BINK32RA",
+      "BINK32RX",
+      "BINK24",
+      "BINK24X2",
+      "BINK24M",
+      "BINK24R",
+      "BINK24RX",
+      "BINK24RM",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKYV12",
+      ".rdata",
+      ".data",
+      "BINKDATA",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "e2driver/e2_d3d8_driver_mfc.dll": {
+     "size": 495616,
+     "sha256": "086e29b0d254ceed43b31237127a4adfef0bfc460b682e51a4d4e76c621b9d58",
+     "pe_timestamp": "2003-09-18T15:53:07Z",
+     "image_base": "0x10000000",
+     "entry": "0x559b2",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".data1",
+      ".reloc"
+     ]
+    },
+    "e2mfc.dll": {
+     "size": 421888,
+     "sha256": "86e53486702fd2a1d4b0331c3b8eb18300ce87822a495d36516fe9f5ad7ab25d",
+     "pe_timestamp": "2003-09-18T15:52:40Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3e65b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "eax.dll": {
+     "size": 135168,
+     "sha256": "e56ee2d67bfeebbbcaa154b61e0ef248b0a25d6a1e65450f0ed86231d1768e1c",
+     "pe_timestamp": "2001-12-11T20:52:23Z",
+     "file_version": "3.01",
+     "image_base": "0x10000000",
+     "entry": "0xe5fb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "grphmfc.dll": {
+     "size": 122880,
+     "sha256": "bcfa8ffc237bbc267c68859f5b4891ae92fa6380d0f71acd3d8c52f0bd9def25",
+     "pe_timestamp": "2003-09-17T09:54:53Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x13d1b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "kf2mfc.dll": {
+     "size": 368640,
+     "sha256": "0a660d6bef9b7bd84994865f4e2b3dfa6e1c9acfb6b38c137943ee2d3d12df6e",
+     "pe_timestamp": "2003-09-18T15:52:53Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x35972",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "maxpayne2.exe": {
+     "size": 2669317,
+     "sha256": "b8d935bfe6a73c7b2dc25759f69f3dd379c0fc077aad209581b4308e2ce2e66b",
+     "pe_timestamp": "2003-09-26T11:49:04Z",
+     "file_version": "1, 0, 98, 0",
+     "image_base": "0x400000",
+     "entry": "0x194347",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".jfwhz",
+      ".kwllwk",
+      ".idata",
+      ".rsrc"
+     ]
+    },
+    "mfc71.dll": {
+     "size": 1060864,
+     "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+     "pe_timestamp": "2003-03-19T05:19:57Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c140000",
+     "entry": "0xf41a",
+     "sections": [
+      ".text",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcp71.dll": {
+     "size": 499712,
+     "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+     "pe_timestamp": "2003-03-19T04:14:51Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c3a0000",
+     "entry": "0x2db0",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcr71.dll": {
+     "size": 348160,
+     "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+     "pe_timestamp": "2003-02-21T12:42:20Z",
+     "file_version": "7.10.3052.4",
+     "image_base": "0x7c340000",
+     "entry": "0x229f",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "oleacc.dll": {
+     "size": 176128,
+     "sha256": "195c173a2009ca957b93fad00f2bff24597cdba022258dddd0014b4069979ff7",
+     "pe_timestamp": "1998-04-29T16:04:41Z",
+     "file_version": "4.02.1210.0",
+     "image_base": "0x7acc0000",
+     "entry": "0x11730",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".idata",
+      "Shared",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "psyslibmfc.dll": {
+     "size": 106496,
+     "sha256": "9693b65e79f19a491f50cdf5232194aea68f6bb4ab54d9dac3cedfb077a9f0b1",
+     "pe_timestamp": "2003-09-18T15:52:50Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf876",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "rlmfc.dll": {
+     "size": 225280,
+     "sha256": "9e0f5717e7264bfeb2a195ab846a2db1b48dcff1d5e948a16604be286be13453",
+     "pe_timestamp": "2003-09-05T12:57:38Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1ba90",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sndmfc.dll": {
+     "size": 106496,
+     "sha256": "9329d924eb1dc03c23b65a181729e6dbec9eb3f6fbc0db8b798ce4d63c2fd0c9",
+     "pe_timestamp": "2003-09-18T15:52:48Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xebca",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sysinfo.dll": {
+     "size": 45056,
+     "sha256": "eaf7c858d505ca3301e96bf915f50fb0b6ea7a6e61bab4dd97c89e3bc692964f",
+     "pe_timestamp": "2003-09-18T12:01:19Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x5178",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "t_graphmfc.dll": {
+     "size": 36864,
+     "sha256": "65dc314574b8bd1f2ac0aa1f102437c455d937e68918ea7e70cecf8ab1cc2326",
+     "pe_timestamp": "2003-09-05T13:01:02Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3bcb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_audiomfc.dll": {
+     "size": 221184,
+     "sha256": "abc7bcbf67a26314a8729304971a96abac0ec0aef3df486291a759d78789316e",
+     "pe_timestamp": "2003-09-25T13:40:10Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1cb7e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_basicmodesmfc.dll": {
+     "size": 315392,
+     "sha256": "16de4b756762cc813e80f601a860d0a49f82a077cf7f2063793265716cd4b54c",
+     "pe_timestamp": "2003-09-25T13:41:39Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x2b183",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_gameobjectsmfc.dll": {
+     "size": 1912832,
+     "sha256": "bfeff9e3e12f7700e3301056bec64c4a6d23ae8033f5e4c6bba9220f640d9391",
+     "pe_timestamp": "2003-09-25T13:41:29Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x105348",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_helpersmfc.dll": {
+     "size": 53248,
+     "sha256": "85e573ec389610e305b60589eaabb8fa42a80da6ee2103a3f4865a932ce0e7d3",
+     "pe_timestamp": "2003-09-18T15:52:41Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x505a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_inputmfc.dll": {
+     "size": 77824,
+     "sha256": "57ca7198ebf000728beb10215e280478206926b617d011216c21f48a87c6251f",
+     "pe_timestamp": "2003-09-16T13:33:38Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x91eb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelmfc.dll": {
+     "size": 126976,
+     "sha256": "54417d1ed33d2308af04d2b7d6b30f751b9039f46874b1cf6c3c333d27983aeb",
+     "pe_timestamp": "2003-09-18T15:52:46Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf441",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelruntimemfc.dll": {
+     "size": 118784,
+     "sha256": "b0eb62198de824efcada83588230f3a4bdef126b950e3551371b1831a6e5f34a",
+     "pe_timestamp": "2003-09-25T13:39:53Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xe26a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_messagemfc.dll": {
+     "size": 135168,
+     "sha256": "4e152e6bf9b89976d6dc6204ed2b09157cf80e58ac3bc7505c7deaf856240067",
+     "pe_timestamp": "2003-09-25T13:39:52Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x11b3b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_modesmfc.dll": {
+     "size": 204800,
+     "sha256": "b7c90d1fe63d5f811ab219e8795253d648b22c53a53c65316d5e4eb71c954984",
+     "pe_timestamp": "2003-09-25T13:40:15Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1827e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_physicalsimulationmfc.dll": {
+     "size": 860160,
+     "sha256": "647239f11c96209c2b34df84c433105d82c035ad710953587f90ec6211d80aa9",
+     "pe_timestamp": "2003-09-18T15:52:44Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x9bc72",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_shareddbmfc.dll": {
+     "size": 434176,
+     "sha256": "93782722c5034ff18a840e7628ed4664830a8992e5e152b352260395b787ad0d",
+     "pe_timestamp": "2003-09-08T17:29:43Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3314b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    }
+   },
+   "drm": "SafeDisc-style wrapper: extra sections .jfwhz (278,528 B) and .kwllwk (741,376 B), .idata 110,592 B, entry 0x194347 inside .jfwhz, no .reloc",
+   "evidence": "extracted from data1.cab via unshield; unshield t passes 85/85 files"
+  },
+  "steam-1.01-myth": {
+   "label": "1.01 as shipped by Steam since 2008-01-04 (public build 252035) and copied by later bundles. game/mp2 came from the 2015 'Max Payne 1&2' DVD repack, which carries these exact files. The exe carries the MYTH/DEViANCE no-CD signature.",
+   "exe": {
+    "size": 1486848,
+    "sha256": "1e25cafc37174a607b58a38dfac796056f0f38f35d253b0b2d7677f9bd7bd010",
+    "pe_timestamp": "2003-10-17T13:45:35Z",
+    "file_version": "1, 1, 102, 0",
+    "image_base": "0x400000",
+    "entry": "0xd34f0",
+    "sections": [
+     ".text",
+     ".rdata",
+     ".data",
+     ".rsrc"
+    ]
+   },
+   "modules": {
+    "e2driver/binkw32.dll": {
+     "size": 375808,
+     "sha256": "2d0ae23a6175dc7b635c402a5e7e9542e923c0d1c376a8c5ef876ca0d5959d23",
+     "pe_timestamp": "2003-04-17T02:19:57Z",
+     "image_base": "0x30000000",
+     "entry": "0x6ab1",
+     "sections": [
+      ".text",
+      "BINK",
+      "BINK16",
+      "BINK4444",
+      "BINK5551",
+      "BINK32",
+      "BINK32A",
+      "BINK16X2",
+      "BINK32X2",
+      "BINK16MX",
+      "BINK32MX",
+      "BINK16M",
+      "BINK32M",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINK32R",
+      "BINK32RA",
+      "BINK32RX",
+      "BINK24",
+      "BINK24X2",
+      "BINK24M",
+      "BINK24R",
+      "BINK24RX",
+      "BINK24RM",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKYV12",
+      ".rdata",
+      ".data",
+      "BINKDATA",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "e2driver/e2_d3d8_driver_mfc.dll": {
+     "size": 495616,
+     "sha256": "9d72637c51f7a17dd9d95b079e5508ecbe8f1799c34395e0876945d741ff11ae",
+     "pe_timestamp": "2003-10-17T12:18:27Z",
+     "image_base": "0x10000000",
+     "entry": "0x559b2",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".data1",
+      ".reloc"
+     ]
+    },
+    "e2mfc.dll": {
+     "size": 421888,
+     "sha256": "9107267fd91d101782f00689431d2faaf7ec8e1984b1a37a189f9c26c09d4d72",
+     "pe_timestamp": "2003-10-17T12:13:04Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3e65b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "eax.dll": {
+     "size": 135168,
+     "sha256": "e56ee2d67bfeebbbcaa154b61e0ef248b0a25d6a1e65450f0ed86231d1768e1c",
+     "pe_timestamp": "2001-12-11T20:52:23Z",
+     "file_version": "3.01",
+     "image_base": "0x10000000",
+     "entry": "0xe5fb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "grphmfc.dll": {
+     "size": 122880,
+     "sha256": "1a7c6974f66cd7633bcaa7ae799936b301acedb64549e8a0ab734d1e218e8248",
+     "pe_timestamp": "2003-10-17T12:12:03Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x13d1b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "kf2mfc.dll": {
+     "size": 368640,
+     "sha256": "ae16ab1360d20c1478334e9d55b989b782baf6db8a3f5a67d95537f882b469ee",
+     "pe_timestamp": "2003-10-17T12:15:53Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x35972",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "maxpayne2.exe": {
+     "size": 1486848,
+     "sha256": "1e25cafc37174a607b58a38dfac796056f0f38f35d253b0b2d7677f9bd7bd010",
+     "pe_timestamp": "2003-10-17T13:45:35Z",
+     "file_version": "1, 1, 102, 0",
+     "image_base": "0x400000",
+     "entry": "0xd34f0",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc"
+     ]
+    },
+    "mfc71.dll": {
+     "size": 1060864,
+     "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+     "pe_timestamp": "2003-03-19T05:19:57Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c140000",
+     "entry": "0xf41a",
+     "sections": [
+      ".text",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcp71.dll": {
+     "size": 499712,
+     "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+     "pe_timestamp": "2003-03-19T04:14:51Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c3a0000",
+     "entry": "0x2db0",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcr71.dll": {
+     "size": 348160,
+     "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+     "pe_timestamp": "2003-02-21T12:42:20Z",
+     "file_version": "7.10.3052.4",
+     "image_base": "0x7c340000",
+     "entry": "0x229f",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "oleacc.dll": {
+     "size": 176128,
+     "sha256": "195c173a2009ca957b93fad00f2bff24597cdba022258dddd0014b4069979ff7",
+     "pe_timestamp": "1998-04-29T16:04:41Z",
+     "file_version": "4.02.1210.0",
+     "image_base": "0x7acc0000",
+     "entry": "0x11730",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".idata",
+      "Shared",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "psyslibmfc.dll": {
+     "size": 106496,
+     "sha256": "94be26fe728fb5e3cda23398245846555f20774093346e39f1ba78ca48b5f3e5",
+     "pe_timestamp": "2003-10-17T12:15:17Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf876",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "rlmfc.dll": {
+     "size": 225280,
+     "sha256": "68e4d7d99d8db08bd05d414fa224eae921a72760ed8b93e377f8c51597ea2e61",
+     "pe_timestamp": "2003-10-17T12:11:58Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1ba90",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sndmfc.dll": {
+     "size": 106496,
+     "sha256": "82940ecb52cdf7ccbf9115f88582ae718f6da9ed8d2a0864e6078a067b41782c",
+     "pe_timestamp": "2003-10-17T12:14:46Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xebca",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sysinfo.dll": {
+     "size": 49152,
+     "sha256": "f82d757ccafbf914b07f41bb367a5067986a7b68169bed654ae1e66e5fda66a4",
+     "pe_timestamp": "2003-10-16T13:42:50Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x5ea8",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "t_graphmfc.dll": {
+     "size": 36864,
+     "sha256": "0d1fc2c9dae1af032b19e29eb8083a73fee95ffed32d97bbfe863f6aa91c8419",
+     "pe_timestamp": "2003-10-17T12:14:18Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3bcb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_audiomfc.dll": {
+     "size": 221184,
+     "sha256": "975efe0460c7417ed15778796c4362f7b24a908800bd53577c0c2a1a4ecebb27",
+     "pe_timestamp": "2003-10-17T12:15:11Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1cb7e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_basicmodesmfc.dll": {
+     "size": 315392,
+     "sha256": "7812180685d6cc1821b94c71739226ecd461052e2c204e46b824b486bdaf6895",
+     "pe_timestamp": "2003-10-17T12:18:08Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x2b183",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_gameobjectsmfc.dll": {
+     "size": 1912832,
+     "sha256": "98823044e9ba0e9dfd61c0008c1831a2372cfccd7a287314cc93e50b30ae2628",
+     "pe_timestamp": "2003-10-17T12:17:52Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x105348",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_helpersmfc.dll": {
+     "size": 53248,
+     "sha256": "770410fe92095c1e0f768f4e10168c8fc551bc0cf6aec03f83c21b12c426689e",
+     "pe_timestamp": "2003-10-17T12:13:20Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x505a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_inputmfc.dll": {
+     "size": 77824,
+     "sha256": "196dd65447d6614c7ede82fb6f4bf902712df1dbfe15df2589d99247dd69c27c",
+     "pe_timestamp": "2003-10-17T12:14:58Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x91eb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelmfc.dll": {
+     "size": 126976,
+     "sha256": "0c37c97e81d93619db6f0a4b03947c4a05a4a45aef50b5df970ee4a58463ccd7",
+     "pe_timestamp": "2003-10-17T12:14:27Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf441",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelruntimemfc.dll": {
+     "size": 118784,
+     "sha256": "42565f3579eaf1f2d592cd4b60db9257d1bb1cc5d9f6de17d4a57545c14252b3",
+     "pe_timestamp": "2003-10-17T12:14:41Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xe26a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_messagemfc.dll": {
+     "size": 135168,
+     "sha256": "0cb2b59eec07c6fec01e5390f2a06977c8bfd733005eca87218477baec2649de",
+     "pe_timestamp": "2003-10-17T12:14:34Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x11b3b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_modesmfc.dll": {
+     "size": 204800,
+     "sha256": "5491f25aa2d6986511c3af32754108dde2a0220c0aeb69c8db16f0f541c26556",
+     "pe_timestamp": "2003-10-17T12:15:27Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1827e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_physicalsimulationmfc.dll": {
+     "size": 860160,
+     "sha256": "cd97cb986712f7f540e7af83353f4980b6c7affc997bd657946b78ec3f77c99f",
+     "pe_timestamp": "2003-10-17T12:14:15Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x9c132",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_shareddbmfc.dll": {
+     "size": 434176,
+     "sha256": "02684e6465ea6097a50d01a48d785d98b3197df1966f4ccb1d18e3b576375c54",
+     "pe_timestamp": "2003-10-17T12:13:46Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3314b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    }
+   },
+   "drm": "none; carries ASCII 'MYTH/DEViANCE' at file offset 0xb6c",
+   "evidence": "game/mp2 (2015 DVD install) == maxpayne2_v1-01_crack.rar MaxPayne2.exe byte for byte; Kotaku 2010-05-12 documents the Myth signature on the Steam exe"
+  },
+  "demo-1.01-2003-10-20": {
+   "label": "US single-player demo installer (archive.org max-payne-2-demo). Unbranded 1.1.102.0 build dated 2003-10-20, three days after the 1.01 patch; 25 of 26 modules are byte-identical to steam-1.01-myth, SysInfo.dll is the older 1.0 one.",
+   "exe": {
+    "size": 1486848,
+    "sha256": "af40dc66fa8b99c358441fc11bb4cc68e1cb7b09d17195ae2ef58cfd78b2e8d0",
+    "pe_timestamp": "2003-10-20T13:35:26Z",
+    "file_version": "1, 1, 102, 0",
+    "image_base": "0x400000",
+    "entry": "0xd35f0",
+    "sections": [
+     ".text",
+     ".rdata",
+     ".data",
+     ".rsrc"
+    ]
+   },
+   "exe_name": "MaxPayne2Demo.exe",
+   "modules": {
+    "e2driver/binkw32.dll": {
+     "size": 375808,
+     "sha256": "2d0ae23a6175dc7b635c402a5e7e9542e923c0d1c376a8c5ef876ca0d5959d23",
+     "pe_timestamp": "2003-04-17T02:19:57Z",
+     "file_version": "1.5v",
+     "image_base": "0x30000000",
+     "entry": "0x6ab1",
+     "sections": [
+      ".text",
+      "BINK",
+      "BINK16",
+      "BINK4444",
+      "BINK5551",
+      "BINK32",
+      "BINK32A",
+      "BINK16X2",
+      "BINK32X2",
+      "BINK16MX",
+      "BINK32MX",
+      "BINK16M",
+      "BINK32M",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINKYUY2",
+      "BINK32R",
+      "BINK32RA",
+      "BINK32RX",
+      "BINK24",
+      "BINK24X2",
+      "BINK24M",
+      "BINK24R",
+      "BINK24RX",
+      "BINK24RM",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKUYVY",
+      "BINKYV12",
+      ".rdata",
+      ".data",
+      "BINKDATA",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "e2driver/e2_d3d8_driver_mfc.dll": {
+     "size": 495616,
+     "sha256": "9d72637c51f7a17dd9d95b079e5508ecbe8f1799c34395e0876945d741ff11ae",
+     "pe_timestamp": "2003-10-17T12:18:27Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x559b2",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".data1",
+      ".reloc"
+     ]
+    },
+    "e2mfc.dll": {
+     "size": 421888,
+     "sha256": "9107267fd91d101782f00689431d2faaf7ec8e1984b1a37a189f9c26c09d4d72",
+     "pe_timestamp": "2003-10-17T12:13:04Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3e65b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "eax.dll": {
+     "size": 135168,
+     "sha256": "e56ee2d67bfeebbbcaa154b61e0ef248b0a25d6a1e65450f0ed86231d1768e1c",
+     "pe_timestamp": "2001-12-11T20:52:23Z",
+     "file_version": "3.01",
+     "image_base": "0x10000000",
+     "entry": "0xe5fb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "grphmfc.dll": {
+     "size": 122880,
+     "sha256": "1a7c6974f66cd7633bcaa7ae799936b301acedb64549e8a0ab734d1e218e8248",
+     "pe_timestamp": "2003-10-17T12:12:03Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x13d1b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "kf2mfc.dll": {
+     "size": 368640,
+     "sha256": "ae16ab1360d20c1478334e9d55b989b782baf6db8a3f5a67d95537f882b469ee",
+     "pe_timestamp": "2003-10-17T12:15:53Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x35972",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "maxpayne2demo.exe": {
+     "size": 1486848,
+     "sha256": "af40dc66fa8b99c358441fc11bb4cc68e1cb7b09d17195ae2ef58cfd78b2e8d0",
+     "pe_timestamp": "2003-10-20T13:35:26Z",
+     "file_version": "1, 1, 102, 0",
+     "image_base": "0x400000",
+     "entry": "0xd35f0",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc"
+     ]
+    },
+    "mfc71.dll": {
+     "size": 1060864,
+     "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+     "pe_timestamp": "2003-03-19T05:19:57Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c140000",
+     "entry": "0xf41a",
+     "sections": [
+      ".text",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcp71.dll": {
+     "size": 499712,
+     "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+     "pe_timestamp": "2003-03-19T04:14:51Z",
+     "file_version": "7.10.3077.0",
+     "image_base": "0x7c3a0000",
+     "entry": "0x2db0",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "msvcr71.dll": {
+     "size": 348160,
+     "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+     "pe_timestamp": "2003-02-21T12:42:20Z",
+     "file_version": "7.10.3052.4",
+     "image_base": "0x7c340000",
+     "entry": "0x229f",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "oleacc.dll": {
+     "size": 176128,
+     "sha256": "195c173a2009ca957b93fad00f2bff24597cdba022258dddd0014b4069979ff7",
+     "pe_timestamp": "1998-04-29T16:04:41Z",
+     "file_version": "4.02.1210.0",
+     "image_base": "0x7acc0000",
+     "entry": "0x11730",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".idata",
+      "Shared",
+      ".rsrc",
+      ".reloc"
+     ]
+    },
+    "psyslibmfc.dll": {
+     "size": 106496,
+     "sha256": "94be26fe728fb5e3cda23398245846555f20774093346e39f1ba78ca48b5f3e5",
+     "pe_timestamp": "2003-10-17T12:15:17Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf876",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "rlmfc.dll": {
+     "size": 225280,
+     "sha256": "68e4d7d99d8db08bd05d414fa224eae921a72760ed8b93e377f8c51597ea2e61",
+     "pe_timestamp": "2003-10-17T12:11:58Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1ba90",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sndmfc.dll": {
+     "size": 106496,
+     "sha256": "82940ecb52cdf7ccbf9115f88582ae718f6da9ed8d2a0864e6078a067b41782c",
+     "pe_timestamp": "2003-10-17T12:14:46Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xebca",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "sysinfo.dll": {
+     "size": 45056,
+     "sha256": "eaf7c858d505ca3301e96bf915f50fb0b6ea7a6e61bab4dd97c89e3bc692964f",
+     "pe_timestamp": "2003-09-18T12:01:19Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x5178",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "t_graphmfc.dll": {
+     "size": 36864,
+     "sha256": "0d1fc2c9dae1af032b19e29eb8083a73fee95ffed32d97bbfe863f6aa91c8419",
+     "pe_timestamp": "2003-10-17T12:14:18Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3bcb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_audiomfc.dll": {
+     "size": 221184,
+     "sha256": "975efe0460c7417ed15778796c4362f7b24a908800bd53577c0c2a1a4ecebb27",
+     "pe_timestamp": "2003-10-17T12:15:11Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1cb7e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_basicmodesmfc.dll": {
+     "size": 315392,
+     "sha256": "7812180685d6cc1821b94c71739226ecd461052e2c204e46b824b486bdaf6895",
+     "pe_timestamp": "2003-10-17T12:18:08Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x2b183",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_gameobjectsmfc.dll": {
+     "size": 1912832,
+     "sha256": "98823044e9ba0e9dfd61c0008c1831a2372cfccd7a287314cc93e50b30ae2628",
+     "pe_timestamp": "2003-10-17T12:17:52Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x105348",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_helpersmfc.dll": {
+     "size": 53248,
+     "sha256": "770410fe92095c1e0f768f4e10168c8fc551bc0cf6aec03f83c21b12c426689e",
+     "pe_timestamp": "2003-10-17T12:13:20Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x505a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_inputmfc.dll": {
+     "size": 77824,
+     "sha256": "196dd65447d6614c7ede82fb6f4bf902712df1dbfe15df2589d99247dd69c27c",
+     "pe_timestamp": "2003-10-17T12:14:58Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x91eb",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelmfc.dll": {
+     "size": 126976,
+     "sha256": "0c37c97e81d93619db6f0a4b03947c4a05a4a45aef50b5df970ee4a58463ccd7",
+     "pe_timestamp": "2003-10-17T12:14:27Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xf441",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_levelruntimemfc.dll": {
+     "size": 118784,
+     "sha256": "42565f3579eaf1f2d592cd4b60db9257d1bb1cc5d9f6de17d4a57545c14252b3",
+     "pe_timestamp": "2003-10-17T12:14:41Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0xe26a",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_messagemfc.dll": {
+     "size": 135168,
+     "sha256": "0cb2b59eec07c6fec01e5390f2a06977c8bfd733005eca87218477baec2649de",
+     "pe_timestamp": "2003-10-17T12:14:34Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x11b3b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_modesmfc.dll": {
+     "size": 204800,
+     "sha256": "5491f25aa2d6986511c3af32754108dde2a0220c0aeb69c8db16f0f541c26556",
+     "pe_timestamp": "2003-10-17T12:15:27Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x1827e",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_physicalsimulationmfc.dll": {
+     "size": 860160,
+     "sha256": "cd97cb986712f7f540e7af83353f4980b6c7affc997bd657946b78ec3f77c99f",
+     "pe_timestamp": "2003-10-17T12:14:15Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x9c132",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    },
+    "x_shareddbmfc.dll": {
+     "size": 434176,
+     "sha256": "02684e6465ea6097a50d01a48d785d98b3197df1966f4ccb1d18e3b576375c54",
+     "pe_timestamp": "2003-10-17T12:13:46Z",
+     "file_version": "",
+     "image_base": "0x10000000",
+     "entry": "0x3314b",
+     "sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".reloc"
+     ]
+    }
+   },
+   "data": {
+    "ras": [
+     "MP2Demo_Data.ras 118,013,536",
+     "MP2Demo_English.ras 75,914,266",
+     "MP2Demo_Init.ras 392,965",
+     "MP2Demo_Levels.ras 81,895,176",
+     "MP2Demo_Music.ras 17,624,352",
+     "MP2Demo_Sounds.ras 14,407,418"
+    ]
+   },
+   "installer": {
+    "file": "maxpayne2demo.exe",
+    "size": 257534436,
+    "kind": "InstallShield 7 self-extractor",
+    "cab_layout": "data1.cab 310,221 B @111,145; data1.hdr 19,903 B @421,366; data2.cab 257,093,167 B @441,269"
+   },
+   "evidence": "unshield on the carved cabinets; 26 modules hashed against the other two builds"
+  }
+ },
+ "official_patch_1_01": {
+  "installer": "maxpayne2_v1-01_patch.exe",
+  "size": 5494124,
+  "sha256": "f36b27fd6f83aee353701a5c6806691ff379e235b6f1f55b3134592ce0e0e20f",
+  "changelog": "help/patch.htm: (1) fixed 'Exception: Bad Allocation' crash on Windows 98/Me while loading certain levels; (2) improved loading times on low-end computers; (3) improved Technical Support Tool to include CD-ROM model",
+  "zip_entry_date": "2003-10-21",
+  "installer_stub_pe_timestamp": "2002-12-02T18:31:43Z",
+  "resulting_exe": "not extracted: 7-Zip sees only the InstallShield runtime cabinet; the payload sits after it and the installer would have to run (Windows or Wine) to produce the updated files"
+ },
+ "install_layout": {
+  "retail-1.0-cd": "installer runs; MaxPayne2.exe, 1.486 MB? no: 2,669,317 B; msvc71 runtime goes to WinSysDir (System32), e2driver/ holds binkw32 + e2_d3d8",
+  "steam-1.01-myth": "flat folder: 27 modules + msvc71 runtime + Installer helpers (FirewallInstallHelper.dll 2008, GameuxInstallHelper.dll 2009) in the 2015 DVD bundle"
+ },
+ "changed_between_1_0_and_1_01": {
+  "note": "Diffed this session, PE section by PE section.",
+  "identical_module_code": [
+   "all 17 game DLLs except SysInfo.dll: .text byte-identical, only 3 bytes in .rdata (build stamp) and the PE timestamp/checksum differ",
+   "eax.dll",
+   "binkw32.dll",
+   "mfc71.dll",
+   "msvcp71.dll",
+   "msvcr71.dll",
+   "oleacc.dll"
+  ],
+  "recompiled": [
+   "SysInfo.dll: 20,480 -> 24,576 B .text, 94% of .text differs - this is where the 1.01 'Bad Allocation'/low-end loading fix lives"
+  ],
+  "exe": [
+   "1.0: SafeDisc-wrapped, 7 sections, entry 0x194347 in .jfwhz",
+   "1.01: clean, 4 sections, entry 0xd34f0",
+   ".text same size (929,792 B); 95/200 random 24-byte probes from the 1.01 .text are present verbatim in the 1.0 exe, so the code is the same build relocated, not different source"
+  ],
+  "data": [
+   "MP2_Init.ras byte-identical",
+   "1.01 patch installer is 5,494,124 B, far under the 1.2 GB of .ras, so level/dialogue data was not repacked"
+  ]
+ },
+ "never_released_on": [
+  "GOG",
+  "Mac",
+  "Linux",
+  "mobile"
+ ],
+ "sources": {
+  "retail_1_0_cd": "archive.org item max-payne-2-2003 (Install 1/2 + Play raw mode2 images, 4 InstallShield cabinets, 85/85 files test OK)",
+  "steam_1_01_myth": "game/mp2, installed from the 2015 'Max Payne 1&2' DVD image (archive.org max-payne-1-2., MaxPayne1&2.iso, Inno Setup repack); exe byte-identical to maxpayne2_v1-01_crack.rar MaxPayne2.exe",
+  "crack_signature": "Kotaku 2010-05-12, \"Is That A Cracked Version Of Max Payne 2 On Steam?\" (MYTH/DEViANCE logo in the Steam exe)",
+  "patch": "max-payne-2-2003/maxpayne2_v1-01_patch.rar and archive.org max-payne-2-v1.01 (ZIP dated 2003-10-21), identical bytes",
+  "release_dates": "Wikipedia Max Payne 2 infobox; Steam store API appdetails 12150 (release_date 6 Jan 2011)",
+  "steam_appinfo": "api.steamcmd.net/v1/info/12150: steam_release_date 2008-01-04, buildid 252035 (2014-05-01), depots 12151 base + 12152 en / 12154 it / 12155 de / 12156 ru, manifest 1390811977241465426 = 1,668,252,304 B"
+ }
+}

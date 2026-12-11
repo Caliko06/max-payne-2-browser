@@ -1,0 +1,37 @@
+# blur.vsh  (vs.1.1)
+source: MP2_Init.ras d4 + MP2_Data.ras d299, 160 B
+driver creation: e2_d3d8_driver_mfc.dll 0x10003ee7 CreateVertexShader(usage 0x10 software) and 0x10003f43 CreateVertexShader(usage 0, hardware), after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: X_GameObjectsMFC 0x100767f7 -> X_QuadRenderer ctor (X_HelpersMFC 0x10004afb setVertexShaderFromFile)
+for: 4-tap blur quad: uv + 4 offsets
+gate: INFERENCE: dynamic shadows, X_GameObjectsMFC 0x1007227e PixelShaderVersion >= 1.1 (else "Dynamic shadow caps check FAILED - reverting to static shadows")
+opcodes: add m4x4 mov
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): decoded
+tokens (25 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  fffe0101 00000014 c00f0000 90e40000 a0e40000 00000001 d00f0000 90e40001
+  00000002 e00f0000 90e40002 a0e40004 00000002 e00f0001 90e40002 a0e40005
+  00000002 e00f0002 90e40002 a0e40006 00000002 e00f0003 90e40002 a0e40007
+  0000ffff
+MP1 sm1.c disassembly of these tokens:
+    vs_1_1
+    m4x4 oPos, v0, c0
+    mov oD0, v1
+    add oT0, v2, c4
+    add oT1, v2, c5
+    add oT2, v2, c6
+    add oT3, v2, c7
+  sm1_wgsl output: 3037 bytes (not validated by a WGSL compiler)
+--- source ---
+vs.1.1
+
+; v0 = pos
+; v1 = diffuse
+; v2 = uv
+
+m4x4	oPos, v0, c0
+
+mov		oD0, v1
+
+add		oT0, v2, c4
+add		oT1, v2, c5
+add		oT2, v2, c6
+add		oT3, v2, c7

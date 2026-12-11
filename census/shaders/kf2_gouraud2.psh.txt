@@ -1,0 +1,17 @@
+# kf2_gouraud2.psh  (ps.1.0)
+source: KF2MFC.dll .rdata 0x1003a4b8..0x1003a4ec (4 literal lines, joined at 0x10005c51..0x10005ca0)
+driver creation: e2_d3d8_driver_mfc.dll 0x10004189 CreatePixelShader, after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: KF2MFC 0x10005cb2 P_Material::setPixelShader(name, source)
+for: texture * gouraud^2 material: r0 = v0*t0 + v1*t1
+gate: INFERENCE: KF2MFC 0x1000725f / 0x100076b7 PixelShaderVersion >= 1.0
+opcodes: mad mul tex
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): REFUSED ps_1_0 is not shader model 1
+tokens (15 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  ffff0100 00000042 b00f0000 00000042 b00f0001 00000005 800f0001 90e40001
+  b0e40001 00000004 800f0000 90e40000 b0e40000 80e40001 0000ffff
+--- source ---
+ps.1.0
+tex t0
+tex t1
+mul r1, v1, t1
+mad r0, v0, t0, r1

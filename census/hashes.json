@@ -1,0 +1,110 @@
+{
+ "e2driver/binkw32.dll": {
+  "sha256": "2d0ae23a6175dc7b635c402a5e7e9542e923c0d1c376a8c5ef876ca0d5959d23",
+  "size": 375808
+ },
+ "e2driver/e2_d3d8_driver_mfc.dll": {
+  "sha256": "9d72637c51f7a17dd9d95b079e5508ecbe8f1799c34395e0876945d741ff11ae",
+  "size": 495616
+ },
+ "e2mfc.dll": {
+  "sha256": "9107267fd91d101782f00689431d2faaf7ec8e1984b1a37a189f9c26c09d4d72",
+  "size": 421888
+ },
+ "eax.dll": {
+  "sha256": "e56ee2d67bfeebbbcaa154b61e0ef248b0a25d6a1e65450f0ed86231d1768e1c",
+  "size": 135168
+ },
+ "grphmfc.dll": {
+  "sha256": "1a7c6974f66cd7633bcaa7ae799936b301acedb64549e8a0ab734d1e218e8248",
+  "size": 122880
+ },
+ "kf2mfc.dll": {
+  "sha256": "ae16ab1360d20c1478334e9d55b989b782baf6db8a3f5a67d95537f882b469ee",
+  "size": 368640
+ },
+ "maxpayne2.exe": {
+  "sha256": "1e25cafc37174a607b58a38dfac796056f0f38f35d253b0b2d7677f9bd7bd010",
+  "size": 1486848
+ },
+ "mfc71.dll": {
+  "sha256": "4da5efdc46d126b45daeee8bc69c0ba2aa243589046b7dfd12a7e21b9bee6a32",
+  "size": 1060864
+ },
+ "msvcp71.dll": {
+  "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+  "size": 499712
+ },
+ "msvcr71.dll": {
+  "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+  "size": 348160
+ },
+ "oleacc.dll": {
+  "sha256": "195c173a2009ca957b93fad00f2bff24597cdba022258dddd0014b4069979ff7",
+  "size": 176128
+ },
+ "psyslibmfc.dll": {
+  "sha256": "94be26fe728fb5e3cda23398245846555f20774093346e39f1ba78ca48b5f3e5",
+  "size": 106496
+ },
+ "rlmfc.dll": {
+  "sha256": "68e4d7d99d8db08bd05d414fa224eae921a72760ed8b93e377f8c51597ea2e61",
+  "size": 225280
+ },
+ "sndmfc.dll": {
+  "sha256": "82940ecb52cdf7ccbf9115f88582ae718f6da9ed8d2a0864e6078a067b41782c",
+  "size": 106496
+ },
+ "sysinfo.dll": {
+  "sha256": "f82d757ccafbf914b07f41bb367a5067986a7b68169bed654ae1e66e5fda66a4",
+  "size": 49152
+ },
+ "t_graphmfc.dll": {
+  "sha256": "0d1fc2c9dae1af032b19e29eb8083a73fee95ffed32d97bbfe863f6aa91c8419",
+  "size": 36864
+ },
+ "x_audiomfc.dll": {
+  "sha256": "975efe0460c7417ed15778796c4362f7b24a908800bd53577c0c2a1a4ecebb27",
+  "size": 221184
+ },
+ "x_basicmodesmfc.dll": {
+  "sha256": "7812180685d6cc1821b94c71739226ecd461052e2c204e46b824b486bdaf6895",
+  "size": 315392
+ },
+ "x_gameobjectsmfc.dll": {
+  "sha256": "98823044e9ba0e9dfd61c0008c1831a2372cfccd7a287314cc93e50b30ae2628",
+  "size": 1912832
+ },
+ "x_helpersmfc.dll": {
+  "sha256": "770410fe92095c1e0f768f4e10168c8fc551bc0cf6aec03f83c21b12c426689e",
+  "size": 53248
+ },
+ "x_inputmfc.dll": {
+  "sha256": "196dd65447d6614c7ede82fb6f4bf902712df1dbfe15df2589d99247dd69c27c",
+  "size": 77824
+ },
+ "x_levelmfc.dll": {
+  "sha256": "0c37c97e81d93619db6f0a4b03947c4a05a4a45aef50b5df970ee4a58463ccd7",
+  "size": 126976
+ },
+ "x_levelruntimemfc.dll": {
+  "sha256": "42565f3579eaf1f2d592cd4b60db9257d1bb1cc5d9f6de17d4a57545c14252b3",
+  "size": 118784
+ },
+ "x_messagemfc.dll": {
+  "sha256": "0cb2b59eec07c6fec01e5390f2a06977c8bfd733005eca87218477baec2649de",
+  "size": 135168
+ },
+ "x_modesmfc.dll": {
+  "sha256": "5491f25aa2d6986511c3af32754108dde2a0220c0aeb69c8db16f0f541c26556",
+  "size": 204800
+ },
+ "x_physicalsimulationmfc.dll": {
+  "sha256": "cd97cb986712f7f540e7af83353f4980b6c7affc997bd657946b78ec3f77c99f",
+  "size": 860160
+ },
+ "x_shareddbmfc.dll": {
+  "sha256": "02684e6465ea6097a50d01a48d785d98b3197df1966f4ccb1d18e3b576375c54",
+  "size": 434176
+ }
+}

@@ -1,0 +1,10 @@
+cheat	level	before	after	verdict	evidence
+God Mode	01_Survival	old build: hp 250 -> 0.94..13 under fire (immortal flag [P+0x346]=1, no death); no cheat: hp 250 -> 0 (dies)	fixed build (adds C_SetInvulnerable(true)): hp 250 constant over 65 s with the same fight	PASS after fix	build/logs/cheatfx_{base,god,godfix}.log; not run in 03 (no foes in the opening)
+All Weapons	01_Survival	weapon 1, pockets [1]=4/160	weapon 12 (Colt), clip 30, every pocket at max	PASS	cheatfx_t0.log
+All Weapons	03_First_Hospital	unarmed: weapon 0, clip 1	weapon 12, clip 30, pockets full	PASS	cheatfx_h3w.log
+Infinite Ammo	01_Survival	fire 8: clip 16 -> 7 (no cheat); reload: clip 4, reserve 4 -> 0	fire 8: clip 16 -> 6; pocket flag +0xc = 1; reload: clip 16, reserve stays 4	PARTIAL: infinite reserve (engine C_SetInfiniteAmmo), the clip still drops when firing	cheatfx_ammoB.log ammoC.log
+Infinite Bullet Time	01_Survival	no cheat: meter [gm+0x12fc] 1.0 -> 0.49 in 6 s of bullet time	meter 0.994 at 2 s, 0.978 at 10 s (top-up every 400 ms), scale 0.6	PASS	cheatfx_t0..btinf.log, btg raw diff
+Infinite Bullet Time	03_First_Hospital	meter 1.0	0.994 at 2 s, 0.978 at 10 s	PASS	cheatfx_h3b.log
+Full Health	01_Survival	old build: hp 100 (set by C_SetHealth(0.4)) stays 100 after the item (one-shots never ran without a persistent cheat)	fixed build: hp 121.5 on resume, 249.99 after 14 s (the engine's c_addhealth heals 10 hp/s)	PASS after fix	cheatfx_hp.log hpm.log
+Painkillers	01_Survival	old build: pocket 11 = 0 after the item	fixed build: pocket 11 = 8 (engine max is 8, "+20" saturates)	PASS after fix (capped at 8)	cheatfx_hp2.log pkm.log
+NoClip	01_Survival	control (God item then hold W 8 s): x 17.25 -> -20.0	NoClip item: x 17.25 -> 13.97, y 5.97 -> 6.36, then stuck: C_EnableDOCollisions(false) is not a noclip	FAIL, not fixed	cheatfx_ncG.log ncN.log; no engine noclip call exists (C_* list of X_GameObjectsMFC.dll); C_TeleportXYZ needs (x,y,z,yaw,room)

@@ -1,0 +1,1355 @@
+{
+ "binkw32.dll": {
+  "base": "0x30000000",
+  "dll": true,
+  "entry": "0x30006ab1",
+  "exports": 85,
+  "file": "e2driver/binkw32.dll",
+  "image_size": "0x72000",
+  "imports": 116,
+  "relocs": 9840,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 54784,
+    "va": "0x30001000",
+    "vsize": 54512
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK",
+    "raw": 77312,
+    "va": "0x3000f000",
+    "vsize": 77210
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK16",
+    "raw": 6656,
+    "va": "0x30022000",
+    "vsize": 6429
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK4444",
+    "raw": 7680,
+    "va": "0x30024000",
+    "vsize": 7375
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK5551",
+    "raw": 6656,
+    "va": "0x30026000",
+    "vsize": 6374
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32",
+    "raw": 6656,
+    "va": "0x30028000",
+    "vsize": 6250
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32A",
+    "raw": 7680,
+    "va": "0x3002a000",
+    "vsize": 7360
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK16X2",
+    "raw": 3584,
+    "va": "0x3002c000",
+    "vsize": 3114
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32X2",
+    "raw": 3584,
+    "va": "0x3002d000",
+    "vsize": 3238
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK16MX",
+    "raw": 1024,
+    "va": "0x3002e000",
+    "vsize": 515
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32MX",
+    "raw": 1024,
+    "va": "0x3002f000",
+    "vsize": 687
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK16M",
+    "raw": 512,
+    "va": "0x30030000",
+    "vsize": 503
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32M",
+    "raw": 1024,
+    "va": "0x30031000",
+    "vsize": 547
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKYUY2",
+    "raw": 512,
+    "va": "0x30032000",
+    "vsize": 361
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKYUY2",
+    "raw": 3584,
+    "va": "0x30033000",
+    "vsize": 3455
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKYUY2",
+    "raw": 512,
+    "va": "0x30034000",
+    "vsize": 492
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKYUY2",
+    "raw": 512,
+    "va": "0x30035000",
+    "vsize": 292
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32R",
+    "raw": 5632,
+    "va": "0x30036000",
+    "vsize": 5226
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32RA",
+    "raw": 6144,
+    "va": "0x30038000",
+    "vsize": 5696
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK32RX",
+    "raw": 3584,
+    "va": "0x3003a000",
+    "vsize": 3238
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24",
+    "raw": 7680,
+    "va": "0x3003b000",
+    "vsize": 7350
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24X2",
+    "raw": 4608,
+    "va": "0x3003d000",
+    "vsize": 4190
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24M",
+    "raw": 1024,
+    "va": "0x3003f000",
+    "vsize": 714
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24R",
+    "raw": 6656,
+    "va": "0x30040000",
+    "vsize": 6182
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24RX",
+    "raw": 4608,
+    "va": "0x30042000",
+    "vsize": 4190
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINK24RM",
+    "raw": 1024,
+    "va": "0x30044000",
+    "vsize": 804
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKUYVY",
+    "raw": 512,
+    "va": "0x30045000",
+    "vsize": 488
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKUYVY",
+    "raw": 512,
+    "va": "0x30046000",
+    "vsize": 369
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKUYVY",
+    "raw": 4096,
+    "va": "0x30047000",
+    "vsize": 3599
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKUYVY",
+    "raw": 512,
+    "va": "0x30048000",
+    "vsize": 327
+   },
+   {
+    "flags": "0x60000020",
+    "name": "BINKYV12",
+    "raw": 1024,
+    "va": "0x30049000",
+    "vsize": 704
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 45056,
+    "va": "0x3004a000",
+    "vsize": 44823
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 2560,
+    "va": "0x30055000",
+    "vsize": 13412
+   },
+   {
+    "flags": "0xc0000040",
+    "name": "BINKDATA",
+    "raw": 65024,
+    "va": "0x30059000",
+    "vsize": 64688
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 8704,
+    "va": "0x30069000",
+    "vsize": 8496
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 21504,
+    "va": "0x3006c000",
+    "vsize": 21348
+   }
+  ]
+ },
+ "e2_d3d8_driver_mfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x100559b2",
+  "exports": 278,
+  "file": "e2driver/e2_d3d8_driver_mfc.dll",
+  "image_size": "0x87000",
+  "imports": 414,
+  "relocs": 8842,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 356352,
+    "va": "0x10001000",
+    "vsize": 353397
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 86016,
+    "va": "0x10058000",
+    "vsize": 84504
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 20480,
+    "va": "0x1006d000",
+    "vsize": 74084
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data1",
+    "raw": 4096,
+    "va": "0x10080000",
+    "vsize": 2304
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 24576,
+    "va": "0x10081000",
+    "vsize": 24568
+   }
+  ]
+ },
+ "e2mfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1003e65b",
+  "exports": 1264,
+  "file": "e2mfc.dll",
+  "image_size": "0x6a000",
+  "imports": 112,
+  "relocs": 10298,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 266240,
+    "va": "0x10001000",
+    "vsize": 265307
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 118784,
+    "va": "0x10042000",
+    "vsize": 116934
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1005f000",
+    "vsize": 14928
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 28672,
+    "va": "0x10063000",
+    "vsize": 27132
+   }
+  ]
+ },
+ "eax.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000e5fb",
+  "exports": 7,
+  "file": "eax.dll",
+  "image_size": "0x21000",
+  "imports": 67,
+  "relocs": 1756,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 90112,
+    "va": "0x10001000",
+    "vsize": 87541
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 8192,
+    "va": "0x10017000",
+    "vsize": 6683
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 20480,
+    "va": "0x10019000",
+    "vsize": 18244
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 4096,
+    "va": "0x1001e000",
+    "vsize": 936
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x1001f000",
+    "vsize": 5710
+   }
+  ]
+ },
+ "grphmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10013d1b",
+  "exports": 116,
+  "file": "grphmfc.dll",
+  "image_size": "0x1e000",
+  "imports": 75,
+  "relocs": 1628,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 81920,
+    "va": "0x10001000",
+    "vsize": 79845
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 24576,
+    "va": "0x10015000",
+    "vsize": 22232
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1001b000",
+    "vsize": 2148
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x1001c000",
+    "vsize": 6238
+   }
+  ]
+ },
+ "kf2mfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10035972",
+  "exports": 585,
+  "file": "kf2mfc.dll",
+  "image_size": "0x5b000",
+  "imports": 221,
+  "relocs": 7448,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 233472,
+    "va": "0x10001000",
+    "vsize": 229604
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 102400,
+    "va": "0x1003a000",
+    "vsize": 101059
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x10053000",
+    "vsize": 7272
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 24576,
+    "va": "0x10055000",
+    "vsize": 24202
+   }
+  ]
+ },
+ "maxpayne2.exe": {
+  "base": "0x400000",
+  "dll": false,
+  "entry": "0x4d34f0",
+  "exports": 0,
+  "file": "maxpayne2.exe",
+  "image_size": "0x16da50",
+  "imports": 1856,
+  "relocs": 0,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 929792,
+    "va": "0x401000",
+    "vsize": 929792
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 368640,
+    "va": "0x4e4000",
+    "vsize": 368038
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 102400,
+    "va": "0x53e000",
+    "vsize": 113768
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 81920,
+    "va": "0x55a000",
+    "vsize": 80464
+   }
+  ]
+ },
+ "mfc71.dll": {
+  "base": "0x7c140000",
+  "dll": true,
+  "entry": "0x7c14f41a",
+  "exports": 6443,
+  "file": "mfc71.dll",
+  "image_size": "0x103000",
+  "imports": 560,
+  "relocs": 31200,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 901120,
+    "va": "0x7c141000",
+    "vsize": 897494
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 40960,
+    "va": "0x7c21d000",
+    "vsize": 39276
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 49152,
+    "va": "0x7c227000",
+    "vsize": 46200
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 65536,
+    "va": "0x7c233000",
+    "vsize": 64112
+   }
+  ]
+ },
+ "msvcp71.dll": {
+  "base": "0x7c3a0000",
+  "dll": true,
+  "entry": "0x7c3a2db0",
+  "exports": 2903,
+  "file": "msvcp71.dll",
+  "image_size": "0x7b000",
+  "imports": 109,
+  "relocs": 6010,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 192512,
+    "va": "0x7c3a1000",
+    "vsize": 191640
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 274432,
+    "va": "0x7c3d0000",
+    "vsize": 272946
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 8192,
+    "va": "0x7c413000",
+    "vsize": 8552
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 4096,
+    "va": "0x7c416000",
+    "vsize": 960
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 16384,
+    "va": "0x7c417000",
+    "vsize": 12484
+   }
+  ]
+ },
+ "msvcr71.dll": {
+  "base": "0x7c340000",
+  "dll": true,
+  "entry": "0x7c34229f",
+  "exports": 837,
+  "file": "msvcr71.dll",
+  "image_size": "0x56000",
+  "imports": 154,
+  "relocs": 5278,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 233472,
+    "va": "0x7c341000",
+    "vsize": 232360
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 69632,
+    "va": "0x7c37a000",
+    "vsize": 65600
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 24576,
+    "va": "0x7c38b000",
+    "vsize": 26656
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 4096,
+    "va": "0x7c392000",
+    "vsize": 952
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 12288,
+    "va": "0x7c393000",
+    "vsize": 11108
+   }
+  ]
+ },
+ "oleacc.dll": {
+  "base": "0x7acc0000",
+  "dll": true,
+  "entry": "0x7acd1730",
+  "exports": 16,
+  "file": "oleacc.dll",
+  "image_size": "0x2b000",
+  "imports": 132,
+  "relocs": 3402,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 118784,
+    "va": "0x7acc1000",
+    "vsize": 114882
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 12288,
+    "va": "0x7acde000",
+    "vsize": 8414
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x7ace1000",
+    "vsize": 3112
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".idata",
+    "raw": 4096,
+    "va": "0x7ace2000",
+    "vsize": 3390
+   },
+   {
+    "flags": "0xd0000040",
+    "name": "Shared",
+    "raw": 8192,
+    "va": "0x7ace3000",
+    "vsize": 5180
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rsrc",
+    "raw": 16384,
+    "va": "0x7ace5000",
+    "vsize": 13424
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x7ace9000",
+    "vsize": 7436
+   }
+  ]
+ },
+ "psyslibmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000f876",
+  "exports": 51,
+  "file": "psyslibmfc.dll",
+  "image_size": "0x1a000",
+  "imports": 168,
+  "relocs": 1980,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 65536,
+    "va": "0x10001000",
+    "vsize": 63099
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 24576,
+    "va": "0x10011000",
+    "vsize": 21640
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x10017000",
+    "vsize": 1952
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x10018000",
+    "vsize": 7672
+   }
+  ]
+ },
+ "rlmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1001ba90",
+  "exports": 503,
+  "file": "rlmfc.dll",
+  "image_size": "0x61000",
+  "imports": 136,
+  "relocs": 6286,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 118784,
+    "va": "0x10001000",
+    "vsize": 117316
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 69632,
+    "va": "0x1001e000",
+    "vsize": 65735
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 12288,
+    "va": "0x1002f000",
+    "vsize": 180632
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 20480,
+    "va": "0x1005c000",
+    "vsize": 18226
+   }
+  ]
+ },
+ "sndmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000ebca",
+  "exports": 220,
+  "file": "sndmfc.dll",
+  "image_size": "0x1a000",
+  "imports": 137,
+  "relocs": 2244,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 61440,
+    "va": "0x10001000",
+    "vsize": 59572
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 28672,
+    "va": "0x10010000",
+    "vsize": 26630
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x10017000",
+    "vsize": 2704
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x10018000",
+    "vsize": 7720
+   }
+  ]
+ },
+ "sysinfo.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10005ea8",
+  "exports": 69,
+  "file": "sysinfo.dll",
+  "image_size": "0xe000",
+  "imports": 76,
+  "relocs": 1024,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 24576,
+    "va": "0x10001000",
+    "vsize": 21470
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 12288,
+    "va": "0x10007000",
+    "vsize": 11288
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1000a000",
+    "vsize": 9880
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 4096,
+    "va": "0x1000d000",
+    "vsize": 3908
+   }
+  ]
+ },
+ "t_graphmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10003bcb",
+  "exports": 24,
+  "file": "t_graphmfc.dll",
+  "image_size": "0x9000",
+  "imports": 54,
+  "relocs": 554,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 16384,
+    "va": "0x10001000",
+    "vsize": 12715
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 8192,
+    "va": "0x10005000",
+    "vsize": 6376
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x10007000",
+    "vsize": 1020
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 4096,
+    "va": "0x10008000",
+    "vsize": 3360
+   }
+  ]
+ },
+ "x_audiomfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1001cb7e",
+  "exports": 303,
+  "file": "x_audiomfc.dll",
+  "image_size": "0x37000",
+  "imports": 295,
+  "relocs": 6248,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 122880,
+    "va": "0x10001000",
+    "vsize": 122548
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 65536,
+    "va": "0x1001f000",
+    "vsize": 62266
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 8192,
+    "va": "0x1002f000",
+    "vsize": 10860
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 20480,
+    "va": "0x10032000",
+    "vsize": 18760
+   }
+  ]
+ },
+ "x_basicmodesmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1002b183",
+  "exports": 94,
+  "file": "x_basicmodesmfc.dll",
+  "image_size": "0x50000",
+  "imports": 278,
+  "relocs": 9558,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 188416,
+    "va": "0x10001000",
+    "vsize": 185972
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 69632,
+    "va": "0x1002f000",
+    "vsize": 67692
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 20480,
+    "va": "0x10040000",
+    "vsize": 29900
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 32768,
+    "va": "0x10048000",
+    "vsize": 29218
+   }
+  ]
+ },
+ "x_gameobjectsmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10105348",
+  "exports": 1154,
+  "file": "x_gameobjectsmfc.dll",
+  "image_size": "0x1d6000",
+  "imports": 1230,
+  "relocs": 60778,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 1150976,
+    "va": "0x10001000",
+    "vsize": 1149236
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 458752,
+    "va": "0x1011a000",
+    "vsize": 458729
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 118784,
+    "va": "0x1018a000",
+    "vsize": 127980
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 180224,
+    "va": "0x101aa000",
+    "vsize": 178448
+   }
+  ]
+ },
+ "x_helpersmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000505a",
+  "exports": 93,
+  "file": "x_helpersmfc.dll",
+  "image_size": "0xd000",
+  "imports": 149,
+  "relocs": 936,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 20480,
+    "va": "0x10001000",
+    "vsize": 18373
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 16384,
+    "va": "0x10006000",
+    "vsize": 15882
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1000a000",
+    "vsize": 1312
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x1000b000",
+    "vsize": 4316
+   }
+  ]
+ },
+ "x_inputmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x100091eb",
+  "exports": 167,
+  "file": "x_inputmfc.dll",
+  "image_size": "0x14000",
+  "imports": 73,
+  "relocs": 2110,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 36864,
+    "va": "0x10001000",
+    "vsize": 36725
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 24576,
+    "va": "0x1000a000",
+    "vsize": 22486
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x10010000",
+    "vsize": 6932
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x10012000",
+    "vsize": 7204
+   }
+  ]
+ },
+ "x_levelmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000f441",
+  "exports": 310,
+  "file": "x_levelmfc.dll",
+  "image_size": "0x1f000",
+  "imports": 161,
+  "relocs": 2262,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 65536,
+    "va": "0x10001000",
+    "vsize": 62388
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 40960,
+    "va": "0x10011000",
+    "vsize": 38312
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1001b000",
+    "vsize": 2392
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 12288,
+    "va": "0x1001c000",
+    "vsize": 8300
+   }
+  ]
+ },
+ "x_levelruntimemfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1000e26a",
+  "exports": 255,
+  "file": "x_levelruntimemfc.dll",
+  "image_size": "0x1d000",
+  "imports": 175,
+  "relocs": 1602,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 61440,
+    "va": "0x10001000",
+    "vsize": 57700
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 40960,
+    "va": "0x10010000",
+    "vsize": 37559
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1001a000",
+    "vsize": 1592
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 8192,
+    "va": "0x1001b000",
+    "vsize": 7130
+   }
+  ]
+ },
+ "x_messagemfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x10011b3b",
+  "exports": 240,
+  "file": "x_messagemfc.dll",
+  "image_size": "0x21000",
+  "imports": 86,
+  "relocs": 3120,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 77824,
+    "va": "0x10001000",
+    "vsize": 74068
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 36864,
+    "va": "0x10014000",
+    "vsize": 34785
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 4096,
+    "va": "0x1001d000",
+    "vsize": 4048
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 12288,
+    "va": "0x1001e000",
+    "vsize": 10512
+   }
+  ]
+ },
+ "x_modesmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1001827e",
+  "exports": 538,
+  "file": "x_modesmfc.dll",
+  "image_size": "0x32000",
+  "imports": 179,
+  "relocs": 4852,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 102400,
+    "va": "0x10001000",
+    "vsize": 101620
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 73728,
+    "va": "0x1001a000",
+    "vsize": 73443
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 8192,
+    "va": "0x1002c000",
+    "vsize": 7128
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 16384,
+    "va": "0x1002e000",
+    "vsize": 15588
+   }
+  ]
+ },
+ "x_physicalsimulationmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1009c132",
+  "exports": 604,
+  "file": "x_physicalsimulationmfc.dll",
+  "image_size": "0xd4000",
+  "imports": 160,
+  "relocs": 17914,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 655360,
+    "va": "0x10001000",
+    "vsize": 654612
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 139264,
+    "va": "0x100a1000",
+    "vsize": 135470
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 8192,
+    "va": "0x100c3000",
+    "vsize": 13416
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 53248,
+    "va": "0x100c7000",
+    "vsize": 49416
+   }
+  ]
+ },
+ "x_shareddbmfc.dll": {
+  "base": "0x10000000",
+  "dll": true,
+  "entry": "0x1003314b",
+  "exports": 946,
+  "file": "x_shareddbmfc.dll",
+  "image_size": "0x6e000",
+  "imports": 111,
+  "relocs": 11964,
+  "sections": [
+   {
+    "flags": "0x60000020",
+    "name": ".text",
+    "raw": 233472,
+    "va": "0x10001000",
+    "vsize": 229444
+   },
+   {
+    "flags": "0x40000040",
+    "name": ".rdata",
+    "raw": 139264,
+    "va": "0x1003a000",
+    "vsize": 138996
+   },
+   {
+    "flags": "0xc0000040",
+    "name": ".data",
+    "raw": 20480,
+    "va": "0x1005c000",
+    "vsize": 34088
+   },
+   {
+    "flags": "0x42000040",
+    "name": ".reloc",
+    "raw": 36864,
+    "va": "0x10065000",
+    "vsize": 33122
+   }
+  ]
+ }
+}

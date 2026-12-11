@@ -1,0 +1,36 @@
+# blur.psh  (ps.1.1)
+source: MP2_Init.ras d4 + MP2_Data.ras d299, 120 B
+driver creation: e2_d3d8_driver_mfc.dll 0x10004189 CreatePixelShader, after the driver-internal D3DX8 0.91 assembler call 0x100254ff (D3DXAssembleShader)
+requested by: X_GameObjectsMFC 0x100767f7 -> X_HelpersMFC 0x10004b1a setPixelShaderFromFile
+for: 4-tap weighted blur
+gate: same as blur.vsh
+opcodes: mad mul tex
+MP1 host/sm1.c (unchanged, census/shaders/tools/harness.c): decoded
+tokens (29 dwords; assembled by census/shaders/tools/sm1asm.py, semantics-equivalent to D3DX output, not byte-identical: D3DX may add comment tokens):
+  ffff0101 00000042 b00f0000 00000042 b00f0001 00000042 b00f0002 00000042
+  b00f0003 00000005 800f0000 b0e40000 a0e40000 00000004 800f0000 b0e40001
+  a0e40001 80e40000 00000004 800f0000 b0e40002 a0e40002 80e40000 00000004
+  800f0000 b0e40003 a0e40003 80e40000 0000ffff
+MP1 sm1.c disassembly of these tokens:
+    ps_1_1
+    tex t0
+    tex t1
+    tex t2
+    tex t3
+    mul r0, t0, c0
+    mad r0, t1, c1, r0
+    mad r0, t2, c2, r0
+    mad r0, t3, c3, r0
+  sm1_wgsl output: 3203 bytes (not validated by a WGSL compiler)
+--- source ---
+ps.1.1
+
+tex	t0
+tex t1
+tex t2
+tex t3
+
+mul	r0, t0, c0
+mad r0, t1, c1, r0
+mad	r0, t2, c2, r0
+mad	r0, t3, c3, r0

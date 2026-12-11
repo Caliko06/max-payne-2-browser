@@ -1,0 +1,902 @@
+{
+ "03_First_Hospital": {
+  "ldb": "03_First_Hospital.ldb",
+  "next": "04_Warehouse",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(hospital_end);",
+   "at": 126695,
+   "in": "::startroom::initialization.end_level"
+  },
+  "exit": [
+   "::morgue::camera4.start"
+  ],
+  "send": [
+   "::morgue::camera4->FSM_StartTimer(cut);"
+  ],
+  "direct": [
+   "::startroom::initialization->FSM_Send(end_level);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(hospital_end);"
+  ],
+  "why": "first hop; chain morgue::camera4.start -[@589346]-> morgue::camera4.cut -[@589676]-> morgue::camera4.fadeout -[@589742]-> morgue::camera4.stop -[@589431]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(hospital_end); @126695",
+  "ff": [
+   {
+    "name": "Cinematic 030",
+    "t": "::intensive::t_toggle_cine_030.t_activate",
+    "send": [
+     "::intensive::t_toggle_cine_030->FSM_StartTimer(1);",
+     "MaxPayne_GameMode->GM_ChangeMotionBlur(0.8,0xccffaa,0.4,1,2);",
+     "::intensive::t_toggle_cine_030->FSM_Send(start_030);"
+    ],
+    "direct": [
+     "player->FSM_Send(030_starts);"
+    ],
+    "why": "trigger handler replayed; chain intensive::t_toggle_cine_030.t_activate -[@625277]-> intensive::t_toggle_cine_030.start_030 -[@625099]-> player.030_starts sends mocap_cinematic_mode_on @15011"
+   },
+   {
+    "name": "Cinematic 035",
+    "t": "::surgery_area::t_035.t_activate",
+    "send": [
+     "::outside::lightning_randomizer_parent::soundtrack_controller->FSM_Switch(max_inside);",
+     "player->FSM_Send(035_starts);",
+     "::intensive_outside::siren->FSM_Send(stop);",
+     "::surgery_area::t_035->FSM_Switch(normal);"
+    ],
+    "direct": [
+     "player->FSM_Send(035_starts);"
+    ],
+    "why": "trigger handler replayed; chain surgery_area::t_035.t_activate -[@181158]-> player.035_starts sends mocap_cinematic_mode_on @16705"
+   },
+   {
+    "name": "Cinematic 040",
+    "t": "::surgery_area::t_rain01.t_activate",
+    "send": [
+     "::intensive_outside::rain->FSM_Send(stop);",
+     "::surgery_area::040_cine_control->FSM_Send(start);",
+     "::surgery_area::t_rain01->FSM_Switch(normal);"
+    ],
+    "direct": [
+     "player->FSM_Send(040_starts);"
+    ],
+    "why": "trigger handler replayed; chain surgery_area::t_rain01.t_activate -[@200370]-> surgery_area::040_cine_control.start -[@153589]-> player.040_starts sends mocap_cinematic_mode_on @17961"
+   },
+   {
+    "name": "Cinematic 060",
+    "t": "::lobby::Trigger_00.t_activate",
+    "send": [
+     "player->FSM_Send(060_starts);",
+     "::lobby::Trigger_00->T_Enable(false);"
+    ],
+    "direct": [
+     "player->FSM_Send(060_starts);"
+    ],
+    "why": "trigger handler replayed; chain lobby::trigger_00.t_activate -[@147058]-> player.060_starts sends mocap_cinematic_mode_on @19206"
+   }
+  ]
+ },
+ "04_Warehouse": {
+  "ldb": "04_Warehouse.ldb",
+  "next": "05_First_Vodka",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end);",
+   "at": 29475,
+   "in": "player.140_ends"
+  },
+  "exit": [
+   "::backside::end_cine_safetrigger.t_activate"
+  ],
+  "send": [
+   "::backside::end_cine_safetrigger->FSM_Send(activate);"
+  ],
+  "direct": [
+   "player->FSM_Send(140_begins);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end);"
+  ],
+  "why": "trigger handler replayed; chain backside::end_cine_safetrigger.t_activate -[@69376]-> backside::end_cine_safetrigger.activate -[@69255]-> player.140_begins -[@0]-> player.140_ends sends MaxPayne_GameMode->GM_SendMessageBatch(warehouse_end); @29475",
+  "ff": [
+   {
+    "name": "Cinematic 100",
+    "t": "::hall01::t_cine.t_activate",
+    "send": [
+     "::hall01::t_cine->T_Enable(false);",
+     "::hall01::t_cine->FSM_StartTimer(1);",
+     "::hall01::TV_Button04->FSM_Send(start_show);",
+     "::hall01::TV_Button04->FSM_Send(toggle);",
+     "::hall01::t_cine->FSM_Send(cinematic_100);"
+    ],
+    "direct": [
+     "::hall01::t_cine->FSM_Send(cinematic_100);"
+    ],
+    "why": "trigger handler replayed; chain hall01::t_cine.t_activate -[@497014]-> hall01::t_cine.cinematic_100 sends mocap_cinematic_mode_on @496657"
+   },
+   {
+    "name": "Cinematic 110",
+    "t": "::hall01::t_cinematic_110.t_activate",
+    "send": [
+     "::hall01::t_cinematic_110->T_Enable(false);",
+     "::hall01::t_cinematic_110->FSM_StartTimer(cine_timer);",
+     "::startroom::door_parent::d_door_to_yard::prefab::door->FSM_Send(Lock);"
+    ],
+    "direct": [
+     "::hall01::t_cinematic_110->FSM_Send(cinematic_110);"
+    ],
+    "why": "trigger handler replayed; chain hall01::t_cinematic_110.t_activate -[@505931]-> hall01::t_cinematic_110.cine_timer -[@506210]-> hall01::t_cinematic_110.cinematic_110 sends mocap_cinematic_mode_on @505267"
+   },
+   {
+    "name": "Cinematic 130",
+    "t": "::workshop::t_cinematic_130.t_activate",
+    "send": [
+     "::workshop::t_cinematic_130->T_Enable(false);",
+     "::workshop::t_cinematic_130->FSM_Send(cinematic_130);",
+     "::hall_center::door_to_hall_center->FSM_Send(close);",
+     "::hall_center::prefab_door_panel02::prefab::panel->FSM_Send(switch_off);",
+     "::staircase::d_door_to_staircase::prefab::door->FSM_Send(Lock);",
+     "::workshop_storage::counter01->A_StopAll3DSounds(\"\");",
+     "MaxPayne_HUDMode->MPHM_FlashToColor(0x000000ff,0,0.1,0.5);"
+    ],
+    "direct": [
+     "::workshop::t_cinematic_130->FSM_Send(cinematic_130);"
+    ],
+    "why": "trigger handler replayed; chain workshop::t_cinematic_130.t_activate -[@291487]-> workshop::t_cinematic_130.cinematic_130 sends mocap_cinematic_mode_on @290540"
+   },
+   {
+    "name": "Cinematic 135",
+    "t": "::hall01::t_cinematic_135.t_activate",
+    "send": [
+     "::hall01::t_cinematic_135->FSM_StartTimer(fade);",
+     "::hall01::t_cinematic_135->T_Enable(false);"
+    ],
+    "direct": [
+     "::hall01::t_cinematic_135->FSM_Send(cinematic_135);"
+    ],
+    "why": "trigger handler replayed; chain hall01::t_cinematic_135.t_activate -[@504257]-> hall01::t_cinematic_135.fade -[@505002]-> hall01::t_cinematic_135.cinematic_135 sends mocap_cinematic_mode_on @503165"
+   }
+  ]
+ },
+ "05_First_Vodka": {
+  "ldb": "05_First_Vodka.ldb",
+  "next": "06_First_Dream",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end);",
+   "at": 826901,
+   "in": "::startroom::Start_FSM.end"
+  },
+  "exit": [
+   "::17_endroom::end_trigger.t_activate"
+  ],
+  "send": [
+   "player->FSM_Send(170_begins);"
+  ],
+  "direct": [
+   "::startroom::Start_FSM->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end);"
+  ],
+  "why": "counter full: the line it sends on; chain 17_endroom::end_trigger.t_activate -[@138904]-> 17_endroom::end_counter.add -[@138718]-> player.170_begins -[@0]-> player.170_ends -[@37843]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(first_vodka_end); @826901",
+  "ff": [
+   {
+    "name": "Cinematic 160",
+    "t": "::15_lobbybar::2nd_lobby_group_death_counter.start_cine160",
+    "send": [
+     "player->FSM_Send(160_begins);"
+    ],
+    "direct": [
+     "player->FSM_Send(160_begins);"
+    ],
+    "why": "counter full: the line it sends on; chain 15_lobbybar::2nd_lobby_group_death_counter.start_cine160 -[@94461]-> player.160_begins sends mocap_cinematic_mode_on @34641"
+   }
+  ]
+ },
+ "06_First_Dream": {
+  "ldb": "06_First_Dream.ldb",
+  "next": "07_Maxs_Apartment",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end);",
+   "at": 278451,
+   "in": "::StartRoom::End_controller.timer_3_fadeout"
+  },
+  "exit": [
+   "::10_Interrogation::Interrogation_Master.ondeath"
+  ],
+  "send": [
+   "::10_Interrogation::Interrogation_Master->FSM_Send(touch);"
+  ],
+  "direct": [
+   "::StartRoom::End_controller->FSM_StartTimer(timer_3_fadeout);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end);"
+  ],
+  "why": "counter full: the line it sends on; chain 10_interrogation::interrogation_master.ondeath -[@21315]-> 10_interrogation::interrogation_master.touch -[@17831]-> 10_interrogation::interrogation_master.end_interrogation -[@21127]-> startroom::end_controller.timer_0 -[@277795]-> startroom::end_controller.timer_1 -[@277923]-> startroom::end_controller.timer_2 -[@278298]-> startroom::end_controller.timer_3_fadeout sends MaxPayne_GameMode->GM_SendMessageBatch(first_dream_end); @278451",
+  "ff": [
+   {
+    "name": "Cinematic 190",
+    "t": "::10_Interrogation::Trigger_00.t_activate",
+    "send": [
+     "::10_Interrogation::Trigger_00->T_Enable(false);",
+     "::10_Interrogation::Interrogation_Master->FSM_StartTimer(01_cinematic_190);",
+     "player->C_RemoveAllWeapons(Empty);"
+    ],
+    "direct": [
+     "::10_Interrogation::Interrogation_Master->FSM_StartTimer(01_cinematic_190);"
+    ],
+    "why": "trigger handler replayed; chain 10_interrogation::trigger_00.t_activate -[@16245]-> 10_interrogation::interrogation_master.01_cinematic_190 sends mocap_cinematic_mode_on @18007"
+   }
+  ]
+ },
+ "07_Maxs_Apartment": {
+  "ldb": "07_Maxs_Apartment.ldb",
+  "next": "07_Maxs_Apartment_B",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end);",
+   "at": 33420,
+   "in": "player.242_ends"
+  },
+  "exit": [
+   "::End_Room01::t_speak.t_activate"
+  ],
+  "send": [
+   "::End_Room01::t_speak->T_Enable(false);",
+   "player->FSM_Send(242_starts);"
+  ],
+  "direct": [
+   "player->FSM_Send(242_starts);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end);"
+  ],
+  "why": "trigger handler replayed; chain end_room01::t_speak.t_activate -[@1017946]-> player.242_starts -[@0]-> player.242_ends sends MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_end); @33420",
+  "ff": [
+   {
+    "name": "Cinematic 240",
+    "t": "::basement::t_janitor.t_activate",
+    "send": [
+     "::basement::t_janitor->T_Enable(false);",
+     "player->FSM_Send(240_starts);",
+     "::first_floor_corridor03::t_enemies->T_Enable(1);",
+     "::first_floor_corridor04::npc01_g0->FSM_Send(die);"
+    ],
+    "direct": [
+     "player->FSM_Send(240_starts);"
+    ],
+    "why": "trigger handler replayed; chain basement::t_janitor.t_activate -[@797570]-> player.240_starts sends mocap_cinematic_mode_on @32510"
+   }
+  ]
+ },
+ "07_Maxs_Apartment_B": {
+  "ldb": "07_Maxs_Apartment_B.ldb",
+  "next": "08_First_Address_Unknown",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end);",
+   "at": 24719,
+   "in": "::yard::fsm_end_messages.end"
+  },
+  "exit": [
+   "::yard::t_enemies02.ondeath"
+  ],
+  "send": [
+   "::yard::fsm_end->FSM_StartTimer(end);"
+  ],
+  "direct": [
+   "::yard::fsm_end_messages->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end);"
+  ],
+  "why": "counter full: the line it sends on; chain yard::t_enemies02.ondeath -[@33404]-> yard::fsm_end.killed -[@89965]-> yard::fsm_end.end -[@90825]-> yard::fsm_end.end2 -[@91249]-> yard::fsm_end_messages.end sends MaxPayne_GameMode->GM_SendMessageBatch(maxs_apartment_b_end); @24719",
+  "ff": [
+   {
+    "name": "Cinematic 250",
+    "t": "::hall::t_hooker02.cinematic_250",
+    "send": [
+     "player->FSM_Send(250_starts);"
+    ],
+    "direct": [
+     "player->FSM_Send(250_starts);"
+    ],
+    "why": "first hop; chain hall::t_hooker02.cinematic_250 -[@383339]-> player.250_starts sends mocap_cinematic_mode_on @19797"
+   }
+  ]
+ },
+ "08_First_Address_Unknown": {
+  "ldb": "08_First_Address_Unknown.ldb",
+  "next": "09_Upper_East_Side",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end);",
+   "at": 271200,
+   "in": "::startroom::initialization.end_level"
+  },
+  "exit": [
+   "::monas_place::door::leftside_push.t_activate"
+  ],
+  "send": [
+   "::monas_place::door->FSM_Send(Push_Leftside);",
+   "player->FSM_Send(320_starts);"
+  ],
+  "direct": [
+   "::startroom::initialization->FSM_Send(end_level);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end);"
+  ],
+  "why": "trigger handler replayed; chain monas_place::door::leftside_push.t_activate -[@59698]-> player.320_starts -[@0]-> player.320_ends -[@18021]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(first_address_unknown_end); @271200"
+ },
+ "09_Upper_East_Side": {
+  "ldb": "09_Upper_East_Side.ldb",
+  "next": "10_Police_Station",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end);",
+   "at": 247402,
+   "in": "::startroom::initialization.end_level"
+  },
+  "exit": [
+   "::shaft2::elevator::t_cinematique.t_activate"
+  ],
+  "send": [
+   "::shaft2::elevator::t_cinematique->FSM_Send(start);",
+   "::shaft2::elevator::t_cinematique->FSM_Switch(triggered);",
+   "::shaft2::elevator::camera1->FSM_Switch(teleported);"
+  ],
+  "direct": [
+   "::startroom::initialization->FSM_Send(end_level);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end);"
+  ],
+  "why": "trigger handler replayed; chain shaft2::elevator::t_cinematique.t_activate -[@223981]-> shaft2::elevator::t_cinematique.start -[@223701]-> shaft2::elevator::camera1.start -[@222269]-> shaft2::elevator::camera1.cut -[@222804]-> player.360_starts -[@0]-> player.360_ends -[@43601]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(upper_east_side_end); @247402",
+  "ff": [
+   {
+    "name": "Cinematic 350",
+    "t": "::floor23::Mesh_03::Prefab_46::prefab::door::rightside_push.t_activate",
+    "send": [
+     "::floor23::pre_combat->FSM_Send(start);"
+    ],
+    "direct": [
+     "player->FSM_Send(350_starts);"
+    ],
+    "why": "first hop past door/switch hops; chain floor23::mesh_03::prefab_46::prefab::door::rightside_push.t_activate -[@147098]-> floor23::mesh_03::prefab_46::prefab::door.push_rightside -[@126726]-> floor23::mesh_03::prefab_46::prefab::door.leftside_opening -[@131403]-> floor23::mesh_03::prefab_46.pre_opened -[@125384]-> floor23::pre_combat.start -[@166170]-> floor23::pre_combat.fade -[@166293]-> player.350_starts sends mocap_cinematic_mode_on @42243"
+   }
+  ]
+ },
+ "10_Police_Station": {
+  "ldb": "10_Police_Station.ldb",
+  "next": "11_Second_Address_Unknown",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch( police_station_end );",
+   "at": 31185,
+   "in": "player.420_ends"
+  },
+  "exit": [
+   "::garage::t_end.t_activate"
+  ],
+  "send": [
+   "::garage::t_end->T_Enable(false);",
+   "player->FSM_Send(420_starts);",
+   "::cells::e01->C_Hide(1);",
+   "::cells::e02->C_Hide(1);",
+   "::cells::e03->C_Hide(1);",
+   "::garage::e05->C_Hide(1);",
+   "::garage::e06->C_Hide(1);",
+   "::garage::e07->C_Hide(1);",
+   "::garage::enemy1->C_Hide(1);",
+   "::garage::enemy2->C_Hide(1);",
+   "::garage::enemy3->C_Hide(1);",
+   "::garage::enemy4->C_Hide(1);"
+  ],
+  "direct": [
+   "player->FSM_Send(420_starts);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch( police_station_end );"
+  ],
+  "why": "trigger handler replayed; chain garage::t_end.t_activate -[@732841]-> player.420_starts -[@0]-> player.420_ends sends MaxPayne_GameMode->GM_SendMessageBatch( police_station_end ); @31185",
+  "ff": [
+   {
+    "name": "Cinematic 380",
+    "t": "::startroom::t_max_write_report.t_activate",
+    "send": [
+     "::startroom::t_max_write_report->T_Enable(0);",
+     "player->FSM_Send(380_starts);",
+     "::staircase::t_max_speak->T_Enable(0);",
+     "::interrogation01::t_lineup_not_yet->FSM_Switch(2);",
+     "::interrogation01::t_lineup_not_yet->T_Enable(false);"
+    ],
+    "direct": [
+     "player->FSM_Send(380_starts);"
+    ],
+    "why": "trigger handler replayed; chain startroom::t_max_write_report.t_activate -[@463114]-> player.380_starts sends mocap_cinematic_mode_on @21622"
+   },
+   {
+    "name": "Cinematic 390",
+    "t": "::startroom::door::rightside_push.t_activate",
+    "send": [
+     "player->FSM_Send(390_starts);"
+    ],
+    "direct": [
+     "player->FSM_Send(390_starts);"
+    ],
+    "why": "first hop past door/switch hops; chain startroom::door::rightside_push.t_activate -[@398630]-> startroom::door.push_rightside -[@384390]-> startroom::fsm_door_cine_close.start_cine -[@383221]-> player.390_starts sends mocap_cinematic_mode_on @22918"
+   },
+   {
+    "name": "Cinematic 400",
+    "t": "::cells::t_mona.t_activate",
+    "send": [
+     "::cells::t_mona->T_Enable(false);",
+     "::cells::t_mona->FSM_StartTimer(400_starts);",
+     "::interrogation01::h03->C_EnableShadow(1);",
+     "::cells::boozehound->A_StopAll3DSounds(\"Bip01 Head\");",
+     "::cells::boozehound->A_Play3DSound(police_station, dlg_1980, \"Bip01 Head\");",
+     "::cells::t_mona->FSM_StartTimer(2);",
+     "::cells::officer06->A_StopAll3DSounds(\"Bip01 Head\");",
+     "::cells::officer06->A_Play3DSound(police_station, dlg_2000, \"Bip01 Head\");",
+     "::cells::t_mona->FSM_StartTimer(3);",
+     "::cells::fsm_officer06_patrol->FSM_Send(patrol);",
+     "::cells::t_phone->FSM_Switch(off);",
+     "::cells02::officer05->A_StopAll3DSounds(\"Bip01 Head\");",
+     "::cells02::officer05->A_Play3DSound(police_station, dlg_2005, \"Bip01 Head\");"
+    ],
+    "direct": [
+     "player->FSM_Send(400_starts);"
+    ],
+    "why": "trigger handler replayed; chain cells::t_mona.t_activate -[@268921]-> cells::t_mona.400_starts -[@269624]-> player.400_starts sends mocap_cinematic_mode_on @24558"
+   },
+   {
+    "name": "Cinematic 410",
+    "t": "::entrance_to_cells::t_bomb.t_activate",
+    "send": [
+     "player->FSM_Send(410_starts);",
+     "::entrance_to_cells::t_bomb->T_Enable(false);",
+     "::entrance_to_cells::t_phone02->FSM_Switch(1);",
+     "::entrance_to_cells::officer08->C_Hide(true);",
+     "::entrance_to_cells::officer08.AI->AI_EnableFeeling(false);",
+     "::entrance_to_cells::officer08.AI->AI_EnableSeeing(false);",
+     "::entrance_to_cells::officer08.AI->AI_EnableHearing(false);",
+     "::entrance_to_cells::officer08.AI->AI_AddCommand(ANIMATELOOPING, NOTHING, sit_idle_default);"
+    ],
+    "direct": [
+     "player->FSM_Send(410_starts);"
+    ],
+    "why": "trigger handler replayed; chain entrance_to_cells::t_bomb.t_activate -[@58559]-> player.410_starts sends mocap_cinematic_mode_on @28698"
+   }
+  ]
+ },
+ "11_Second_Address_Unknown": {
+  "ldb": "11_Second_Address_Unknown.ldb",
+  "next": "12_Condemned_Building",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(second_au_end);",
+   "at": 56882,
+   "in": "::startroom::initialization.end_level"
+  },
+  "exit": [
+   "::reception_area::t_end.t_activate"
+  ],
+  "send": [
+   "player->FSM_Send(460_starts);",
+   "::reception_area::cleaner_boss->C_Hide(True);",
+   "::reception_area::t_end->T_Enable(false);",
+   "::reception_area::cleaner_boss->C_Hide(true);",
+   "::reception_area::cleaner_boss->C_RemoveAllWeapons(PumpShotgun);",
+   "::reception_area::cleaner_boss->C_SetCombatAnimations(true);",
+   "::reception_area::cleaner_boss->C_PickupWeapon(grenade);",
+   "::reception_area::cleaner_boss->C_PickupAmmo(grenade, 2);",
+   "::reception_area::cleaner_boss.AI->AI_SetTactic(Combat);"
+  ],
+  "direct": [
+   "::startroom::initialization->FSM_Send(end_level);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(second_au_end);"
+  ],
+  "why": "trigger handler replayed; chain reception_area::t_end.t_activate -[@415975]-> player.460_starts -[@0]-> player.460_ends -[@26743]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(second_au_end); @56882",
+  "ff": [
+   {
+    "name": "Cinematic 440",
+    "t": "::noir_street_1::Prefab_163::prefab::door::rightside_push.t_activate",
+    "send": [
+     "player->FSM_Send(440_starts);"
+    ],
+    "direct": [
+     "player->FSM_Send(440_starts);"
+    ],
+    "why": "first hop past door/switch hops; chain noir_street_1::prefab_163::prefab::door::rightside_push.t_activate -[@226082]-> noir_street_1::prefab_163::prefab::door.push_rightside -[@210175]-> noir_street_1::prefab_163::prefab::door.leftside_opening -[@213648]-> noir_street_1::prefab_163.pre_opened -[@208873]-> player.440_starts sends mocap_cinematic_mode_on @25578"
+   }
+  ]
+ },
+ "12_Condemned_Building": {
+  "ldb": "12_Condemned_Building.ldb",
+  "next": "12_Condemned_Building_B",
+  "end": {
+   "line": "Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);",
+   "at": 177780,
+   "in": "::7_b_corridor03::Mesh_01.t_activate"
+  },
+  "exit": [
+   "::7_b_corridor03::Mesh_01.t_activate"
+  ],
+  "send": [
+   "Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);"
+  ],
+  "force": [
+   "Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end);"
+  ],
+  "why": "trigger handler replayed; chain 7_b_corridor03::mesh_01.t_activate sends Maxpayne_gamemode->GM_SendMessageBatch(condemned_building_end); @177780"
+ },
+ "12_Condemned_Building_B": {
+  "ldb": "12_Condemned_Building_B.ldb",
+  "next": "13_Construction_Site",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end);",
+   "at": 15359,
+   "in": "player.510_idle_at_end"
+  },
+  "exit": [
+   "::7_corridor_entrance::t_01.rightside_open"
+  ],
+  "send": [
+   "player->FSM_Send(510_starts);"
+  ],
+  "direct": [
+   "player->FSM_StartTimer(510_idle_at_end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end);"
+  ],
+  "why": "first hop; chain 7_corridor_entrance::t_01.rightside_open -[@684566]-> player.510_starts -[@0]-> player.510_ends -[@14225]-> player.510_idle_at_end sends MaxPayne_GameMode->GM_SendMessageBatch(condemned_building_b_end); @15359"
+ },
+ "13_Construction_Site": {
+  "ldb": "13_Construction_Site.ldb",
+  "next": "13_Construction_Site_B",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end);",
+   "at": 149835,
+   "in": "::StartRoom::start_FSM.end"
+  },
+  "exit": [
+   "::endroom::level_end.t_activate"
+  ],
+  "send": [
+   "::endroom::level_end->T_Enable(false);",
+   "::endroom::level_end->FSM_StartTimer(delay);",
+   "::StartRoom::start_FSM->FSM_Send(end);"
+  ],
+  "direct": [
+   "::StartRoom::start_FSM->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end);"
+  ],
+  "why": "trigger handler replayed; chain endroom::level_end.t_activate -[@157766]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_end); @149835"
+ },
+ "13_Construction_Site_B": {
+  "ldb": "13_Construction_Site_B.ldb",
+  "next": "13_Construction_Site_C",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end);",
+   "at": 310108,
+   "in": "::startroom::Start_FSM.end"
+  },
+  "exit": [
+   "::room12::end_trigger.t_activate"
+  ],
+  "send": [
+   "::room12::end_trigger->T_Enable(false);",
+   "::startroom::Start_FSM->FSM_Send(end);"
+  ],
+  "direct": [
+   "::startroom::Start_FSM->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end);"
+  ],
+  "why": "trigger handler replayed; chain room12::end_trigger.t_activate -[@310874]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_b_end); @310108",
+  "ff": [
+   {
+    "name": "Cinematic 540",
+    "t": "::yard10::t_cinematic_540.t_activate",
+    "send": [
+     "::yard10::t_cinematic_540->T_Enable(false);",
+     "::yard10::t_cinematic_540->FSM_StartTimer(1);",
+     "::yard10::t_cinematic_540->FSM_Switch(mona_been_here);",
+     "player->FSM_Send(540_starts);",
+     "::yard10::Mesh_113->T_Enable(true);",
+     "::yard10::max_ragdoll->C_Hide(true);"
+    ],
+    "direct": [
+     "player->FSM_Send(540_starts);"
+    ],
+    "why": "trigger handler replayed; chain yard10::t_cinematic_540.t_activate -[@54424]-> player.540_starts sends mocap_cinematic_mode_on @27294"
+   }
+  ]
+ },
+ "13_Construction_Site_C": {
+  "ldb": "13_Construction_Site_C.ldb",
+  "next": "14_Second_Dream",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end);",
+   "at": 105190,
+   "in": "::Startroom::initialization.end"
+  },
+  "exit": [
+   "::second_yard::elevator::t_move.t_activate"
+  ],
+  "send": [
+   "::yard_1::Max->FSM_Send(stop);",
+   "MaxPayne_GameMode->A_PlayMusic(04_choice);",
+   "::second_yard::e2.AI->AI_StopScripting();",
+   "::second_yard::e2.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point);",
+   "::second_yard::e2.AI->AI_AddCommand(STAND, NOTHING, \"\");",
+   "::second_yard::e4.AI->AI_StopScripting();",
+   "::second_yard::e4.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point01);",
+   "::second_yard::e4.AI->AI_AddCommand(STAND, NOTHING, \"\");",
+   "::last_hall::combat01::e1.AI->AI_StopScripting();",
+   "::last_hall::combat01::e1.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point02);",
+   "::last_hall::combat01::e1.AI->AI_AddCommand(STAND, NOTHING, \"\");",
+   "::last_hall::combat01::e3.AI->AI_StopScripting();",
+   "::last_hall::combat01::e3.AI->AI_AddCommand(RUN, NOTHING, ::last_hall::escape_point);",
+   "::last_hall::combat01::e3.AI->AI_AddCommand(STAND, NOTHING, \"\");",
+   "::second_yard::elevator->DO_Animate(up);",
+   "::second_yard::elevator::t_move->FSM_Switch(up);",
+   "::second_yard::elevator::t_move->T_Enable(false);",
+   "::second_yard::elevator::t_move->FSM_StartTimer(1);",
+   "::second_yard::elevator::t_move->FSM_Switch(down);",
+   "::second_yard::elevator->DO_Animate(down);",
+   "::second_yard::elevator::t_move->T_Enable(false);",
+   "player->A_StopAll3DSounds(\"\");",
+   "player->A_Play3DSound(construction_site, dlg_1510_mona, \"\");",
+   "MaxPayne_GameMode->A_PlaySound(construction_site,dlg_1510_max);",
+   "player->FSM_Send(550_starts);"
+  ],
+  "direct": [
+   "::Startroom::initialization->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end);"
+  ],
+  "why": "trigger handler replayed; chain second_yard::elevator::t_move.t_activate -[@206733]-> player.550_starts -[@0]-> player.550_ends -[@25991]-> startroom::initialization.end sends MaxPayne_GameMode->GM_SendMessageBatch(construction_site_c_end); @105190"
+ },
+ "14_Second_Dream": {
+  "ldb": "14_Second_Dream.ldb",
+  "next": "15_Second_Hospital",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end);",
+   "at": 44340,
+   "in": "::15_endroom::Big_trigger.06_exit"
+  },
+  "exit": [
+   "::15_endroom::Trigger_01.t_activate"
+  ],
+  "send": [
+   "::15_endroom::Trigger_01->T_Enable(false);",
+   "::15_endroom::Big_trigger->A_StopAll3DSounds(\"\");",
+   "::15_endroom::Trigger_01->FSM_StartTimer(timer_0);",
+   "::15_endroom::Trigger_01->FSM_StartTimer(timer_1);",
+   "::15_endroom::Trigger_01->FSM_StartTimer(timer_2);",
+   "::15_endroom::Trigger_01->FSM_StartTimer(timer_3);",
+   "::15_endroom::Trigger_01->FSM_StartTimer(timer_4);",
+   "::15_endroom::Big_trigger->FSM_StartTimer(pausealltimers);"
+  ],
+  "direct": [
+   "::15_endroom::Big_trigger->FSM_StartTimer(06_exit);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end);"
+  ],
+  "why": "trigger handler replayed; chain 15_endroom::trigger_01.t_activate -[@41699]-> 15_endroom::trigger_01.timer_4 -[@42175]-> 15_endroom::big_trigger.03_shoot -[@43599]-> 15_endroom::big_trigger.04_shoot2 -[@43875]-> 15_endroom::big_trigger.05_stopshooting -[@44234]-> 15_endroom::big_trigger.06_exit sends MaxPayne_GameMode->GM_SendMessageBatch(second_dream_end); @44340"
+ },
+ "15_Second_Hospital": {
+  "ldb": "15_Second_Hospital.ldb",
+  "next": "16_Second_Vodka",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end);",
+   "at": 75264,
+   "in": "::startroom::initialization.end_level"
+  },
+  "exit": [
+   "::garage::end_trigger.t_activate"
+  ],
+  "send": [
+   "::garage::Mesh_23::Mesh_22::camera1->FSM_Send(start);",
+   "::garage::end_trigger->T_Enable(false);",
+   "::garage::commando_5->C_Hide(true);",
+   "::garage::commando_5->C_SetCombatAnimations(true);",
+   "::garage::commando_5->C_RemoveAllWeapons(MP5);",
+   "::garage::commando_5->C_PickupWeapon(grenade);",
+   "::garage::commando_5->C_PickupAmmo(grenade, 2);",
+   "::garage::commando_5.AI->AI_SetTactic(CoverCombat);",
+   "::garage::commando_5.AI->AI_SetTarget(PLAYER_GROUP);"
+  ],
+  "direct": [
+   "::startroom::initialization->FSM_Send(end_level);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end);"
+  ],
+  "why": "trigger handler replayed; chain garage::end_trigger.t_activate -[@124569]-> garage::mesh_23::mesh_22::camera1.start -[@85664]-> garage::mesh_23::mesh_22::camera1.cut -[@86364]-> garage::mesh_23::mesh_22::camera1.door -[@86506]-> garage::mesh_23::mesh_22::camera1.last_timer -[@86594]-> garage::end_cine_control.stop -[@85051]-> startroom::initialization.end_level sends MaxPayne_GameMode->GM_SendMessageBatch(second_hospital_end); @75264"
+ },
+ "16_Second_Vodka": {
+  "ldb": "16_Second_Vodka.ldb",
+  "next": "17_Crackhouse",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end);",
+   "at": 1225453,
+   "in": "::startroom::Start_FSM.end"
+  },
+  "exit": [
+   "::15_back::Prefab_94::prefab::collision01.ondeath"
+  ],
+  "send": [
+   "::16_office::camera1->FSM_Send(start);"
+  ],
+  "direct": [
+   "::startroom::Start_FSM->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end);"
+  ],
+  "why": "counter full: the line it sends on; chain 15_back::prefab_94::prefab::collision01.ondeath -[@74022]-> 16_office::end_death_counter.add -[@368020]-> 16_office::end_death_counter.delay -[@368205]-> 16_office::camera1.start -[@394580]-> 16_office::camera1.cut -[@395348]-> 16_office::camera2.start -[@393695]-> 16_office::camera2.cut -[@394184]-> 16_office::camera3.start -[@393021]-> 16_office::camera3.cut -[@393532]-> 16_office::camera4.start -[@392575]-> 16_office::camera4.cut -[@392896]-> 16_office::camera5.start -[@391947]-> 16_office::camera5.cut -[@392272]-> 16_office::camera5.stop -[@392095]-> 16_office::camera5.fade_delay -[@392452]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(Second_Vodka_end); @1225453"
+ },
+ "17_Crackhouse": {
+  "ldb": "17_Crackhouse.ldb",
+  "next": "18_Gognittis_Lot",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end);",
+   "at": 35919,
+   "in": "player.630_ends"
+  },
+  "exit": [
+   "::alley_last05::Max_in_out_state::trigger_out.t_activate"
+  ],
+  "send": [
+   "::alley_last03::fsm_end->FSM_Send(check);"
+  ],
+  "direct": [
+   "player->FSM_Send(630_starts);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end);"
+  ],
+  "why": "first hop past door/switch hops; chain alley_last05::max_in_out_state::trigger_out.t_activate -[@382209]-> alley_last05::max_in_out_state.out -[@381681]-> alley_last05::max_in_out_state.max_went_in -[@381025]-> alley_last03::fsm_end.check -[@179009]-> alley_last03::fsm_end.end -[@179195]-> player.630_starts -[@0]-> player.630_ends sends MaxPayne_GameMode->GM_SendMessageBatch(crackhouse_end); @35919",
+  "ff": [
+   {
+    "name": "Cinematic 620",
+    "t": "::StartRoom_cine::t_cine.t_activate",
+    "send": [
+     "::StartRoom_cine::t_cine->T_Enable(false);",
+     "player->FSM_Send(620_starts);"
+    ],
+    "direct": [
+     "player->FSM_Send(620_starts);"
+    ],
+    "why": "trigger handler replayed; chain startroom_cine::t_cine.t_activate -[@561113]-> player.620_starts sends mocap_cinematic_mode_on @35022"
+   }
+  ]
+ },
+ "18_Gognittis_Lot": {
+  "ldb": "18_Gognittis_Lot.ldb",
+  "next": "19_Third_Address_Unknown",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end);",
+   "at": 929070,
+   "in": "::startroom::start_fsm.end"
+  },
+  "exit": [
+   "::Backstreet::rain_street.open"
+  ],
+  "send": [
+   "::end_room::camera2->FSM_Send(start);"
+  ],
+  "direct": [
+   "::startroom::start_fsm->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end);"
+  ],
+  "why": "first hop; chain backstreet::rain_street.open -[@1823762]-> end_room::camera2.start -[@861895]-> end_room::camera2.cut -[@862490]-> end_room::camera3.start -[@860049]-> end_room::camera3.cut -[@860900]-> end_room::camera3.stop -[@860492]-> end_room::camera3.end_delay -[@860959]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(gognittis_lot_end); @929070"
+ },
+ "19_Third_Address_Unknown": {
+  "ldb": "19_Third_Address_Unknown.ldb",
+  "next": "20_Third_Dream",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(third_au_end);",
+   "at": 489383,
+   "in": "::monas_place::camera3.stop"
+  },
+  "exit": [
+   "::backdrops_vortex::backdrop::Mesh_01::fire02::fire_large.down"
+  ],
+  "send": [
+   "::monas_place::camera3->FSM_Send(stop);"
+  ],
+  "direct": [
+   "::monas_place::camera3->FSM_Send(stop);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(third_au_end);"
+  ],
+  "why": "first hop; chain backdrops_vortex::backdrop::mesh_01::fire02::fire_large.down -[@702770]-> monas_place::camera3.stop sends MaxPayne_GameMode->GM_SendMessageBatch(third_au_end); @489383"
+ },
+ "20_Third_Dream": {
+  "ldb": "20_Third_Dream.ldb",
+  "next": "21_The_Manor",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end);",
+   "at": 18856,
+   "in": "player.700_ends"
+  },
+  "exit": [
+   "::10_end_corridor::Trigger_00.t_activate"
+  ],
+  "send": [
+   "player->FSM_Send(700_starts);"
+  ],
+  "direct": [
+   "player->FSM_Send(700_starts);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end);"
+  ],
+  "why": "trigger handler replayed; chain 10_end_corridor::trigger_00.t_activate -[@20368]-> player.700_starts -[@0]-> player.700_ends sends MaxPayne_GameMode->GM_SendMessageBatch(third_dream_end); @18856"
+ },
+ "21_The_Manor": {
+  "ldb": "21_The_Manor.ldb",
+  "next": "21_The_Manor_B",
+  "end": {
+   "line": "MaxPayne_GameMode->GM_SendMessageBatch(manor_end);",
+   "at": 144094,
+   "in": "::startroom::Start_FSM.end"
+  },
+  "exit": [
+   "::backyard::Max_in_out_state::trigger_out.t_activate"
+  ],
+  "send": [
+   "::backyard::end_trigger->FSM_StartTimer(end_timer);"
+  ],
+  "direct": [
+   "::startroom::Start_FSM->FSM_Send(end);"
+  ],
+  "force": [
+   "MaxPayne_GameMode->GM_SendMessageBatch(manor_end);"
+  ],
+  "why": "counter full: the line it sends on; chain backyard::max_in_out_state::trigger_out.t_activate -[@349004]-> backyard::max_in_out_state.out -[@348508]-> backyard::max_in_out_state.max_went_in -[@347754]-> backyard::end_trigger.add -[@349147]-> backyard::end_trigger.end_timer -[@349423]-> player.740_begins -[@0]-> player.740_ends -[@47988]-> startroom::start_fsm.end sends MaxPayne_GameMode->GM_SendMessageBatch(manor_end); @144094",
+  "ff": [
+   {
+    "name": "Cinematic 720",
+    "t": "::entrance::manor_explosive2::prefab::detonator.ondeath",
+    "send": [
+     "player->FSM_Send(720_begins);"
+    ],
+    "direct": [
+     "player->FSM_Send(720_begins);"
+    ],
+    "why": "counter full: the line it sends on; chain entrance::manor_explosive2::prefab::detonator.ondeath -[@1546607]-> right_smallyard::total_group_death_counter_for_yard_cinematic.add -[@1440800]-> right_smallyard::total_group_death_counter_for_yard_cinematic.delay -[@1441074]-> player.720_begins sends mocap_cinematic_mode_on @46454"
+   }
+  ]
+ },
+ "21_The_Manor_B": {
+  "ldb": "21_The_Manor_B.ldb",
+  "next": null,
+  "end": {
+   "line": "::end_combat::end_message_machine->FSM_Send(start_end_sequence);",
+   "at": 193972,
+   "in": "::end_combat::shake_dummy1::shake_dummy2::end_camera8.stop"
+  },
+  "exit": [
+   "::end_combat::basket2::hole_intact.ondeath"
+  ],
+  "send": [
+   "::end_combat::cinematic_start_safetrigger->FSM_Send(start_end_cinematic);"
+  ],
+  "direct": [
+   "::end_combat::shake_dummy1::shake_dummy2::end_camera8->FSM_Send(stop);"
+  ],
+  "force": [
+   "::end_combat::end_message_machine->FSM_Send(start_end_sequence);"
+  ],
+  "why": "counter full: the line it sends on; chain end_combat::basket2::hole_intact.ondeath -[@255478]-> end_combat::cinematic_start_safetrigger.start_end_cinematic -[@260099]-> end_combat::end_camera1.start -[@208688]-> end_combat::end_camera1.cut -[@209381]-> end_combat::end_camera2.start -[@209663]-> end_combat::end_camera2.cut -[@210059]-> end_combat::end_camera3.start -[@204585]-> end_combat::end_camera3.cut -[@204811]-> end_combat::end_camera4.start -[@196063]-> end_combat::end_camera4.cut -[@196634]-> end_combat::end_camera5.start -[@195683]-> end_combat::end_camera5.cut -[@195871]-> end_combat::end_camera6.start -[@201856]-> end_combat::end_camera6.cut -[@202600]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.start -[@193733]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.cut -[@194166]-> end_combat::shake_dummy1::shake_dummy2::end_camera8.stop sends ::end_combat::end_message_machine->FSM_Send(start_end_sequence); @193972"
+ }
+}

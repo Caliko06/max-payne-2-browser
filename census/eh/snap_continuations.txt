@@ -1,0 +1,9 @@
+403faa	eh	maxpayne2.exe
+407557	eh	maxpayne2.exe
+401479	eh	maxpayne2.exe
+4014bd	eh	maxpayne2.exe
+4d3675	eh	maxpayne2.exe
+12c32fc5	eh	mfc71.dll
+12c10ff8	eh	mfc71.dll
+12e09565	eh	msvcr71.dll
+10604c30	eh	sndmfc.dll

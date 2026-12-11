@@ -1,0 +1,170 @@
+{
+ "Bonus Dead Man Walking Chapters.mp2m": {
+  "sha256": "8f3df47b0be699d793ea3dd233cb3a617c080ddcb24c60e95371cad5a1069be5",
+  "size": 17933781
+ },
+ "BugReport.exe": {
+  "sha256": "362c9c66d26d573215e3c1f0cc897aca061ae6f6cc371d46ea268581e8173747",
+  "size": 49152
+ },
+ "FirewallInstallHelper.dll": {
+  "sha256": "5e3771440b30abf9594a04ad1dff41d609a72d654f16bb036931576afa079574",
+  "size": 54280
+ },
+ "GameuxInstallHelper.dll": {
+  "sha256": "b07ffcd0af80f6b9fba09abe816ba2f0ff0d336639f1768fc317291bc635ece6",
+  "size": 96264
+ },
+ "MP2_Data.ras": {
+  "sha256": "dda431909f8ae7575f238a97066e00f822744bfdf30a4459f536b058d2b95870",
+  "size": 287187040
+ },
+ "MP2_English.ras": {
+  "sha256": "fde9686acc2d0e8895645c07c14c24dd9f5055c4ace05c3ca9f2dc0ae5bb46bb",
+  "size": 354981006
+ },
+ "MP2_Init.ras": {
+  "sha256": "56a4e81a834b1cfb030e88c5ca004298a7a66a1e41a3b750cb1317c321d63728",
+  "size": 584059
+ },
+ "MP2_Levels_A.ras": {
+  "sha256": "8a2dce935b5522dd1a7bab651b81e4416e1072551ea3dc88e1ae2b482d363848",
+  "size": 241280617
+ },
+ "MP2_Levels_B.ras": {
+  "sha256": "b506c8c5e987348d398ef477a6502f88f86e4e7cf215ef994bbb26016fdc777b",
+  "size": 413304672
+ },
+ "MP2_Levels_C.ras": {
+  "sha256": "89d61f86f37cec10d0e334bde36e59fc07a842f9912fca04a461180208858284",
+  "size": 112577097
+ },
+ "MP2_Music.ras": {
+  "sha256": "91199214a8a782ff4638de59ce4f18a5e889e5a3ea1bea85d0544004615f00eb",
+  "size": 167070351
+ },
+ "MP2_Sounds.ras": {
+  "sha256": "f77e4698361b264817abcf1466f8d97cf140323c1667fbceed8225ffed4b1d4f",
+  "size": 23534692
+ },
+ "e2driver/binkw32.dll": {
+  "sha256": "2d0ae23a6175dc7b635c402a5e7e9542e923c0d1c376a8c5ef876ca0d5959d23",
+  "size": 375808
+ },
+ "e2driver/e2_d3d8_driver_mfc.dll": {
+  "sha256": "9d72637c51f7a17dd9d95b079e5508ecbe8f1799c34395e0876945d741ff11ae",
+  "size": 495616
+ },
+ "help/html/graphics.htm": {
+  "sha256": "6b0eb720332d917c7a3af68076a3da19796b01430448391dfc79b82c8155465b",
+  "size": 11324
+ },
+ "help/html/input.htm": {
+  "sha256": "6e7feaf72378c8f93060ae7b44c79ad9c891f5176ee4fd81afdfe5e7b0e93dc2",
+  "size": 4153
+ },
+ "help/html/install.htm": {
+  "sha256": "c31cd68f8cfc970c014803af0f6bb46bc79d5ae45ac29a887407eaa686c4c97d",
+  "size": 3377
+ },
+ "help/html/intro.htm": {
+  "sha256": "6a8ba4a4c24c933333fc888f0823e0ab6e0ba89bc6269fb31aac1302bdcbcfaf",
+  "size": 2945
+ },
+ "help/html/perform.htm": {
+  "sha256": "6ffec7278700300088ddb4922a428f0bef982e88e52077dc5685e910550d83d2",
+  "size": 5328
+ },
+ "help/html/playing.htm": {
+  "sha256": "ed25a3972a354519bd25913be918ff5eebdabbb7535481237697b796b74e1943",
+  "size": 11310
+ },
+ "help/html/side.htm": {
+  "sha256": "4fdc21e214b8885b8913348986f785c7f16d1878a57f1523e3b296636a592906",
+  "size": 1973
+ },
+ "help/html/side_ie.css": {
+  "sha256": "77722b6a607f82020bea07e7bb8db584c862e1c841942f7079358b54a0bd2c7e",
+  "size": 877
+ },
+ "help/html/side_ns.css": {
+  "sha256": "3a618e98e2a1ab68acb53cb894e12f654953bcc716104db25dca1f21c45bf8f0",
+  "size": 827
+ },
+ "help/html/sound.htm": {
+  "sha256": "36adf3ab9f88d062b8ac31c8efff26e412be32c1d203e0a8145f2f11371f1eb1",
+  "size": 4919
+ },
+ "help/html/style_ie.css": {
+  "sha256": "fa430cd682185f1ce727b301b9dc0df44dbeb4b6100769d9e85459bd7f05cf44",
+  "size": 571
+ },
+ "help/html/style_ns.css": {
+  "sha256": "1e155da66fd0057908f758426b9f4cd85c2f5eaf758dbb07e9febe158f3ea476",
+  "size": 733
+ },
+ "help/html/top.htm": {
+  "sha256": "41999e576120d6f1cb050f6bd0112f08e9760e6d3104f39968e1b38941f10694",
+  "size": 704
+ },
+ "help/html/troubles.htm": {
+  "sha256": "a428db96e83ef80e041760e622f66e7a6c6fe65710fe0b7f0a7fd87d3e083391",
+  "size": 4349
+ },
+ "help/images/1x1pix.gif": {
+  "sha256": "71d66e87a9561f8cc70f06a466a5f75a77aa9cb55e8795e0539c514eff7cf7d3",
+  "size": 43
+ },
+ "help/images/maxbg.gif": {
+  "sha256": "c58bbe4ec769089649e89c833015e48feb272784d005ea69fce6a45193cbab95",
+  "size": 47879
+ },
+ "help/images/maxlogo.gif": {
+  "sha256": "67ca9409b6d27f7563d2ab6cac68e48587c9446aeed6439fc848b4984690661c",
+  "size": 3831
+ },
+ "help/images/menu1x80.gif": {
+  "sha256": "88032d71c38cf9c2bc7d7381ce77f9e696525cbf7ef3aa5136685c167a94c241",
+  "size": 71
+ },
+ "help/images/rmdlogo.gif": {
+  "sha256": "fce0f589b249037c4102eba3a11e4a15fbef5b388e3d78516023de6d4e341935",
+  "size": 1758
+ },
+ "help/images/rockstarlogo.gif": {
+  "sha256": "69e9908bf87bd8b1a4cc9e01e8dbf098faec1e31eab30ecd70455ce40eaaf122",
+  "size": 1502
+ },
+ "help/patch.htm": {
+  "sha256": "ba46c7630f3d94bf8421dbd1da63fbb2281dcc384064f30545644531f913437f",
+  "size": 1664
+ },
+ "help/readme.htm": {
+  "sha256": "a8979debe366b5fd288689fe1b070677a943b981233f256e0af9df571f6ca2c4",
+  "size": 1013
+ },
+ "help/register.url": {
+  "sha256": "c71b84af2aff42f54e277b10934c69d2a3ee4d0230c50a0434222043dd6b2128",
+  "size": 131
+ },
+ "help/support.url": {
+  "sha256": "287a8e2b7bb8cdb24757c5e0dc7b8c04383767217d0f7b2ec8c70c02047d8aa1",
+  "size": 126
+ },
+ "movies/credits.bik": {
+  "sha256": "4b2c8f8d93269d642b0cd26a6a3ef47ff791115f5356d8872e5a00169018f46b",
+  "size": 14938232
+ },
+ "movies/previously.bik": {
+  "sha256": "1edbb7d18d772a54d472eb4686bede542328183edb294ecb3b6ba2f4aca72a78",
+  "size": 35242404
+ },
+ "movies/startup.bik": {
+  "sha256": "5cd3043deadd2aeaaa68a8263965a1315e67bcebcbba0558c4299d9c79b55f01",
+  "size": 5281568
+ },
+ "savegames/Where are my saved games.txt": {
+  "sha256": "878d6c36813a6efdcc76b6f39d8b045f9e9a71f7bca8a0cbab79a88c2750e7fb",
+  "size": 176
+ }
+}

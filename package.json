@@ -1,0 +1,9 @@
+{
+  "name": "payne2-re",
+  "private": true,
+  "description": "Test and capture tools for the Max Payne 2 browser port (headless Chrome through Playwright).",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

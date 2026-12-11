@@ -1,0 +1,143 @@
+{
+ "e2driver/binkw32.dll": {
+  "cpuid": 1,
+  "int3": 13,
+  "mmx_sse": 4145,
+  "total": 39586,
+  "x87": 3941
+ },
+ "e2driver/e2_d3d8_driver_mfc.dll": {
+  "int3": 2297,
+  "total": 16585,
+  "x87": 183
+ },
+ "e2mfc.dll": {
+  "int3": 17071,
+  "total": 96657,
+  "x87": 4705
+ },
+ "eax.dll": {
+  "int3": 54,
+  "total": 7852,
+  "x87": 5
+ },
+ "grphmfc.dll": {
+  "int3": 2278,
+  "total": 20146,
+  "x87": 834
+ },
+ "kf2mfc.dll": {
+  "int3": 171,
+  "total": 483,
+  "x87": 11
+ },
+ "maxpayne2.exe": {
+  "int3": 24361,
+  "total": 146303,
+  "x87": 1261
+ },
+ "mfc71.dll": {
+  "total": 6572,
+  "x87": 2
+ },
+ "msvcp71.dll": {
+  "total": 68095,
+  "x87": 2448
+ },
+ "msvcr71.dll": {
+  "cpuid": 1,
+  "total": 2317,
+  "x87": 1
+ },
+ "oleacc.dll": {
+  "int": 12,
+  "int3": 3247,
+  "total": 27479,
+  "x87": 17
+ },
+ "psyslibmfc.dll": {
+  "int3": 3409,
+  "total": 24437,
+  "x87": 866
+ },
+ "rlmfc.dll": {
+  "cpuid": 13,
+  "int3": 1803,
+  "mmx_sse": 15,
+  "total": 10161,
+  "x87": 66
+ },
+ "sndmfc.dll": {
+  "int3": 4046,
+  "total": 21857,
+  "x87": 486
+ },
+ "sysinfo.dll": {
+  "cpuid": 17,
+  "int3": 929,
+  "rdtsc": 1,
+  "total": 8621,
+  "x87": 19
+ },
+ "t_graphmfc.dll": {
+  "int3": 716,
+  "total": 6482,
+  "x87": 524
+ },
+ "x_audiomfc.dll": {
+  "int3": 8537,
+  "total": 44485,
+  "x87": 1081
+ },
+ "x_basicmodesmfc.dll": {
+  "int3": 11658,
+  "total": 67935,
+  "x87": 830
+ },
+ "x_gameobjectsmfc.dll": {
+  "int3": 56321,
+  "total": 360346,
+  "x87": 5424
+ },
+ "x_helpersmfc.dll": {
+  "int3": 1481,
+  "total": 7963,
+  "x87": 223
+ },
+ "x_inputmfc.dll": {
+  "int3": 1894,
+  "total": 9510,
+  "x87": 261
+ },
+ "x_levelmfc.dll": {
+  "int3": 4629,
+  "total": 25197,
+  "x87": 722
+ },
+ "x_levelruntimemfc.dll": {
+  "int3": 4604,
+  "total": 25199,
+  "x87": 317
+ },
+ "x_messagemfc.dll": {
+  "int3": 5059,
+  "total": 30609,
+  "x87": 12
+ },
+ "x_modesmfc.dll": {
+  "int3": 8061,
+  "total": 38129,
+  "x87": 103
+ },
+ "x_physicalsimulationmfc.dll": {
+  "int3": 3851,
+  "rdtsc": 8,
+  "total": 32259,
+  "x87": 4313
+ },
+ "x_shareddbmfc.dll": {
+  "int3": 15890,
+  "total": 85573,
+  "x87": 236
+ }
+}

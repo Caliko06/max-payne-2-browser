@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<title>Play Max Payne 2 Online in Your Browser, Free | MaxPayne2.cc</title>
+<meta name="description" content="The original Max Payne 2: The Fall of Max Payne (PC, 2003) in a browser tab, on a computer or a phone. Bullet time, physics, graphic-novel panels and saves. No download, no install, no account.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://maxpayne2.cc/">
+<link rel="help" href="/guide.html" title="How to play: devices, controls, saves, embedding">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MaxPayne2.cc">
+<meta property="og:url" content="https://maxpayne2.cc/">
+<meta property="og:title" content="Play Max Payne 2 (PC 2003) in your browser, free">
+<meta property="og:description" content="The original PC game in a browser tab, desktop or phone: bullet time, physics, comics and saves. No download, no emulator. A fan project, not affiliated with Remedy or Rockstar.">
+<meta property="og:image" content="https://maxpayne2.cc/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Max Payne 2's own main menu, running in a browser tab at maxpayne2.cc">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Play Max Payne 2 (PC 2003) in your browser, free">
+<meta name="twitter:description" content="The original PC game in a browser tab, desktop or phone. No download, no emulator.">
+<meta name="twitter:image" content="https://maxpayne2.cc/share.jpg">
+<meta name="twitter:image:alt" content="Max Payne 2's own main menu, running in a browser tab at maxpayne2.cc">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://maxpayne2.cc/#website","name":"MaxPayne2.cc","alternateName":["Max Payne 2 Web","Max Payne 2 in the browser"],"url":"https://maxpayne2.cc/","inLanguage":"en"},{"@type":"VideoGame","@id":"https://maxpayne2.cc/#original","name":"Max Payne 2: The Fall of Max Payne","author":{"@type":"Organization","name":"Remedy Entertainment"},"publisher":{"@type":"Organization","name":"Rockstar Games"},"datePublished":"2003-10-14","genre":["Third-person shooter","Action"],"gamePlatform":"PC"},{"@type":["VideoGame","WebApplication"],"@id":"https://maxpayne2.cc/#game","name":"Max Payne 2 in your browser","alternateName":["Max Payne 2 online","Max Payne 2 browser","Play Max Payne 2"],"url":"https://maxpayne2.cc/","image":"https://maxpayne2.cc/share.jpg","screenshot":"https://maxpayne2.cc/share.jpg","description":"The original PC game (v1.01) statically recompiled from x86 to WebAssembly and played in a browser tab on a computer or a phone: bullet time, physics, graphic-novel panels and saves. A fan project, not affiliated with Remedy Entertainment or Rockstar Games.","isBasedOn":{"@id":"https://maxpayne2.cc/#original"},"genre":["Third-person shooter","Action"],"gamePlatform":["Web browser","Chrome","Safari","Android","iOS"],"applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","browserRequirements":"Requires WebAssembly, SharedArrayBuffer and WebGPU or WebGL 2 (Chrome or Safari)","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://maxpayne2.cc/#website"},"subjectOf":{"@type":"WebPage","url":"https://maxpayne2.cc/guide.html","name":"How to play Max Payne 2 in your browser"}}]}</script>
+<script>
+// Static-host COOP/COEP rescue (MP1 web/coi-serviceworker.js): registers once if crossOriginIsolated is missing.
+if (!window.crossOriginIsolated && 'serviceWorker' in navigator) {
+  let tried = false;
+  try { tried = !!sessionStorage.getItem('mp2_coi'); } catch {}
+  if (!tried) {
+    fetch('coi-serviceworker.js', { method: 'HEAD' }).then(r => {
+      if (!r.ok) return;
+      return navigator.serviceWorker.register('coi-serviceworker.js').then(() =>
+        Promise.race([navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 8000))])
+      ).then(() => {
+        try { sessionStorage.setItem('mp2_coi', '1'); } catch {}
+        location.reload();
+      });
+    }).catch(() => {});
+  }
+}
+</script>
+<script>
+// Device detection (AGENTS.md Goal, MP1 contract): touch short side < 600 CSS px = phone (30 fps, low memory, touch HUD,
+// landscape only), larger touch = tablet (touch HUD), else desktop (60 fps, full). ?device=phone|tablet|desktop forces it.
+window.MP_DEVICE = (() => {
+  const q = new URLSearchParams(location.search).get('device');
+  if (['phone', 'tablet', 'desktop'].includes(q)) return q;
+  return matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet') : 'desktop';
+})();
+document.documentElement.dataset.device = MP_DEVICE;
+</script>
+<style>
+  :root {
+    --bg: #000; --fg: #bbb; --dim: #666; --stop: #e04a3d;
+    --ink: #0b0b0b; --on: #f3efe6; --red: #b52a21; --red-label: #e04a3d;
+    --paper2: #e9e4d8; --micro: #b3b9c0; --hair: #ffffff40;
+    --font: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+    --E-std: cubic-bezier(.2, .8, .2, 1);
+  }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 12px/1.35 ui-monospace, Menlo, monospace; }
+  /* The game fills the window and keeps its aspect (as Max Payne 1); the log shows only on F2 or a STOP. */
+  html, body { width: 100%; height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+  /* #about: what the page is, for search engines and screen readers; never drawn over the game. */
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #screen { display: block; position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; outline: none; background: #000; }
+  #log { display: none; position: fixed; inset: 0; z-index: 60; margin: 0; overflow: auto; white-space: pre-wrap; background: rgba(11, 11, 11, .92);
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  #log .dim { color: var(--dim); } #log .stop { color: var(--stop); }
+  body.dbg #log { display: block; }
+  /* Loading feedback (web/loading.js): #boot until the first real frame, #lvl during a level load. First paint is this inline CSS + markup. */
+  #boot { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    background: radial-gradient(ellipse at 50% 42%, #1a0d0c 0%, var(--ink) 55%, #000 100%); color: var(--paper2);
+    opacity: 1; transition: opacity 300ms var(--E-std); user-select: none; -webkit-user-select: none; }
+  #boot.off { opacity: 0; pointer-events: none; }
+  #boot .b-in { width: min(520px, 100%); text-align: center; }
+  #boot h1 { margin: 0; font: 800 clamp(34px, 8vw, 64px)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--on); }
+  #boot h1::after { content: ""; display: block; width: 56px; height: 2px; margin: 14px auto 0; background: var(--red); animation: b-pulse 1.6s ease-in-out infinite; }
+  #boot .b-sub { margin-top: 10px; font: 600 12px/1 var(--font); letter-spacing: .32em; text-transform: uppercase; color: var(--red-label); }
+  #boot .b-barbox { height: 3px; margin: 34px 0 12px; background: color-mix(in srgb, var(--paper2) 12%, transparent); overflow: hidden; }
+  #boot #b-bar { --p: 0; height: 100%; background: var(--red-label); transform: scaleX(var(--p)); transform-origin: left; transition: transform 200ms linear; position: relative; }
+  #boot #b-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fff9, transparent); transform: translateX(-100%); animation: b-sheen 1.4s linear infinite; }
+  #boot .b-row { display: flex; justify-content: space-between; gap: 12px; font: 600 15px/1.2 var(--font); letter-spacing: .12em; text-transform: uppercase; }
+  #boot #b-num { color: var(--micro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #boot #b-hint { margin-top: 18px; min-height: 1.4em; font: 400 12px/1.4 var(--font-body); color: var(--dim); }
+  #lvl { position: fixed; left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); transform: translate(-50%, 8px); z-index: 80; min-width: 220px; max-width: calc(100vw - 32px);
+    padding: 10px 18px 12px; background: rgba(11, 11, 11, .86); border: 1px solid var(--hair); border-left: 3px solid var(--red-label); color: var(--on);
+    opacity: 0; pointer-events: none; transition: opacity 160ms var(--E-std), transform 160ms var(--E-std); }
+  #lvl.on { opacity: 1; transform: translate(-50%, 0); }
+  #lvl small { display: block; font: 600 11px/1 var(--font); letter-spacing: .24em; text-transform: uppercase; color: var(--red-label); }
+  #lvl b { display: block; margin-top: 5px; font: 800 20px/1.1 var(--font); letter-spacing: .06em; text-transform: uppercase; }
+  #lvl span { font: 600 12px/1 var(--font); letter-spacing: .1em; color: var(--micro); font-variant-numeric: tabular-nums; }
+  #lvl i { display: block; height: 2px; margin-top: 8px; background: color-mix(in srgb, var(--paper2) 12%, transparent); overflow: hidden; position: relative; }
+  #lvl i::after { content: ""; position: absolute; top: 0; bottom: 0; width: 35%; background: var(--red-label); animation: b-slide 1.2s ease-in-out infinite; }
+  html[data-device="phone"] #lvl b { font-size: 16px; }
+  html[data-device="phone"] #boot .b-barbox { margin-top: 22px; }
+  @keyframes b-pulse { 50% { opacity: .35; } } @keyframes b-sheen { to { transform: translateX(100%); } } @keyframes b-slide { from { left: -35%; } to { left: 100%; } }
+  @media (prefers-reduced-motion: reduce) { #boot, #lvl { transition: none; } #boot h1::after, #boot #b-bar::after, #lvl i::after { animation: none; } #boot #b-bar { transition: none; } #lvl i::after { width: 100%; opacity: .5; } }
+  #rotate { display: none; }
+  @media (orientation: portrait) {
+    html[data-device="phone"] #rotate {
+      position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; box-sizing: border-box;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      background: #000; color: var(--micro); font: 400 15px/1.45 var(--font-body); text-align: center;
+      user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    html[data-device="phone"] #rotate svg { color: var(--red-label); margin-bottom: 6px; }
+    html[data-device="phone"] #rotate b {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      font: 800 28px/1.08 var(--font); letter-spacing: .04em; text-transform: uppercase; color: var(--on);
+    }
+    html[data-device="phone"] #rotate b::after { content: ""; display: block; width: 44px; height: 2px; background: var(--red); }
+    html[data-device="phone"] #rotate > span:not(.rot-tap) { color: var(--micro); letter-spacing: .02em; }
+    html[data-device="phone"] #rotate .rot-tap {
+      margin-top: 14px; padding: 9px 16px; border: 1px solid var(--hair); border-radius: 999px;
+      background: color-mix(in srgb, var(--paper2) 6%, transparent); color: var(--paper2);
+      font: 600 13px/1.1 var(--font); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+      transition: background-color 120ms linear, border-color 120ms linear, transform 120ms var(--E-std);
+    }
+    html[data-device="phone"] #rotate:active .rot-tap { background: color-mix(in srgb, var(--red) 28%, transparent); border-color: var(--red-label); transform: scale(.97); }
+  }
+  .mp-notice {
+    position: fixed; left: 50%; top: max(14px, calc(env(safe-area-inset-top) + 10px));
+    transform: translateX(-50%); z-index: 55;
+    max-width: min(420px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(11, 11, 11, .84); color: var(--on);
+    border: 1px solid var(--hair); border-left: 3px solid var(--red-label);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .6);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font: 700 13px/1.25 var(--font); letter-spacing: .08em; text-transform: uppercase;
+    text-align: center; pointer-events: none; user-select: none; -webkit-user-select: none;
+    transition: opacity 160ms var(--E-std);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mp-notice { transition: none; }
+    html[data-device="phone"] #rotate .rot-tap { transition: none; }
+    html[data-device="phone"] #rotate:active .rot-tap { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite"><div class="b-in"><h1>Max Payne 2</h1><div class="b-sub">Loading</div>
+<div class="b-barbox"><div id="b-bar"></div></div><div class="b-row"><span id="b-stage">Starting</span><span id="b-num"></span></div><div id="b-hint"></div></div></div>
+<div id="lvl" role="status" aria-live="polite"><small>Loading level</small><b>Loading level</b><span></span><i></i></div>
+<script src="loading.js"></script>
+<canvas id="screen" width="1024" height="768" tabindex="0"></canvas>
+<section id="about" class="sr" aria-label="About this page"><h2>Play Max Payne 2 in your browser</h2><p>This is the original PC game, Max Payne 2: The Fall of Max Payne (v1.01, 2003), running in a browser tab on a computer or a phone. The game's own code was recompiled from x86 to WebAssembly, so the story, bullet time, physics, graphic-novel panels, music and saves are the originals. Use Chrome or Safari. Nothing to download or install, no account.</p><p><a href="/guide.html">How to play: devices, controls, saves and embedding</a>. A fan project, not affiliated with Remedy Entertainment or Rockstar Games.</p></section>
+<div id="rotate" aria-live="polite"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="8" y="18" width="48" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="32" r="2" fill="currentColor"/></svg>
+<b>Turn your phone sideways</b><span>Max Payne 2 plays in landscape</span></div>
+<pre id="log"></pre>
+<script>
+// MP2 web page: shared memory profile ladder (desktop full 1920 MB -> tablet medium -> phone low/compact), guest images into
+// MEMFS, engine in workers (PROXY_TO_PTHREAD), game files over sync XHR range reads (host/files.c, web/serve.py), WebGPU/WebGL 2.
+'use strict';
+const logEl = document.getElementById('log'), t0 = performance.now();
+let pending = [];
+if (!window.RN_PUBLIC) {
+  fetch('/log?new', { method: 'POST', body: `page ${location.href} ${new Date().toISOString()}\n` }).catch(() => {});
+  setInterval(() => { if (!pending.length) return; const body = pending.join('\n') + '\n'; pending = []; fetch('/log', { method: 'POST', body }).catch(() => {}); }, 500);
+}
+function line(s, cls = '') {
+  const t = ((performance.now() - t0) / 1000).toFixed(2);
+  pending.push(`${t} ${s}`);
+  console.log(s);
+  if (logEl.childNodes.length > 400) logEl.firstChild.remove();
+  const d = document.createElement('div'); d.textContent = s; if (cls) d.className = cls; logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+  if (cls === 'stop') document.body.classList.add('dbg');
+  window.__preRoll?.(s);
+  window.MPLoad?.onLine(s);
+  window.__snapSave?.(s);        // the boot snapshot is stored once host/snap.c wrote it (below)
+}
+addEventListener('keydown', e => { if (e.code === 'F2') document.body.classList.toggle('dbg'); });
+addEventListener('error', e => line(`JS error: ${e.message} at ${e.filename}:${e.lineno}`, 'stop'));
+addEventListener('unhandledrejection', e => line(`JS rejection: ${e.reason?.stack || e.reason}`, 'stop'));
+</script>
+<script src="gate_lines.js"></script>
+<script src="crash.js"></script>
+<script src="gpu.js"></script>
+<script src="input.js"></script>
+<script src="gamepad.js"></script>
+<script src="touch.js"></script>
+<script src="audio.js"></script>
+<script src="saves.js"></script>
+<script src="cheats.js"></script>
+<script src="ffwd.js"></script>
+<script src="progress.js"></script>
+<script src="hint.js"></script>
+<script src="out/maxpayne2.js"></script>
+<script>
+function instantiateStreamingSupported() { try { return typeof WebAssembly.compileStreaming === 'function'; } catch (e) { return false; } }
+(async () => {
+  if (!crossOriginIsolated) throw new Error('not cross-origin isolated (serve with web/serve.py: COOP/COEP)');
+  const q = new URLSearchParams(location.search);
+  // One wasm binary (-sINITIAL_MEMORY=256MB -sMAXIMUM_MEMORY=1920MB), five memory rungs.
+  // Desktop stays full (1920 MB, 1024x768, 60 fps). Phones default to compact (512 MB, 30 fps, touch HUD) and step down
+  // to ultralite (448 MB, verified on 21_The_Manor) if a browser refuses allocation or Jetsam kills two starts.
+  const PROFILES = {
+    full:      { mb: 1920, next: 'medium',    pool: 10, screen: '1024x768', env: {} },
+    medium:    { mb: 1024, next: 'low',       pool: 8,  screen: '800x600',  env: { RN_GUEST_MB: '640', RN_MAXTEX: '1024', RN_FILECACHE_MB: '48', RN_QUALITY: '2' } },
+    low:       { mb: 640,  next: 'compact',   pool: 6,  screen: '640x480',  env: { RN_GUEST_MB: '448', RN_LOWMEM: '1', RN_COMPACT: '1', RN_MAXTEX: '512', RN_TEXDETAIL: '0', RN_FILECACHE_MB: '24', RN_QUALITY: '1', RN_AUTOAIM: 'auto' } },
+    compact:   { mb: 512,  next: 'ultralite', pool: 5,  screen: '640x480',  env: { RN_GUEST_MB: '352', RN_LOWMEM: '1', RN_COMPACT: '1', RN_MAXTEX: '512', RN_TEXDETAIL: '0', RN_FILECACHE_MB: '16', RN_QUALITY: '0', RN_AUTOAIM: 'auto', RN_NPRE: '1' } },
+    ultralite: { mb: 448,  next: '',          pool: 4,  screen: '640x480',  env: { RN_GUEST_MB: '324', RN_LOWMEM: '1', RN_COMPACT: '1', RN_MAXTEX: '512', RN_TEXDETAIL: '0', RN_FILECACHE_MB: '8', RN_QUALITY: '0', RN_NOASYNC: '1', RN_NPRE: '1', RN_NOHD: '1', RN_AUTOAIM: 'auto' } },
+  };
+  // 2-strike Jetsam crash-ratchet on non-desktop Auto boots: two unarrived starts within 90 s step down along .next.
+  const RATCHET_KEY = 'mp2.ratchet.v1';
+  const useRatchet = window.MP_DEVICE !== 'desktop' && !q.get('profile') && !q.get('mem');
+  const ratchetRead = () => { try { return JSON.parse(sessionStorage.getItem(RATCHET_KEY) || 'null'); } catch { return null; } };
+  const ratchetWrite = v => { try { v ? sessionStorage.setItem(RATCHET_KEY, JSON.stringify(v)) : sessionStorage.removeItem(RATCHET_KEY); } catch {} };
+  let ratchetFloor = '', ratchetStrikes = 0;
+  if (useRatchet) {
+    const r = ratchetRead();
+    if (r) {
+      ratchetFloor = PROFILES[r.floor] ? r.floor : '';
+      ratchetStrikes = r.armed && Date.now() - (r.t || 0) <= 90000 ? (r.strikes || 0) + 1 : 0;
+      const next = PROFILES[r.profile]?.next;
+      if (ratchetStrikes >= 2 && next && (!ratchetFloor || PROFILES[next].mb < PROFILES[ratchetFloor].mb)) {
+        ratchetFloor = next;
+        ratchetStrikes = 0;
+        line(`[boot] ratchet: stepped down to ${ratchetFloor}`, 'dim');
+      }
+      ratchetWrite({ profile: r.profile, t: r.t, strikes: ratchetStrikes, armed: false, floor: ratchetFloor });
+    }
+    addEventListener('pagehide', () => {
+      const r = ratchetRead();
+      if (r?.armed) ratchetWrite({ ...r, armed: false });
+    });
+  }
+  const wantProfile = (() => {
+    const p = q.get('profile');
+    if (p && PROFILES[p]) return p;
+    let base = window.MP_DEVICE === 'phone' ? 'compact' : window.MP_DEVICE === 'tablet' ? 'medium' : 'full';
+    if (ratchetFloor && PROFILES[ratchetFloor].mb < PROFILES[base].mb) base = ratchetFloor;
+    return base;
+  })();
+  const memTry = [];
+  let profileName = wantProfile, memory = null, lastMemErr = null;
+  const forcedMb = +q.get('mem') || 0;
+  if (forcedMb >= 256 && forcedMb <= 1920) {
+    const pages = forcedMb * 16;
+    memory = new WebAssembly.Memory({ initial: pages, maximum: pages, shared: true });
+  } else {
+    for (let name = wantProfile; name; name = PROFILES[name].next) {
+      const pages = PROFILES[name].mb * 16;
+      try { memory = new WebAssembly.Memory({ initial: pages, maximum: pages, shared: true }); profileName = name; break; }
+      catch (e) { lastMemErr = e; memTry.push(PROFILES[name].mb); line(`[boot] memory: ${PROFILES[name].mb} MB refused (${e?.message || e}), stepping down`, 'dim'); }
+    }
+    if (!memory) throw lastMemErr || new Error('WebAssembly.Memory allocation failed');
+  }
+  if (useRatchet) {
+    const prev = ratchetRead();
+    ratchetWrite({ profile: profileName, t: Date.now(), strikes: prev?.profile === profileName ? ratchetStrikes : 0, armed: true, floor: ratchetFloor });
+  }
+  const ratchetClear = () => {
+    if (!useRatchet) return;
+    ratchetWrite(ratchetFloor ? { profile: profileName, t: 0, strikes: 0, armed: false, floor: ratchetFloor } : null);
+  };
+  const prof = PROFILES[profileName];
+  const memMb = forcedMb >= 256 && forcedMb <= 1920 ? forcedMb : prof.mb;
+  line(`[boot] device=${window.MP_DEVICE} profile=${profileName} wasm=${memMb} MB${memTry.length ? ' (refused ' + memTry.join(',') + ' MB)' : ''}`, 'dim');
+  // The engine compiles while the guest images, game index and pack table download in parallel (zero serial RTT waterfall).
+  const wasmR = window.MPLoad ? MPLoad.wasm(fetch('out/maxpayne2.wasm')) : fetch('out/maxpayne2.wasm');   // MPLoad counts bytes on a clone; compileStreaming gets this response untouched
+  const wasmP = instantiateStreamingSupported() ? WebAssembly.compileStreaming(wasmR)
+                                               : wasmR.then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b));
+  wasmP.catch(e => line('STOP wasm compile: ' + (e?.message || e), 'stop'));
+  // Start /game-files.json, /packs.tsv and /img-files.json alongside the wasm instead of awaiting serially.
+  const srvP = fetch('/game-files.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  const packsTsvP = fetch('/packs.tsv').then(r => r.ok ? r.text() : '').catch(() => '');
+  const imgListP = fetch('/img-files.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  const gameSourceP = srvP.then(srv => {
+    if (!srv) throw new Error('missing /game-files.json: this server holds no game');
+    return { game: null, mode: 'server', stamp: `server|${srv.length}|${srv.reduce((n, e) => n + (e[1] || 0), 0)}` };
+  });
+  const savesServer = q.get('saves') === 'server';
+  // Dev page default: the pre-roll movies (startup 24 s, previously 141 s) show their first picture and end, so the URL
+  // reaches the menu or a level at once. ?movies=1 plays them as the game does; ?env=RN_MOVIE_SKIP=... picks others.
+  // Render size: the player's screen in landscape, as Max Payne 1 (playSize). Desktop: real pixels, long side capped at
+  // 1920 (2.2x fewer pixels than 2560 on Retina screens, no loss on 1080p/1200p). Phone and tablet keep the profile's
+  // height and take the screen's aspect. ?screen=WxH wins.
+  const playSize = () => {
+    const dpr = window.devicePixelRatio || 1, long = Math.max(screen.width, screen.height), short = Math.min(screen.width, screen.height);
+    if (window.MP_DEVICE !== 'desktop') {
+      const h = +prof.screen.split('x')[1];
+      return `${Math.round(h * Math.min(2.4, Math.max(4 / 3, long / short)) / 2) * 2}x${h}`;
+    }
+    const k = Math.min(dpr, 1920 / long);
+    // Screens whose render reaches 1600+ wide take one of two canonical sizes, so every such visitor shares the
+    // snapshot baked for it (tools/snap/bake_cdn.mjs); the canvas keeps its aspect (object-fit: contain, web/input.js maps by it).
+    if (long * k >= 1600) return long / short >= 1.68 ? '1920x1080' : '1920x1200';
+    return `${Math.max(640, Math.round(long * k) & ~1)}x${Math.max(480, Math.round(short * k) & ~1)}`;
+  };
+  const env = { ...prof.env, RN_SCREEN: playSize(), RN_MOVIE_SKIP: q.get('movies') === '1' ? '' : 'startup,previously' };
+  const scr = /^(\d{3,4})x(\d{3,4})$/.exec(q.get('screen') || '');
+  if (scr) env.RN_SCREEN = scr[0];
+  if (q.get('cheats')) env.RN_CHEATS = q.get('cheats').replace(/[^a-z,]/g, '');
+  for (const kv of (q.get('env') || '').split(',').filter(Boolean)) { const k = kv.indexOf('='); env[kv.slice(0, k)] = kv.slice(k + 1); }
+  const [sw, sh] = (env.RN_SCREEN || '1024x768').split('x').map(Number);
+  const canvas = document.getElementById('screen');
+  if (sw > 0 && sh > 0) { canvas.width = sw; canvas.height = sh; }
+  // Desktop: a click on the game takes the whole screen; where the browser allows it Escape stays the game's pause key.
+  if (window.MP_DEVICE === 'desktop') canvas.addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })
+      ?.then(() => navigator.keyboard?.lock?.(['Escape'])).catch(() => {});
+  });
+  // Workers before main(): proxied main, the game's 2nd guest thread (CreateThread 0x12e094f6 in the native log), the
+  // mixer, up to 4 level prefetch workers (host/files.c); 2 spare on desktop, 1 prefetch + 1 spare on compact phone.
+  const rnPool = +q.get('pool') || prof.pool;
+  // Boot snapshot (docs/snapshot.md). By default this browser keeps its own in OPFS snap/: the first load of a build boots,
+  // host/snap.c streams the process state at the menu directly to the OPFS worker (gzip when supported, zero MEMFS /snap.bin)
+  // and stores key.json = {wasm ETag, device, profile, this env, the game the guest was booted from, SHA-256 of every file in
+  // OPFS save/}; a later load whose key still matches streams it straight into guest RAM instead of booting. The game is in
+  // the key so that another install's data never restores state built from the old one.
+  // ?snap=0: always boot. ?level and ?saves=server: off.
+  const snapMode = q.get('snap'), z = q.get('z');
+  const snapName = (q.get('snapname') || 'menu').replace(/[^\w.-]/g, '');   // ?snap=save|load&snapname=<n>: QA checkpoints /save/<n>.snap (host/snap.c RN_SNAP_GAME)
+  const auto = !snapMode && !q.get('level') && !savesServer && !!navigator.storage?.getDirectory;
+  // Shared menu snapshot (cold first visit): /snaps.json lists snapshots baked by tools/snap/bake_cdn.mjs for this build
+  // (desktop full profile at the canonical 1920x1080 / 1920x1200 play sizes, no saves). Only an exact key match is used:
+  // the same key.json this page would store, so the restored state is the one this browser would have captured itself.
+  // Served with Content-Encoding: br, so the browser inflates it natively (Chrome and Safari, no DecompressionStream).
+  // ?cdnsnap=0: boot (and capture locally) as before.
+  const snapsP = auto && q.get('cdnsnap') !== '0' ? fetch('/snaps.json').then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+  const cdnBad = (() => { try { return sessionStorage.getItem('mp2-cdnsnap-bad') || ''; } catch { return ''; } })();
+  const cdnSnap = async key => {
+    const list = await snapsP;
+    if (!list?.snaps?.length) return null;
+    const k = JSON.parse(key), build = k.build, EMPTY = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    delete k.build;
+    // A browser with no saves yet, or whose save/ is exactly the baked one (a later visit after a shared restore).
+    const e = list.snaps.find(s => s.v === build && (k.saves === EMPTY || k.saves === s.key.saves) &&
+      JSON.stringify({ ...s.key, saves: k.saves }) === JSON.stringify(k));
+    if (!e || e.url === cdnBad) return null;
+    // Give an empty save/ the settings files the baking boot wrote, then require this browser's key to equal the baked one.
+    const b64 = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+    if (k.saves === EMPTY) for (const [rel, data] of e.saves || []) await MPSaves.save('PUT', rel, data == null, data == null ? null : b64(data));
+    const now = JSON.parse(await snapKey());
+    delete now.build;
+    if (JSON.stringify(now) !== JSON.stringify(e.key)) throw new Error(`${e.url}: save/ after seeding does not match the baked key`);
+    const t = performance.now(), r = await fetch(e.url);
+    if (!r.ok) throw new Error(`${e.url}: HTTP ${r.status}`);
+    window.MPLoad?.snapBytes(0, e.bytes);
+    const d = await streamToChunks(r.body, got => window.MPLoad?.snapBytes(got, e.bytes));
+    if (d.total !== e.bytes) throw new Error(`${e.url}: ${d.total} bytes, expected ${e.bytes}`);
+    line(`[snap] restoring the shared menu snapshot ${e.url}: ${d.total} bytes in ${(performance.now() - t).toFixed(0)} ms (${((performance.now() - t0) / 1000).toFixed(2)} s into the page)`);
+    d.url = e.url;
+    return d;
+  };
+  const opfsTimeout = (p, ms = 4000) => {
+    let timer = 0;
+    return Promise.race([
+      p,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('OPFS timeout')), ms); }),
+    ]).finally(() => clearTimeout(timer));
+  };
+  const snapDir = () => opfsTimeout(navigator.storage.getDirectory().then(r => r.getDirectoryHandle('snap', { create: true })));
+  const snapKey = async () => {
+    const files = [], walk = async (d, pre) => {
+      for await (const [n, h] of d.entries()) {
+        if (n.endsWith('.mp-tmp')) continue;
+        if (h.kind === 'directory') { files.push([pre + n + '/', null]); await walk(h, pre + n + '/'); } else files.push([pre + n, h]);
+      }
+    };
+    const saveRoot = await opfsTimeout(navigator.storage.getDirectory().then(r => r.getDirectoryHandle('save', { create: true })));
+    await opfsTimeout(walk(saveRoot, ''));
+    files.sort((a, b) => a[0] < b[0] ? -1 : 1);
+    const parts = [];
+    for (const [p, h] of files) { const f = h && await h.getFile(); parts.push(`${p}\0${f ? f.size : -1}\0`); if (f) parts.push(f); }
+    const sha = new Uint8Array(await crypto.subtle.digest('SHA-256', await new Blob(parts).arrayBuffer()));
+    const build = (await wasmR).headers.get('ETag') || window.RN_V || '';
+    const gameSource = await gameSourceP;
+    const envKey = Object.entries(env).filter(([k]) => !/^RN_(FILES|JUMP|SNAP_)/.test(k)).sort();
+    return JSON.stringify({ build, device: window.MP_DEVICE, profile: profileName, mem: memMb, env: envKey, pool: rnPool,
+      game: gameSource.stamp, saves: Array.from(sha, b => b.toString(16).padStart(2, '0')).join('') });
+  };
+  async function streamToChunks(readable, onBytes) {
+    const chunks = [], offs = [];
+    let total = 0;
+    const reader = readable.getReader();
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value || !value.byteLength) continue;
+        offs.push(total);
+        chunks.push(value);
+        total += value.byteLength;
+        onBytes?.(total);
+      }
+    } finally {
+      try { reader.releaseLock(); } catch {}
+    }
+    return { chunks, offs, total };
+  }
+  function readSnapChunks(buf, dstPtr, fileOff, len) {
+    if (!buf || !buf.chunks.length || fileOff < 0 || fileOff >= buf.total || len <= 0) return 0;
+    const want = Math.min(len, buf.total - fileOff);
+    let lo = 0, hi = buf.offs.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >>> 1;
+      if (buf.offs[mid] <= fileOff) lo = mid;
+      else hi = mid - 1;
+    }
+    const dst = heapU8().subarray(dstPtr, dstPtr + want);
+    let copied = 0, idx = lo, inChunk = fileOff - buf.offs[lo];
+    while (copied < want && idx < buf.chunks.length) {
+      const ch = buf.chunks[idx];
+      const take = Math.min(want - copied, ch.byteLength - inChunk);
+      dst.set(ch.subarray(inChunk, inChunk + take), copied);
+      copied += take;
+      idx++;
+      inChunk = 0;
+    }
+    return copied;
+  }
+  function readSnapRuns(buf, memPtr, runsPtr, nruns, dataOff) {
+    if (!buf || !buf.chunks.length) return 0;
+    const u8 = heapU8(), u32 = new Uint32Array(u8.buffer, runsPtr, nruns * 2);
+    let off = dataOff;
+    if (off < 0 || off > buf.total) return 0;
+    let lo = 0, hi = buf.offs.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >>> 1; if (buf.offs[mid] <= off) lo = mid; else hi = mid - 1; }
+    let idx = lo, inChunk = off - buf.offs[lo];
+    for (let r = 0; r < nruns; r++) {
+      const addr = u32[r * 2], bytes = u32[r * 2 + 1] * 4096;
+      if (off + bytes > buf.total) return 0;
+      let dst = memPtr + addr, rem = bytes;
+      while (rem > 0) {
+        const ch = buf.chunks[idx];
+        const take = Math.min(rem, ch.byteLength - inChunk);
+        u8.set(ch.subarray(inChunk, inChunk + take), dst);
+        dst += take; rem -= take; off += take; inChunk += take;
+        if (inChunk === ch.byteLength) { idx++; inChunk = 0; }
+      }
+    }
+    return 1;
+  }
+  const autoP = !auto ? null : (async () => {
+    const t = performance.now(), dir = await snapDir();
+    const [key, had] = await Promise.all([snapKey(),
+      opfsTimeout(dir.getFileHandle('key.json').then(h => h.getFile()).then(f => f.text())).catch(() => '')]);
+    if (key !== had) {
+      const cd = await cdnSnap(key).catch(e => { line('[snap] shared snapshot off: ' + (e?.message || e), 'dim'); return null; });
+      if (cd) return { key, d: cd, cdn: cd.url, seeded: true };
+      line(`[snap] ${had ? 'stored snapshot is for another build, settings or saves' : 'no snapshot in this browser'}: boot, then capture at the menu`, 'dim');
+      return { key };
+    }
+    let d = null, gz = false, diskBytes = 0;
+    if (typeof DecompressionStream === 'function') {
+      const gh = await dir.getFileHandle('menu.snap.gz').catch(() => null);
+      if (gh) {
+        const file = await gh.getFile();
+        diskBytes = file.size;
+        d = await streamToChunks(file.stream().pipeThrough(new DecompressionStream('gzip')));
+        gz = true;
+      }
+    }
+    if (!d) {
+      const file = await (await dir.getFileHandle('menu.snap')).getFile();
+      diskBytes = file.size;
+      d = await streamToChunks(file.stream());
+    }
+    window.MPLoad?.snap();
+    line(`[snap] restoring this browser's menu snapshot: ${d.total} bytes (${gz ? 'gzip ' + diskBytes + ' B -> ' : ''}${d.chunks.length} chunks) read in ${(performance.now() - t).toFixed(0)} ms (${((performance.now() - t0) / 1000).toFixed(2)} s into the page)`);
+    return { key, d };
+  })().catch(e => { line('[snap] off: ' + (e?.message || e), 'dim'); return null; });
+  const snapP = snapMode !== 'load' ? null : (async () => {
+    const t = performance.now();
+    const r = await fetch(`/save/${snapName}.snap` + (z ? '.' + z : ''));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const body = z ? r.body.pipeThrough(new DecompressionStream(z === 'gz' ? 'gzip' : 'brotli')) : r.body;
+    const d = await streamToChunks(body);
+    line(`[snap] ${d.total} bytes fetched${z ? ' (' + z + ')' : ''} (${d.chunks.length} chunks) in ${(performance.now() - t).toFixed(0)} ms (${((performance.now() - t0) / 1000).toFixed(2)} s into the page)`);
+    return d;
+  })();
+  let lastSave = Promise.resolve();    // the newest OPFS write (they land in order): the key hashes save/ after it
+  // Overlap OPFS snapshot inflate, save enumeration and (cold boot only) guest image fetches with WASM compilation/instantiation.
+  // Snapshot restores skip all 27 /img/* fetches (0 HTTP reqs, -10 MB MEMFS) because snap_load restores every mapped image page.
+  const savesP = savesServer ? Promise.resolve('') : MPSaves.files(null).catch(e => { line('[saves] OPFS unavailable: ' + e.message, 'dim'); return ''; });
+  // Warm the boot pack into the browser's HTTP cache in parallel with WASM compile and image fetches (cold boot only).
+  let bootPackWarmed = false;
+  const warmBootPack = () => {
+    if (bootPackWarmed) return;
+    bootPackWarmed = true;
+    (async () => {
+      const tsv = await packsTsvP;
+      if (!tsv) return;
+      const wantProf = env.RN_NOHD ? 'light' : 'hd';
+      const row = tsv.split('\n').map(l => l.split('\t')).find(p => p[0] === 'boot' && p[1] === wantProf && p[2]);
+      if (!row) return;
+      const id = row[2].trim();
+      const idx = await fetch(`/packs/${id}/index.tsv`).then(r => r.ok ? r.text() : '').catch(() => '');
+      const m = /^seg\s+(\d+)/m.exec(idx);
+      const ns = m ? Math.min(+m[1], env.RN_COMPACT ? 4 : 16) : 0;
+      await Promise.all(Array.from({ length: ns }, (_, k) => fetch(`/packs/${id}/${k}.br`).then(r => r.arrayBuffer()).catch(() => {})));
+    })().catch(() => {});
+  };
+  const fetchImgs = async () => {
+    warmBootPack();
+    const imgs = (await imgListP) || await (await fetch('/img-files.json')).json();
+    window.MPLoad?.imgs(imgs.length, imgs.reduce((a, e) => a + (e[1] || 0), 0));
+    const d = await Promise.all(imgs.map(async ([n, , u]) => { const b = new Uint8Array(await (await fetch(u || ('/img/' + n))).arrayBuffer()); window.MPLoad?.img(b.length); return [n, b]; }));
+    line(`[boot] ${d.length} guest images, ${(d.reduce((a, [, b]) => a + b.length, 0) / 1048576).toFixed(1)} MB`, 'dim');
+    return d;
+  };
+  const imgsP = (!auto && snapMode !== 'load') ? fetchImgs() : null;
+  const level = (q.get('level') || '').replace(/[^\w]/g, '');
+  if (level) env.RN_JUMP = `${q.get('t') ? '@t:' + +q.get('t') : '@menu'}|maxpayne_gamemode->gm_init(${level});|@w:500|x_modeswitch->s_modeswitch(game);`;
+  const bootP = (async () => {
+    let [, snap, snapFetched, saves] = await Promise.all([gameSourceP, autoP, snapP, savesP]);
+    if (snap?.seeded) saves = await MPSaves.files(null).catch(() => '');   // save/ now holds the shared snapshot's settings
+    const snapBuf = snapFetched || snap?.d || null;
+    const data = snapBuf ? [] : await (imgsP || fetchImgs());
+    window.MPLoad?.dataDone();
+    return { snap, snapBuf, saves, data };
+  })();
+  let modRef = null, snapBuf = null;
+  const heapU8 = () => (modRef || window.RN_M)?.HEAPU8 || new Uint8Array(memory.buffer);
+  let tInst = 0;
+  const M = window.RN_M = await MaxPayne2({
+    arguments: ['/game'],
+    rnPool,
+    wasmMemory: memory,
+    locateFile: p => 'out/' + p + (window.RN_V ? '?v=' + window.RN_V : ''),
+    instantiateWasm: (imports, ok) => {
+      (async () => {
+        const t = performance.now();
+        const mod = await wasmP;
+        const inst = await WebAssembly.instantiate(mod, imports);
+        tInst = performance.now() - t;
+        line(`[boot] wasm instantiated in ${tInst.toFixed(0)} ms (${((performance.now() - t0) / 1000).toFixed(2)} s into the page)`);
+        ok(inst, mod);
+      })().catch(e => line('STOP wasm load: ' + (e?.message || e), 'stop'));
+      return {};
+    },
+    rnSaveFailed: what => line('save ' + what, 'stop'),
+    print: s => line(s),
+    printErr: s => line(s, 'dim'),
+    onAbort: what => line('STOP wasm abort: ' + what, 'stop'),
+    preRun: [m => {
+      modRef = m;
+      m.addRunDependency('boot');
+      bootP.then(({ snap, snapBuf: sb, saves, data }) => {
+        snapBuf = sb;
+        if (saves) {
+          env.RN_FILES = saves;
+          MPSaves.onwrite = (op, rel, n) => line(`[saves] ${op} ${rel}${n ? ' ' + n + ' bytes' : ''}`, 'dim');
+          m.rnSave = (...a) => (lastSave = MPSaves.save(...a));
+        } else if (MPSaves.error) {
+          line(`[saves] OPFS unavailable (${MPSaves.error}), using server build/web_save`, 'dim');
+        }
+        line(`[saves] ${saves ? 'OPFS: ' + MPSaves.list.filter(e => e[1] >= 0).map(e => e[0] + ' ' + e[1]).join(', ') : 'server build/web_save'}`, 'dim');
+        if (snapBuf) {
+          env.RN_SNAP_LOAD = '/snap.bin';
+          m.rnSnapRead = (dst, off, n) => readSnapChunks(snapBuf, dst, off, n);
+          m.rnSnapReadRuns = (memPtr, runsPtr, nruns, dataOff) => readSnapRuns(snapBuf, memPtr, runsPtr, nruns, dataOff);
+          m.rnSnapDone = () => { snapBuf = null; };
+        }
+        if (snapMode === 'save') {
+          env.RN_SNAP_SAVE = '/snap.bin'; env.RN_SNAP_FRAME = q.get('sf') || '5';
+          let saveChunks = null;
+          m.rnSnapBegin = () => { saveChunks = []; return 1; };
+          m.rnSnapChunk = (ptr, len) => {
+            if (!saveChunks) return 0;
+            const copy = new Uint8Array(len);
+            copy.set(heapU8().subarray(ptr, ptr + len));
+            saveChunks.push(copy);
+            return 1;
+          };
+          m.rnSnapEnd = ok => {
+            const parts = saveChunks;
+            saveChunks = null;
+            if (!ok || !parts) { line('[snap] save failed', 'stop'); return; }
+            const blob = new Blob(parts);
+            fetch(`/save/${snapName}.snap`, { method: 'PUT', body: blob })
+              .then(r => line(`[snap] uploaded ${blob.size} bytes: HTTP ${r.status}`))
+              .catch(e => line('[snap] upload failed: ' + (e?.message || e), 'stop'));
+          };
+        } else if (snap && !snap.d) {
+          env.RN_SNAP_SAVE = '/snap.bin'; env.RN_SNAP_FRAME = '10';
+          let snapSaveChain = null, snapSaveErr = null;
+          m.rnSnapBegin = () => {
+            snapSaveErr = null;
+            snapSaveChain = MPSaves.snapBegin().catch(e => { if (!snapSaveErr) snapSaveErr = e; });
+            return 1;
+          };
+          m.rnSnapChunk = (ptr, len) => {
+            if (snapSaveErr || !snapSaveChain) return 0;
+            const ab = new ArrayBuffer(len);
+            new Uint8Array(ab).set(heapU8().subarray(ptr, ptr + len));
+            const p = MPSaves.snapChunk(ab).catch(e => { if (!snapSaveErr) snapSaveErr = e; });
+            snapSaveChain = snapSaveChain.then(() => p);
+            return 1;
+          };
+          m.rnSnapEnd = (ok, totalBytes) => {
+            const chain = snapSaveChain;
+            snapSaveChain = null;
+            if (!chain) return;
+            (async () => {
+              await chain;
+              const failed = !ok || !!snapSaveErr;
+              const res = await MPSaves.snapEnd(!failed).catch(e => { if (!snapSaveErr) snapSaveErr = e; return null; });
+              if (snapSaveErr) throw snapSaveErr;
+              if (!ok || res?.aborted) { line('[snap] save aborted', 'dim'); return; }
+              await new Promise(r => setTimeout(r, 1500));
+              await lastSave.catch(() => {});
+              await MPSaves.snapPutKey(await snapKey());
+              line(`[snap] stored ${res.bytes} bytes${res.gz ? ' (gzip from ' + totalBytes + ' B)' : ''} in this browser: the next load restores the menu`);
+            })().catch(e => line('[snap] not stored: ' + (e?.message || e), 'dim'));
+          };
+        }
+        if (snap?.d) window.__snapSave = s => {
+          if (/^snap: first restored frame/.test(s)) window.__snapSave = null;
+          else if (/^STOP/.test(s)) {
+            window.__snapSave = null;
+            line('[snap] restore failed: snapshot dropped, the page boots normally', 'stop');
+            if (snap.cdn) try { sessionStorage.setItem('mp2-cdnsnap-bad', snap.cdn); } catch {}
+            MPSaves.snapClearKey().catch(() => {}).then(() => location.reload());
+          }
+        };
+        Object.assign(m.ENV, env);
+        if (data.length) {
+          m.FS.mkdirTree('/build/img');
+          for (const [n, d] of data) m.FS.writeFile('/build/img/' + n, d);
+        }
+        m.removeRunDependency('boot');
+      }).catch(e => { line('STOP boot: ' + (e?.message || e), 'stop'); m.removeRunDependency('boot'); });
+    }],
+  });
+  line('[boot] module ready, main() proxied to a worker');
+  startGpu(M, canvas, s => line(s, 'dim'), () => { ratchetClear(); line('[gpu] first frame on screen'); }, (pk, t, ms) => { if (window.__pkt) window.__pkt(pk, t, ms); }).catch(e => line('STOP gpu.js: ' + (e?.message || e), 'stop'));
+  const inp = window.__mpInput = startInput(M, canvas, s => line(s, 'dim'));
+  startMenuPad(inp);
+  startTouch(inp, canvas);
+  startGamepad(inp, s => line(s, 'dim'));
+  window.MPFF?.start(M, canvas, inp);                              // F held = x4, F tapped = milestones (web/ffwd.js)
+  // Dev page: the pre-roll movies end the way the game's own skip works (a key during the movie ends it), so the URL shows
+  // the menu at once instead of 24 s of startup.bik (+141 s of previously.bik). ?movies=1 watches them. A host that skips
+  // them itself (RN_MOVIE_SKIP, host/bink.c) closes the movie in two frames and the BinkClose line cancels this timer.
+  if (q.get('movies') !== '1') {
+    const pre = { timer: 0 };
+    const skip = () => { clearTimeout(pre.timer); pre.timer = setTimeout(() => {
+      line('[boot] pre-roll: the page presses the game\'s skip key', 'dim');
+      inp.key(0x01, true); setTimeout(() => inp.key(0x01, false), 80);
+      setTimeout(() => { if (pre.open) { inp.key(0x01, true); setTimeout(() => inp.key(0x01, false), 80); } }, 400);
+    }, 450); };
+    pre.open = 0;
+    window.__preRoll = s => {
+      if (/^bink: BinkOpen.*(startup|previously)/.test(s)) { pre.open = 1; skip(); }
+      else if (/^bink: BinkClose/.test(s)) { pre.open = 0; clearTimeout(pre.timer); }
+    };
+  }
+  // Sound: an AudioWorklet plays host/dsound.c's ring (web/audio.js); Chrome resumes it at the first click or key.
+  startAudio(M, s => line(s, 'dim')).catch(e => line('audio off: ' + (e?.message || e), 'dim'));
+  canvas.focus();
+})().catch(e => line('STOP boot: ' + (e?.stack || e), 'stop'));
+</script>
+</body>
+</html>

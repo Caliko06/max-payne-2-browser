@@ -1,0 +1,22 @@
+1002c1002,1003
+<         o->mem = guest_alloc(o->size ? o->size : 16);
+---
+>         o->mem = guest_alloc((o->size ? o->size : 16) + (getenv("RN_DXTDUMP") ? 64 : 0));
+>         if (o->mem && getenv("RN_DXTDUMP")) memset((char *)g_ctx->mem + o->mem + (o->size ? o->size : 16), 0xA5, 64);
+1166a1168,1175
+>     if (getenv("RN_DXTDUMP") && is_dxt(s->fmt)) {
+>         static int seq; char fn[256];
+>         snprintf(fn, sizeof fn, "%s/%03d_%08x_%s_%ux%u_p%u.src", getenv("RN_DXTDUMP"), seq, s->fmt, t->iface == I_CUBE ? "cube" : "tex", s->w, s->h, s->pitch);
+>         FILE *df = fopen(fn, "wb"); if (df) { fwrite(src, 1, s->size, df); fclose(df); }
+>         snprintf(fn + strlen(fn) - 4, 8, ".out");
+>         df = fopen(fn, "wb"); if (df) { fwrite(px, 4, s->w * s->h, df); fclose(df); }
+>         seq++;
+>     }
+1200a1210,1216
+>     if (getenv("RN_DXTDUMP") && is_dxt(s->fmt) && s->mem) {
+>         static int nchk, nbad; nchk++;
+>         const uint8_t *cn = (const uint8_t *)G(s->mem) + s->size; int bad = 0;
+>         for (int k = 0; k < 64; k++) bad |= cn[k] != 0xA5;
+>         if (bad) nbad++;
+>         if (bad || nchk <= 3 || (nchk & (nchk - 1)) == 0) rn_log("DXTCHK unlock #%d fmt %08x %ux%u pitch %u size %u wrote %d canary %s (overruns so far %d)", nchk, s->fmt, s->w, s->h, s->pitch, s->size, wrote, bad ? "SMASHED" : "ok", nbad);
+>     }

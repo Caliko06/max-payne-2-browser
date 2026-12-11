@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>How to Play Max Payne 2 in Your Browser: Phone, Controls, Saves</title>
+<meta name="description" content="Everything you need to play the original Max Payne 2 (PC 2003) in a browser tab: which phones and browsers work, full screen, keyboard, gamepad and touch controls, where your saves live, fixes, and how to link or embed it.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://maxpayne2.cc/guide.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MaxPayne2.cc">
+<meta property="og:url" content="https://maxpayne2.cc/guide.html">
+<meta property="og:title" content="How to play Max Payne 2 in your browser">
+<meta property="og:description" content="Phones and browsers that work, controls, saves and fixes. The original PC game, free, no install.">
+<meta property="og:image" content="https://maxpayne2.cc/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Max Payne 2's own main menu, running in a browser tab at maxpayne2.cc">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://maxpayne2.cc/guide.html#page","url":"https://maxpayne2.cc/guide.html","name":"How to play Max Payne 2 in your browser","inLanguage":"en","isPartOf":{"@id":"https://maxpayne2.cc/#website"},"about":{"@id":"https://maxpayne2.cc/#game"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://maxpayne2.cc/share.jpg","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Play Max Payne 2","item":"https://maxpayne2.cc/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://maxpayne2.cc/guide.html"}]}},{"@type":"FAQPage","@id":"https://maxpayne2.cc/guide.html#faq","mainEntity":[{"@type":"Question","name":"Can I play Max Payne 2 online in a browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open maxpayne2.cc in Chrome or Safari on a computer or a phone. It is the original PC game recompiled to WebAssembly, with nothing to download or install."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Phones run a light version at 30 fps with touch controls, held sideways. Chrome on Android and Safari on iPhone."}},{"@type":"Question","name":"Where are my saves?","acceptedAnswer":{"@type":"Answer","text":"In your browser's own storage on that device. They survive a reload and closing the tab, but not clearing the site's data."}},{"@type":"Question","name":"Is it an emulator?","acceptedAnswer":{"@type":"Answer","text":"No. The game's x86 code was translated ahead of time to C and compiled to WebAssembly; a small layer stands in for Windows and DirectX 8."}}]}]}</script>
+<style>
+  :root { --bg: #0b0b0b; --fg: #f3efe6; --dim: #a39d92; --hair: #2a2626; --red: #b52a21; --card: #141212; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+  h1 { font: 700 clamp(30px, 6vw, 44px)/1.08 "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif; letter-spacing: .01em; text-transform: uppercase; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font: 650 22px/1.25 ui-sans-serif, system-ui, sans-serif; margin: 48px 0 12px; scroll-margin-top: 16px; }
+  h3 { font: 600 16px/1.35 ui-sans-serif, system-ui, sans-serif; margin: 24px 0 6px; }
+  p, li { margin: 0 0 12px; }
+  ul, ol { padding-left: 22px; }
+  a { color: var(--fg); text-decoration-color: var(--red); text-underline-offset: 3px; }
+  a:focus-visible, .play:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .lead { color: var(--dim); font-size: 18px; margin-bottom: 24px; }
+  .play { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-weight: 650; padding: 12px 22px;
+    border-radius: 6px; transition: transform 120ms ease-out, filter 120ms ease-out; }
+  .play:hover { filter: brightness(1.12); }
+  .play:active { transform: scale(.97); }
+  figure { margin: 32px 0 8px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--hair); }
+  figcaption { color: var(--dim); font-size: 13px; margin-top: 8px; }
+  nav.toc { margin: 28px 0 0; padding: 16px 20px; background: var(--card); border: 1px solid var(--hair); border-radius: 6px; }
+  nav.toc ol { margin: 0; columns: 2; column-gap: 32px; }
+  nav.toc li { margin: 0 0 6px; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hair); }
+  th { color: var(--dim); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  pre { position: relative; margin: 8px 0 16px; padding: 14px 16px; background: var(--card); border: 1px solid var(--hair); border-radius: 6px;
+    overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, monospace; color: #d8d2c6; white-space: pre-wrap; word-break: break-all; }
+  button.copy { font: 600 13px/1 ui-sans-serif, system-ui, sans-serif; color: var(--fg); background: transparent; border: 1px solid var(--hair);
+    border-radius: 6px; padding: 8px 12px; cursor: pointer; transition: transform 120ms ease-out; }
+  button.copy:active { transform: scale(.97); }
+  footer { margin-top: 64px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--hair); padding-top: 16px; }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+  @media (prefers-reduced-motion: reduce) { .play, button.copy { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Play Max Payne 2 in your browser</h1>
+<p class="lead">The original PC game from 2003, <i>Max Payne 2: The Fall of Max Payne</i>, in a browser tab on a computer or a phone. Nothing to download or install, no account.</p>
+<p><a class="play" href="/">Play now</a></p>
+<figure>
+  <img src="/share.jpg" width="1200" height="630" alt="Max Payne 2's own main menu, running in a browser tab at maxpayne2.cc">
+  <figcaption>The game's own main menu, in a browser tab.</figcaption>
+</figure>
+<nav class="toc" aria-label="On this page"><ol>
+  <li><a href="#what">What you are playing</a></li>
+  <li><a href="#devices">Phones, computers and browsers</a></li>
+  <li><a href="#controls">Controls</a></li>
+  <li><a href="#saves">Your saved games</a></li>
+  <li><a href="#fix">When it will not start</a></li>
+  <li><a href="#share">Link or embed it</a></li>
+</ol></nav>
+
+<h2 id="what">What you are playing</h2>
+<p>This is the PC version 1.01 of Max Payne 2, by Remedy Entertainment and Rockstar Games, in English. It is not a remake and not an emulator: the game's own program and its libraries were translated ahead of time from x86 code to WebAssembly, and a small layer stands in for Windows and DirectX 8. The story, bullet time, shootdodge, the Havok physics, the graphic-novel panels, the music and the voices all come from the original game.</p>
+<p>A fan project, not affiliated with Remedy Entertainment or Rockstar Games.</p>
+
+<h2 id="devices">Phones, computers and browsers</h2>
+<table>
+  <tr><th>Device</th><th>Browser</th><th>How it runs</th></tr>
+  <tr><td>Computer (Windows, Mac, Linux)</td><td>Chrome, Safari</td><td>Full version, keyboard and mouse or a gamepad</td></tr>
+  <tr><td>Android phone</td><td>Chrome</td><td>Light version, 30 fps, touch controls, held sideways</td></tr>
+  <tr><td>iPhone</td><td>Safari</td><td>Light version, 30 fps, touch controls, held sideways</td></tr>
+  <tr><td>Tablet</td><td>Chrome, Safari</td><td>Touch controls</td></tr>
+</table>
+<p>Firefox is not supported yet. The game fills the screen and keeps its picture's shape. On a phone, the <b>Full screen</b> button hides the browser bars. On an iPhone, add the page to the Home Screen (Share, then Add to Home Screen) and open it from there to play without them.</p>
+
+<h2 id="controls">Controls</h2>
+<h3>Keyboard and mouse</h3>
+<p>The game's original PC controls. Change any key or the mouse sensitivity in the game's own Options menu, as on PC. Click the game once so the browser lets it take the mouse; Esc opens the menu and frees the mouse. Keys are read by position, so any keyboard layout works.</p>
+<h3>Gamepad</h3>
+<p>Any controller with the standard layout (Xbox, PlayStation and most others).</p>
+<table>
+  <tr><th>Control</th><th>Does</th></tr>
+  <tr><td>Left stick / right stick</td><td>Move / aim</td></tr>
+  <tr><td>Right trigger / left trigger</td><td>Fire / bullet time</td></tr>
+  <tr><td>A / B</td><td>Jump / crouch</td></tr>
+  <tr><td>X / Y</td><td>Reload / use and zoom</td></tr>
+  <tr><td>Bumpers</td><td>Previous and next weapon</td></tr>
+  <tr><td>Left stick click / right stick click</td><td>Melee / shootdodge</td></tr>
+  <tr><td>Back / Start</td><td>Painkillers / pause</td></tr>
+</table>
+<h3>Touch</h3>
+<p>Put your left thumb down to move: a stick appears under it. Drag with your right thumb to look and aim; the fire button aims too while you hold it. Buttons cover the rest: bullet time, jump, crouch, reload, use, zoom, painkillers, previous and next weapon, quick save, pause and full screen.</p>
+
+<h2 id="saves">Your saved games</h2>
+<p>Saves and settings stay in this browser's own storage on this device. They survive a reload and closing the tab. They do not move to another browser or device, and clearing the site's data deletes them.</p>
+
+<h2 id="fix">When it will not start</h2>
+<h3>You opened the link inside an app</h3>
+<p>Links opened inside Instagram, X, Discord or similar apps use a stripped-down browser. Open the link in Chrome or Safari instead.</p>
+<h3>Black screen or an error about the browser</h3>
+<p>The game needs WebAssembly threads and WebGPU or WebGL 2. Update the browser, use Chrome or Safari, and close other heavy tabs.</p>
+<h3>No sound</h3>
+<p>Browsers start sound only after you touch or click the page. Tap or click once, and check that the tab and the device are not muted.</p>
+
+<h2 id="share">Link or embed it</h2>
+<p>Link to <a href="https://maxpayne2.cc/">https://maxpayne2.cc/</a>. To put a card on your own site that opens the game, paste this:</p>
+<pre id="snippet">&lt;iframe src="https://maxpayne2.cc/embed.html" width="640" height="360" style="border:0;max-width:100%;aspect-ratio:16/9;height:auto" title="Play Max Payne 2 in your browser" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+<p><button class="copy" type="button" data-copy="snippet">Copy embed code</button></p>
+<p>The card opens the game in its own tab. The game itself cannot run inside another site's page: it needs a cross-origin isolated tab for its threads, which an embedding site does not give it.</p>
+
+<footer>
+  <p><a href="/">Play Max Payne 2</a> · A fan project, not affiliated with Remedy Entertainment or Rockstar Games. Max Payne is a trademark of its owners.</p>
+</footer>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
+  const text = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select the code and copy it'; }
+  setTimeout(() => { b.textContent = 'Copy embed code'; }, 1600);
+}));
+</script>
+</body>
+</html>

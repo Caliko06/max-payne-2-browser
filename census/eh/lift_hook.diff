@@ -1,0 +1,18 @@
+--- a/tools/recomp/build.py
++++ b/tools/recomp/build.py
+@@ -28,7 +28,14 @@
+ 
+ 
+ def functions(name):
+-    return {int(l.split()[0], 16): l.split()[1] for l in open(f"census/fn/{name}_functions.tsv")}
++    f = {int(l.split()[0], 16): l.split()[1] for l in open(f"census/fn/{name}_functions.tsv")}
++    # C++ EH funclets, catch continuations, SEH filters/handlers and setjmp returns census/fn lacks (tools/recomp/eh2.py).
++    # Kind "eh": a lifted entry in the dispatch table, never a call boundary (lift.py is_func), like "data" but never dropped.
++    for l in open("census/eh/aux_continuations.txt"):
++        a, kind, image = l.split()
++        if image == name:
++            f.setdefault(int(a, 16), kind)
++    return f
+ 
+ 
+ def init(name):

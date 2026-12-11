@@ -1,0 +1,5 @@
+pefile
+capstone
+unicorn
+brotli
+numpy

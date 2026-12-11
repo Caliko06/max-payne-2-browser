@@ -1,0 +1,391 @@
+{
+ "patches": [
+  "0x556987",
+  "0x556985",
+  "0x556986"
+ ],
+ "maxpayne2.exe": {
+  "functions": 11241,
+  "data_seeds_inside_instructions": 33,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 307,
+   "decode": 9,
+   "reg ss": 6,
+   "in": 2,
+   "into": 2,
+   "hlt": 2,
+   "les": 1,
+   "retf": 1,
+   "enter nested": 1
+  }
+ },
+ "rlmfc.dll": {
+  "functions": 1401,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 121,
+   "orps": 1
+  }
+ },
+ "grphmfc.dll": {
+  "functions": 550,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 24
+  }
+ },
+ "e2mfc.dll": {
+  "functions": 2632,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 68
+  }
+ },
+ "sndmfc.dll": {
+  "functions": 669,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 23
+  }
+ },
+ "e2_d3d8_driver_mfc.dll": {
+  "functions": 2085,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "pfmul": 1258,
+   "pfadd": 705,
+   "movaps": 566,
+   "movss": 424,
+   "mulps": 424,
+   "shufps": 415,
+   "addps": 252,
+   "pfsub": 141,
+   "movlps": 137,
+   "movhps": 137,
+   "femms": 128,
+   "mulss": 111,
+   "pfacc": 100,
+   "subps": 71,
+   "movups": 61,
+   "xorps": 49,
+   "pfrcpit2": 42,
+   "orps": 41,
+   "addss": 41,
+   "movhlps": 37,
+   "movlhps": 36,
+   "int3": 32,
+   "pfsubr": 27,
+   "andps": 24,
+   "pfrcp": 24,
+   "pfrcpit1": 22,
+   "pfrsqrt": 20,
+   "pfrsqit1": 20,
+   "pfcmpge": 20,
+   "subss": 19,
+   "pswapd": 19,
+   "unpcklps": 17,
+   "rsqrtss": 12,
+   "pfcmpgt": 11,
+   "unpckhps": 10,
+   "comiss": 9,
+   "pfpnacc": 9,
+   "pi2fd": 8,
+   "pand": 8,
+   "pfnacc": 7,
+   "pslld": 6,
+   "rcpps": 5,
+   "andnps": 5,
+   "rcpss": 4,
+   "pxor": 4,
+   "in": 3,
+   "pfcmpeq": 3,
+   "cmpneqps": 3,
+   "mov es": 2,
+   "hlt": 2,
+   "reg cs": 2,
+   "cmove": 2,
+   "cmovae": 2,
+   "psubd": 2,
+   "paddd": 2,
+   "pf2id": 2,
+   "rsqrtps": 1,
+   "outsb": 1,
+   "cmovb": 1,
+   "cmova": 1,
+   "pmovmskb": 1,
+   "pfmax": 1,
+   "pfmin": 1
+  }
+ },
+ "x_shareddbmfc.dll": {
+  "functions": 3045,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 161
+  }
+ },
+ "x_helpersmfc.dll": {
+  "functions": 312,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 7
+  }
+ },
+ "x_messagemfc.dll": {
+  "functions": 881,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 43
+  }
+ },
+ "x_levelmfc.dll": {
+  "functions": 768,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 29,
+   "in": 2
+  }
+ },
+ "x_levelruntimemfc.dll": {
+  "functions": 795,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 24
+  }
+ },
+ "x_physicalsimulationmfc.dll": {
+  "functions": 3847,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 30
+  }
+ },
+ "x_audiomfc.dll": {
+  "functions": 1496,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 56
+  }
+ },
+ "x_modesmfc.dll": {
+  "functions": 1341,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 62
+  }
+ },
+ "x_basicmodesmfc.dll": {
+  "functions": 2108,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 57
+  }
+ },
+ "x_inputmfc.dll": {
+  "functions": 476,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 26
+  }
+ },
+ "x_gameobjectsmfc.dll": {
+  "functions": 13440,
+  "data_seeds_inside_instructions": 3,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 339,
+   "movlps": 4,
+   "movhlps": 2
+  }
+ },
+ "kf2mfc.dll": {
+  "functions": 2538,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 140,
+   "reg es": 4,
+   "insd": 2,
+   "daa": 2,
+   "reg ss": 2
+  }
+ },
+ "psyslibmfc.dll": {
+  "functions": 672,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 23
+  }
+ },
+ "t_graphmfc.dll": {
+  "functions": 170,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 8
+  }
+ },
+ "sysinfo.dll": {
+  "functions": 197,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "int3": 5,
+   "orps": 1
+  }
+ },
+ "eax.dll": {
+  "functions": 520,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "fnsave": 1,
+   "frstor": 1
+  }
+ },
+ "mfc71.dll": {
+  "functions": 12686,
+  "data_seeds_inside_instructions": 3,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "arpl": 1497,
+   "outsd": 1391,
+   "insb": 1190,
+   "outsb": 988,
+   "les": 844,
+   "decode": 761,
+   "int": 423,
+   "int3": 254,
+   "segment gs": 237,
+   "insd": 226,
+   "into": 201,
+   "retf": 188,
+   "reg ss": 168,
+   "bound": 167,
+   "in": 142,
+   "reg es": 101,
+   "das": 98,
+   "mov cs": 96,
+   "lds": 88,
+   "enter nested": 75,
+   "aam": 75,
+   "hlt": 48,
+   "reg cs": 47,
+   "mov gs": 44,
+   "reg bx": 31,
+   "int1": 26,
+   "iretd": 26,
+   "aaa": 25,
+   "reg ds": 24,
+   "sldt": 24,
+   "reg bp": 22,
+   "out": 20,
+   "aas": 19,
+   "cli": 16,
+   "salc": 15,
+   "sti": 15,
+   "lcall": 7,
+   "daa": 6,
+   "mov es": 5,
+   "6-byte operand": 4,
+   "mov ss": 4,
+   "mov ds": 4,
+   "fcmovne": 3,
+   "mov fs": 3,
+   "ljmp": 3,
+   "xbegin": 2,
+   "maxps": 1,
+   "movnti": 1,
+   "sgdt": 1,
+   "reg di": 1,
+   "fcmovnbe": 1,
+   "fxtract": 1,
+   "aad": 1
+  }
+ },
+ "msvcr71.dll": {
+  "functions": 1783,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {
+   "movapd": 149,
+   "movlpd": 117,
+   "mulpd": 95,
+   "mulsd": 73,
+   "addsd": 73,
+   "addpd": 62,
+   "movq": 53,
+   "andpd": 45,
+   "movd": 44,
+   "pextrw": 40,
+   "subsd": 34,
+   "int": 32,
+   "psrlq": 31,
+   "psllq": 24,
+   "orpd": 22,
+   "unpcklpd": 19,
+   "comisd": 14,
+   "xorpd": 14,
+   "subpd": 14,
+   "movsd": 14,
+   "stmxcsr": 13,
+   "divsd": 13,
+   "unpckhpd": 12,
+   "pshufd": 10,
+   "psubd": 8,
+   "cmpeqsd": 8,
+   "pcmpeqd": 8,
+   "shufpd": 6,
+   "movdqa": 6,
+   "pmovmskb": 6,
+   "pinsrw": 5,
+   "ucomisd": 4,
+   "cvtsi2sd": 4,
+   "cmove": 4,
+   "in": 3,
+   "out": 3,
+   "pand": 2,
+   "paddq": 2,
+   "pandn": 2,
+   "fnsave": 2,
+   "frstor": 2,
+   "fnstenv": 2,
+   "fldenv": 2,
+   "cmpnlepd": 2,
+   "cmpltpd": 2,
+   "pxor": 2,
+   "int3": 2,
+   "mov fs": 1,
+   "decode": 1,
+   "mov gs": 1,
+   "cmpneqpd": 1,
+   "psubq": 1,
+   "cvtdq2pd": 1,
+   "cvtsd2si": 1,
+   "pmaxsw": 1
+  }
+ },
+ "msvcp71.dll": {
+  "functions": 3072,
+  "data_seeds_inside_instructions": 0,
+  "failed": {},
+  "trap_sites_by_reason": {}
+ }
+}

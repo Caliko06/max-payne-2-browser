@@ -1,0 +1,6 @@
+arena	result	ldb	foes_at_control	gate_lines	shot	method
+01_Survival	PASS	01_survival_manor_frontyard.ldb	13	0	build/shots/dmw_01_end.png	matrix load via ?level= (cheats.js rnLevel route) 29-35 s control ready; tools/gameplay/probe.mjs ai 12 s hp 250 mode game; Air r_bc6c9ba port 5610 2026-12-10
+02_Survival	PASS	02_survival_construction_yard.ldb	8	0	build/shots/dmw_02_end.png	matrix load via ?level= (cheats.js rnLevel route) 29-35 s control ready; tools/gameplay/probe.mjs ai 12 s hp 250 mode game; Air r_bc6c9ba port 5610 2026-12-10
+03_Survival	PASS	03_survival_manor.ldb	5	0	build/shots/dmw_03_end.png	matrix load via ?level= (cheats.js rnLevel route) 29-35 s control ready; tools/gameplay/probe.mjs ai 12 s hp 250 mode game; Air r_bc6c9ba port 5610 2026-12-10
+04_Survival	PASS	04_survival_gognittis_lot.ldb	7	0	build/shots/dmw_04_end.png	matrix load via ?level= (cheats.js rnLevel route) 29-35 s control ready; tools/gameplay/probe.mjs ai 12 s hp 250 mode game; Air r_bc6c9ba port 5610 2026-12-10
+05_Survival	PASS	05_survival_construction_site_c.ldb	6	0	build/shots/dmw_05_end.png	matrix load via ?level= (cheats.js rnLevel route) 29-35 s control ready; tools/gameplay/probe.mjs ai 12 s hp 250 mode game; Air r_bc6c9ba port 5610 2026-12-10

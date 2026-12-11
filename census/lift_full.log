@@ -1,0 +1,26 @@
+maxpayne2.exe: lifted 11237, dropped 36 false data seeds, failed 0, trap sites 332
+rlmfc.dll: lifted 1401, dropped 1 false data seeds, failed 0, trap sites 122
+grphmfc.dll: lifted 549, dropped 0 false data seeds, failed 0, trap sites 24
+e2mfc.dll: lifted 2631, dropped 0 false data seeds, failed 0, trap sites 68
+sndmfc.dll: lifted 668, dropped 0 false data seeds, failed 0, trap sites 23
+e2_d3d8_driver_mfc.dll: lifted 2081, dropped 0 false data seeds, failed 0, trap sites 5550
+x_shareddbmfc.dll: lifted 3045, dropped 0 false data seeds, failed 0, trap sites 161
+x_helpersmfc.dll: lifted 312, dropped 0 false data seeds, failed 0, trap sites 7
+x_messagemfc.dll: lifted 881, dropped 0 false data seeds, failed 0, trap sites 43
+x_levelmfc.dll: lifted 768, dropped 0 false data seeds, failed 0, trap sites 31
+x_levelruntimemfc.dll: lifted 795, dropped 0 false data seeds, failed 0, trap sites 24
+x_physicalsimulationmfc.dll: lifted 3845, dropped 0 false data seeds, failed 0, trap sites 30
+x_audiomfc.dll: lifted 1496, dropped 0 false data seeds, failed 0, trap sites 56
+x_modesmfc.dll: lifted 1341, dropped 0 false data seeds, failed 0, trap sites 62
+x_basicmodesmfc.dll: lifted 2108, dropped 0 false data seeds, failed 0, trap sites 57
+x_inputmfc.dll: lifted 479, dropped 0 false data seeds, failed 0, trap sites 35
+x_gameobjectsmfc.dll: lifted 13440, dropped 9 false data seeds, failed 0, trap sites 345
+kf2mfc.dll: lifted 2538, dropped 0 false data seeds, failed 0, trap sites 150
+psyslibmfc.dll: lifted 672, dropped 0 false data seeds, failed 0, trap sites 23
+t_graphmfc.dll: lifted 170, dropped 0 false data seeds, failed 0, trap sites 8
+sysinfo.dll: lifted 197, dropped 0 false data seeds, failed 0, trap sites 6
+eax.dll: lifted 520, dropped 0 false data seeds, failed 0, trap sites 2
+mfc71.dll: lifted 9611, dropped 3 false data seeds, failed 0, trap sites 8496
+msvcr71.dll: lifted 1769, dropped 0 false data seeds, failed 0, trap sites 1112
+msvcp71.dll: lifted 3072, dropped 0 false data seeds, failed 0, trap sites 0
+total lifted functions: 65626 in 355 files

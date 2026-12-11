@@ -1,0 +1,10 @@
+run	start_mode	shots	hits	first_shot_s	blinds	player	verdict
+snap1	oracle --snap	1	0	15.8	closed (slats)	walked to z -2.5, 1 shot	miss
+snap2	oracle --snap	23	2	15.7	closed (slats)	z -0.9 at window, hp 250->108	hit
+snap3	oracle --snap	22	2	15.7	closed (slats)	z -0.9, hp 250->108	hit
+snap4	oracle --snap	1	0	15.8	closed (slats)	z -2.5, 1 shot	miss
+snap5	oracle --snap	23	0	16.3	closed (slats)	z -0.9, 23 shots 0 hits	miss
+snap6	oracle --snap	24	2	16.4	closed (slats)	z -0.9, hp 250->143.5	hit
+plan1	sniper boot	0	0		as-is closed; then hidden	still z 0.8, 50 s	silent
+plan2	sniper boot	0	0		as-is closed; then hidden	still z 0.8, 50 s	silent
+plan3	sniper boot	0	0		as-is closed; then hidden	still z 0.8, 50 s	silent

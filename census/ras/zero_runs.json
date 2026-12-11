@@ -1,0 +1,42 @@
+{
+ "MP2_Data.ras": {
+  "size": 287187040,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_English.ras": {
+  "size": 354981006,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Init.ras": {
+  "size": 584059,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Levels_A.ras": {
+  "size": 241280617,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Levels_B.ras": {
+  "size": 413304672,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Levels_C.ras": {
+  "size": 112577097,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Music.ras": {
+  "size": 167070351,
+  "zero_runs": [],
+  "zero_bytes": 0
+ },
+ "MP2_Sounds.ras": {
+  "size": 23534692,
+  "zero_runs": [],
+  "zero_bytes": 0
+ }
+}

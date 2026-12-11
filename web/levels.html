@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Payne 2 · level gallery</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0b0b0c; --panel: #141416; --line: #2a2a2e; --ink: #e8e4dc; --dim: #8b8781;
+    --red: #c8202a; --ok: #46b36b; --comic: #d9a03c; --part: #5794c9; --bad: #d9484f; --none: #6b6b70;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 15px/1.45 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 28px 24px 64px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;
+    border-bottom: 2px solid var(--line); padding-bottom: 18px; }
+  h1 { font-size: clamp(26px, 4vw, 44px); line-height: .95; letter-spacing: -.02em; margin: 0 0 6px; text-transform: uppercase; font-weight: 800; }
+  h1 em { color: var(--red); font-style: normal; }
+  .sub { color: var(--dim); max-width: 62ch; margin: 0; font-size: 13.5px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-width: 84px; }
+  .stat b { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 18px 0 22px; }
+  .bar button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #000; border-color: var(--ink); }
+  .bar .note { color: var(--dim); font-size: 12px; margin-left: auto; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 14px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .card header { display: flex; align-items: center; gap: 8px; }
+  .card h2 { font-size: 15.5px; margin: 0; letter-spacing: .01em; font-weight: 650; flex: 1; }
+  .card .n { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .pill { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid currentColor; white-space: nowrap; }
+  .pill.ok { color: var(--ok); } .pill.comic { color: var(--comic); } .pill.part { color: var(--part); }
+  .pill.bad { color: var(--bad); } .pill.none { color: var(--none); }
+  .shot { display: block; border-radius: 8px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; position: relative; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot.empty { display: grid; place-items: center; border: 1px dashed var(--line); aspect-ratio: auto; height: 120px;
+    background: repeating-linear-gradient(135deg, #101011 0 12px, #0c0c0d 12px 24px); }
+  .shot.empty span { color: var(--none); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .meta { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 11.5px; color: var(--dim);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .why { margin: 0; font-size: 12.5px; color: var(--dim); }
+  .err { margin: 0; font: 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #f0b7b9;
+    background: #1c0f10; border-left: 2px solid var(--bad); padding: 6px 8px; border-radius: 0 6px 6px 0; }
+  .nat { margin: 0; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #6f6f75; }
+  .open { margin-top: auto; align-self: flex-start; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    color: var(--ink); border-bottom: 1px solid var(--red); padding-bottom: 1px; }
+  .open:hover { color: var(--red); }
+  footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--dim); font-size: 12.5px; }
+  footer code { color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) { .card { transition: border-color .15s ease; } .card:hover { border-color: #3d3d44; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Max Payne 2 <em>· level gallery</em></h1>
+      <p class="sub">All 29 sections of <code>levels.txt</code> from <code>MP2_Data.ras</code>, each started in the browser with
+        <code>?level=&lt;section&gt;</code> through the game's own script messages, each with the frame headless Chrome saw a few
+        seconds into it. Click a level to open it in the game.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>29</b><span>levels</span></div>
+      <div class="stat"><b>0</b><span>captured</span></div>
+      <div class="stat"><b>0</b><span>3D frame</span></div>
+      <div class="stat"><b>0</b><span>comic</span></div>
+      <div class="stat"><b>0</b><span>failed</span></div>
+    </div>
+  </header>
+  <div class="bar">
+    <button data-f="all" aria-pressed="true">All 29</button>
+    <button data-f="ok" aria-pressed="false">3D frame</button>
+    <button data-f="comic" aria-pressed="false">Graphic novel</button>
+    <button data-f="bad" aria-pressed="false">Failed</button>
+    <button data-f="none" aria-pressed="false">No shot</button>
+    <span class="note">wasm build 2026-12-08 19:37 · shots 2026-12-08 20:22 · page 2026-12-08 20:23</span>
+  </div>
+  <main class="grid">
+    <article class="card none" data-status="none" id="03_First_Hospital">
+      <header>
+        <span class="n">01</span>
+        <h2>03 First Hospital</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">03_First_Hospital.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 35,000 frames after load</p>
+      <a class="open" href="/?level=03_First_Hospital" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="04_Warehouse">
+      <header>
+        <span class="n">02</span>
+        <h2>04 Warehouse</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">04_Warehouse.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 10,100 frames after load</p>
+      <a class="open" href="/?level=04_Warehouse" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="05_First_Vodka">
+      <header>
+        <span class="n">03</span>
+        <h2>05 First Vodka</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">05_First_Vodka.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 29,500 frames after load</p>
+      <a class="open" href="/?level=05_First_Vodka" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="06_First_Dream">
+      <header>
+        <span class="n">04</span>
+        <h2>06 First Dream</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">06_First_Dream.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 14,700 frames after load</p>
+      <a class="open" href="/?level=06_First_Dream" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="07_Maxs_Apartment">
+      <header>
+        <span class="n">05</span>
+        <h2>07 Maxs Apartment</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">07_Maxs_Apartment.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 11,100 frames after load</p>
+      <a class="open" href="/?level=07_Maxs_Apartment" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="07_Maxs_Apartment_B">
+      <header>
+        <span class="n">06</span>
+        <h2>07 Maxs Apartment B</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">07_Maxs_Apartment_B.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 2,300 frames after load</p>
+      <a class="open" href="/?level=07_Maxs_Apartment_B" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="08_First_Address_Unknown">
+      <header>
+        <span class="n">07</span>
+        <h2>08 First Address Unknown</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">08_First_Address_Unknown.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 1,100 frames after load</p>
+      <a class="open" href="/?level=08_First_Address_Unknown" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="09_Upper_East_Side">
+      <header>
+        <span class="n">08</span>
+        <h2>09 Upper East Side</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">09_Upper_East_Side.ldb</span><span class="arch">MP2_Levels_A · story</span></p>
+      
+      
+      <p class="nat">native: loads, 1,100 frames after load</p>
+      <a class="open" href="/?level=09_Upper_East_Side" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="10_Police_Station">
+      <header>
+        <span class="n">09</span>
+        <h2>10 Police Station</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">10_Police_Station.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 12,300 frames after load</p>
+      <a class="open" href="/?level=10_Police_Station" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="11_Second_Address_Unknown">
+      <header>
+        <span class="n">10</span>
+        <h2>11 Second Address Unknown</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">11_Second_Address_Unknown.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 13,400 frames after load</p>
+      <a class="open" href="/?level=11_Second_Address_Unknown" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="12_Condemned_Building">
+      <header>
+        <span class="n">11</span>
+        <h2>12 Condemned Building</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">12_Condemned_Building.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 2,400 frames after load</p>
+      <a class="open" href="/?level=12_Condemned_Building" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="12_Condemned_Building_B">
+      <header>
+        <span class="n">12</span>
+        <h2>12 Condemned Building B</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">12_Condemned_Building_b.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 3,100 frames after load</p>
+      <a class="open" href="/?level=12_Condemned_Building_B" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="13_Construction_Site">
+      <header>
+        <span class="n">13</span>
+        <h2>13 Construction Site</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">13_Construction_Site.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 12,700 frames after load</p>
+      <a class="open" href="/?level=13_Construction_Site" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="13_Construction_Site_B">
+      <header>
+        <span class="n">14</span>
+        <h2>13 Construction Site B</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">13_Construction_Site_B.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 4,500 frames after load</p>
+      <a class="open" href="/?level=13_Construction_Site_B" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="13_Construction_Site_C">
+      <header>
+        <span class="n">15</span>
+        <h2>13 Construction Site C</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">13_Construction_Site_C.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 3,400 frames after load</p>
+      <a class="open" href="/?level=13_Construction_Site_C" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="14_Second_Dream">
+      <header>
+        <span class="n">16</span>
+        <h2>14 Second Dream</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">14_Second_Dream.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 14,700 frames after load</p>
+      <a class="open" href="/?level=14_Second_Dream" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="15_Second_Hospital">
+      <header>
+        <span class="n">17</span>
+        <h2>15 Second Hospital</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">15_Second_Hospital.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 10,600 frames after load</p>
+      <a class="open" href="/?level=15_Second_Hospital" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="16_Second_Vodka">
+      <header>
+        <span class="n">18</span>
+        <h2>16 Second Vodka</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">16_Second_Vodka.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 3,500 frames after load</p>
+      <a class="open" href="/?level=16_Second_Vodka" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="17_Crackhouse">
+      <header>
+        <span class="n">19</span>
+        <h2>17 Crackhouse</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">17_Crackhouse.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 2,800 frames after load</p>
+      <a class="open" href="/?level=17_Crackhouse" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="18_Gognittis_Lot">
+      <header>
+        <span class="n">20</span>
+        <h2>18 Gognittis Lot</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">18_Gognittis_Lot.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: loads, 12,100 frames after load</p>
+      <a class="open" href="/?level=18_Gognittis_Lot" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="19_Third_Address_Unknown">
+      <header>
+        <span class="n">21</span>
+        <h2>19 Third Address Unknown</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">19_Third_Address_Unknown.ldb</span><span class="arch">MP2_Levels_B · story</span></p>
+      
+      
+      <p class="nat">native: STOP d3d8: draw needs user clip planes</p>
+      <a class="open" href="/?level=19_Third_Address_Unknown" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="20_Third_Dream">
+      <header>
+        <span class="n">22</span>
+        <h2>20 Third Dream</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">20_Third_Dream.ldb</span><span class="arch">MP2_Levels_C · story</span></p>
+      
+      
+      <p class="nat">native: loads, 14,400 frames after load</p>
+      <a class="open" href="/?level=20_Third_Dream" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="21_The_Manor">
+      <header>
+        <span class="n">23</span>
+        <h2>21 The Manor</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">21_The_Manor.ldb</span><span class="arch">MP2_Levels_C · story</span></p>
+      
+      
+      <p class="nat">native: loads, 11,600 frames after load</p>
+      <a class="open" href="/?level=21_The_Manor" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="21_The_Manor_B">
+      <header>
+        <span class="n">24</span>
+        <h2>21 The Manor B</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">21_The_Manor_B.ldb</span><span class="arch">MP2_Levels_C · story</span></p>
+      
+      
+      <p class="nat">native: STOP d3d8: draw needs user clip planes</p>
+      <a class="open" href="/?level=21_The_Manor_B" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="01_Survival">
+      <header>
+        <span class="n">25</span>
+        <h2>01 Survival</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">01_Survival_Manor_FrontYard.ldb</span><span class="arch">opened · survival</span></p>
+      
+      
+      <p class="nat">native: halt on call), 248 in never-run images (binkw32, oleacc), total 7284</p>
+      <a class="open" href="/?level=01_Survival" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="02_Survival">
+      <header>
+        <span class="n">26</span>
+        <h2>02 Survival</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">02_Survival_Construction_Yard.ldb</span><span class="arch">opened · survival</span></p>
+      
+      
+      <p class="nat">native: halt on call), 248 in never-run images (binkw32, oleacc), total 7284</p>
+      <a class="open" href="/?level=02_Survival" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="03_Survival">
+      <header>
+        <span class="n">27</span>
+        <h2>03 Survival</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">03_Survival_Manor.ldb</span><span class="arch">opened · survival</span></p>
+      
+      
+      <p class="nat">native: halt on call), 248 in never-run images (binkw32, oleacc), total 7284</p>
+      <a class="open" href="/?level=03_Survival" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="04_Survival">
+      <header>
+        <span class="n">28</span>
+        <h2>04 Survival</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">04_Survival_Gognittis_Lot.ldb</span><span class="arch">opened · survival</span></p>
+      
+      
+      <p class="nat">native: halt on call), 248 in never-run images (binkw32, oleacc), total 7284</p>
+      <a class="open" href="/?level=04_Survival" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+    <article class="card none" data-status="none" id="05_Survival">
+      <header>
+        <span class="n">29</span>
+        <h2>05 Survival</h2>
+        <span class="pill none">not captured</span>
+      </header>
+      <div class="shot empty"><span>no browser shot yet</span></div>
+      <p class="meta"><span class="ldb">05_Survival_Construction_Site_C.ldb</span><span class="arch">opened · survival</span></p>
+      
+      
+      <p class="nat">native: halt on call), 248 in never-run images (binkw32, oleacc), total 7284</p>
+      <a class="open" href="/?level=05_Survival" target="_blank" rel="noopener">Open in the game &rarr;</a>
+    </article>
+  </main>
+  <footer>
+    <p>Shots: <code>node web/levels_capture.mjs --url http://127.0.0.1:5296/ --levels all --conc 2</code> drives
+    <code>Chrome for Testing (`CHROME_PATH`, else Playwright's own)</code> over the WebAssembly build and keeps the canvas plus the console
+    (<code>build/levels/</code>). Page: <code>python3 web/levels_build.py</code>. Serve:
+    <code>python3 web/levels_serve.py game/mp2 5296</code> &rarr; <a href="/levels.html">/levels.html</a>, game at <a href="/">/</a>.</p>
+    <p>Native column: <code>build/levels/native.tsv</code> (lane SWEEP, arm64 build, same levels started with RN_JUMP).
+    Page under git <code>50d53bb difftest_full: 8-case run over all 69,355 functions, triage of every mismatch</code>; 29 level(s) still without a browser shot.</p>
+  </footer>
+</div>
+<script>
+  const cards = [...document.querySelectorAll('.card')];
+  for (const b of document.querySelectorAll('.bar button')) b.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('.bar button')) o.setAttribute('aria-pressed', String(o === b));
+    const f = b.dataset.f;
+    for (const c of cards) c.style.display = (f === 'all' || c.dataset.status === f) ? '' : 'none';
+  });
+</script>
+</body>
+</html>

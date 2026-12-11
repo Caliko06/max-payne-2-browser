@@ -1,0 +1,5 @@
+host/ is ported from Max Payne 1 (github.com/Caliko06/maxpayne-re, same author). MP2-specific facts were taken from ref/rv4102
+(MIT License, Copyright (c) 2026 Rushil Venkateswar): the MSVC 7.1 FLS probe answered with NULL (XP), the
+-nodialog switch and the "Remedy Entertainment\Max Payne 2\Video Settings" key. Each was re-verified on the
+MP2 v1.01 bytes before use (docs/boot.md); no rv4102 source code is copied here. ref/codepdbh (no license) was
+read for facts only.
