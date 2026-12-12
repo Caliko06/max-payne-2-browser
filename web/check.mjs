@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { writeFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { gateStop } from './gate.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const [url = 'http://127.0.0.1:5281/', secs = '240', tag = 'menu'] = process.argv.slice(2);
@@ -25,7 +26,7 @@ page.on('console', m => {
   const s = m.text();
   note(s);
   if (/^d3d8 Present (1\d\d|[2-9]\d\d)/.test(s) && lines.some(l => / landmark 004028a0 call 100\b/.test(l))) done = true;
-  if (/^STOP|Aborted\(|RuntimeError/.test(s)) { note('[check] stop line seen'); done = true; }
+  if (gateStop.test(s)) { note('[check] stop line seen'); done = true; }
 });
 page.on('pageerror', e => note('pageerror: ' + e.message));
 page.on('crash', () => { note('[check] page crashed'); done = true; });

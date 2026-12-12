@@ -6,7 +6,9 @@
 //                              mode = 'normal' | 'nightmare' | 'hell' | 'timedmode' forces the game level (New York Minute
 //                              single-level init); omitted: the game's own current level decides (host/cheats.c CMD_LEVEL)
 //   window.rnCheatState()      { ready, god, ammo, fps, noclip, btinf, coder, autoWeapons, sent, failed, reapplied }
-//   window.rnDrawer(open?)     open, close, or toggle the Noir Command Drawer (hotkey: F10; ?debug=1 opens on boot)
+//   window.rnDrawer(open?)     open, close, or toggle the Noir Command Drawer (hotkey: F10). Developers only: the drawer, its badge
+//                              and F10 exist with ?debug=1 or ?env=RN_DEV=1 (the page passes RN_DEV, which also arms F3/F4/F6 in
+//                              host/cheats.c); players get cheats from the game's own menu, behind its warning page.
 (() => {
   'use strict';
 
@@ -224,7 +226,9 @@
     { val: '2560x1080', label: '21:9 Ultra',    sub: '2560x1080' },
   ];
 
+  const dev = q.has('debug') || /(^|,)RN_DEV=1/.test(q.get('env') || '');
   function mountUI() {
+    if (!dev) { window.rnDrawer = () => false; return; }   // players: no drawer, badge or F10 (header)
     if (document.getElementById('mp2-drawer')) return;
 
     const style = document.createElement('style');
@@ -732,7 +736,7 @@
 
     setInterval(syncState, 400);
     syncState();
-    if (q.get('debug') === '1' || q.has('debug')) setOpen(true);
+    if (q.has('debug')) setOpen(true);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountUI, { once: true });

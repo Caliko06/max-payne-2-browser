@@ -1,8 +1,12 @@
 // Cheats, in-place chapter jumps, and script console bridge for Max Payne 2 v1.01.
 // Sends script lines through the engine's own X_Message parser/queue (host/win32_mp2.c jump_send), using commands
 // verified against MP2_Data.ras console.txt, menu.txt, MaxPayne2.exe, X_GameObjectsMFC.dll, and X_BasicModesMFC.dll.
-// Polled from jump_poll on a guest thread; player-scoped flags (god, ammo, noclip, btinf, auto_weapons) are reapplied
-// after every level load (rn_level_loads in host/d3d8.c).
+// Polled from jump_poll on a guest thread. box.mask is the one truth for the persistent cheats: every time a level becomes live
+// (a level or save load, rn_level_loads in host/d3d8.c, or Resume after the Cheats page) God and Infinite Ammo are sent in full,
+// on AND off. The game keeps both in the player: X_Character +0x346 is carried by transferInventoryToMemoryFile 0x1200f7e0 /
+// FromMemoryFile 0x120385b0 (Ghidra), and a save made with them on came back on after a page reload with box.mask 0. Off by
+// default and after a page reload. Players reach them only through the game's menu (Cheats: a warning page, then the list);
+// F3/F4/F6 and the page's F10 drawer are developer tools (RN_DEV, set by ?debug=1).
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -348,7 +352,8 @@ static int in_level(Ctx *c, int *loading) {
 // F5 quicksave, F9 quickload, F10 web drawer, F11 devstats, ` / ~ native developer console.
 void cheat_hotkey(Ctx *c, uint8_t dik) {
     int loading = 0;
-    if (!in_level(c, &loading)) return;
+    const char *dev = getenv("RN_DEV");
+    if (!dev || strcmp(dev, "1") || !in_level(c, &loading)) return;
     switch (dik) {
     case 0x3du: { // DIK_F3: toggle God mode
         uint32_t on = !(box.mask & CH_GOD);
@@ -368,7 +373,8 @@ void cheat_hotkey(Ctx *c, uint8_t dik) {
     }
 }
 
-// In-game menu "Cheats" page (host/files.c menu_cheats_page, id 600, 7 items without messages). X_MenuModeBase [mode+0xa9] =
+// In-game menu "Cheats": a warning page (host/files.c menu_cheats_page, id 600) whose one item opens the list (id 601, 6 items
+// without messages). X_MenuModeBase [mode+0xa9] =
 // current page (host/input.c), page +0xc = id, +0x2e = item count, +0x3a = focused item (diffed live with RN_MENULOG). A select (Enter, Space, left button down) on that page runs the item.
 // Outside a level the toggles only set the persistent mask: the level-load reapply (and pause -> resume) applies it.
 static uint32_t menu_pending;      // one-shot items chosen while no level is live (health, painkillers)
@@ -381,7 +387,7 @@ static void menu_select(Ctx *c, int item, int level) {
     case 3: if (level) run(c, CMD_BTINF | ((!(box.mask & CH_BTINF)) << 8)); else box.mask ^= CH_BTINF; break;
     case 4: if (level) run(c, CMD_HEALTH); else menu_pending |= bit; break;
     case 5: if (level) run(c, CMD_PAINKILLERS); else menu_pending |= bit; break;
-    // no NoClip item: C_EnableDOCollisions(false) wedges the player in the wall (census/cheats_menu.tsv); maintainer 2026-12-10: drop it
+    // no NoClip item: C_EnableDOCollisions(false) wedges the player in the wall (census/cheats_menu.tsv); OWNER 2026-12-10: drop it
     default: return;
     }
     rn_log("cheats: menu item %d (%s), mask %x", item, level ? "applied" : "queued", box.mask);
@@ -394,12 +400,12 @@ static void menu_poll(Ctx *c, uint64_t now, uint64_t *reapply_at) {
     if (pg < LOW || pg + 0x40u > c->memsz) { prev = 0; return; }
     uint32_t id = ld(c, pg + 0xcu, 4);
     int sel = input_key_down(0x1c) || input_key_down(0x9c) || input_key_down(0x39) || dinput8_button_down(0);   // Enter, Num Enter, Space, LMB
-    if (getenv("RN_MENULOG") && id == 600) {      // which page bytes follow the focus: log every change of the first 0x80 bytes
+    if (getenv("RN_MENULOG") && id == 601) {      // which page bytes follow the focus: log every change of the first 0x80 bytes
         static uint8_t last[0x80];
         for (int i = 0; i < 0x80; i++) if (last[i] != c->mem[pg + i]) { rn_log("cheats: page+%02x %02x -> %02x", i, last[i], c->mem[pg + i]); last[i] = c->mem[pg + i]; }
     }
     if (getenv("RN_MENULOG") && sel != prev) rn_log("cheats: menu page %x id %u count %u focus %u sel %d", pg, id, c->mem[pg + 0x2eu], c->mem[pg + 0x3au], sel);
-    if (id == 600 && sel && !prev) {
+    if (id == 601 && sel && !prev) {
         uint32_t item = c->mem[pg + 0x3au];
         menu_select(c, (int)item, 0);
         *reapply_at = now + 300000;    // applied the moment the level is live again (Resume), see cheat_poll
@@ -442,16 +448,17 @@ void cheat_poll(Ctx *c) {
     }
     if (reapply_at && level && now >= reapply_at) {
         reapply_at = 0;
-        if (box.mask || box.auto_weapons) {
-            if (box.mask & CH_GOD)    god(c, 1);
-            if (box.mask & CH_AMMO)   ammo(c, 1);
-            if (box.mask & CH_FPS)    fps(c, 1);
-            if (box.mask & CH_NOCLIP) noclip(c, 1);
-            if (box.mask & CH_BTINF)  bullettime(c);
-            if (box.auto_weapons)     weapons(c);
-            box.reapplied++;
-            rn_log("cheats: level ready, mask %x applied (%u lines sent, %u failed)", box.mask, box.sent, box.failed);
-        }
+        // God and Infinite Ammo in full, on and off: a toggle made in the pause menu, or a save loaded with them on, matches
+        // box.mask once the level is live. The levels' own scripts only ever turn them off (1_06_First_Dream.ldb:
+        // C_SetImmortal(false), C_SetInfiniteAmmo(Beretta, false)), so an off here never undoes the game.
+        god(c, (box.mask & CH_GOD) != 0);
+        ammo(c, (box.mask & CH_AMMO) != 0);
+        if (box.mask & CH_FPS)    fps(c, 1);        // console-only cheats: the game has no state of its own to undo
+        if (box.mask & CH_NOCLIP) noclip(c, 1);
+        if (box.mask & CH_BTINF)  bullettime(c);
+        if (box.auto_weapons)     weapons(c);
+        box.reapplied++;
+        rn_log("cheats: level ready, mask %x applied (%u lines sent, %u failed)", box.mask, box.sent, box.failed);
         // One-shot menu items (Full Health, Painkillers) chosen while the pause menu was up. They used to sit behind this
         // same reapply_at test after it had been cleared, so they never ran unless a persistent cheat was also on (tools/cheatfx.mjs).
         if (menu_pending & 0x10) health_full(c);
@@ -467,7 +474,7 @@ void cheat_poll(Ctx *c) {
         bullettime(c);
     }
 
-    // Rising-edge detection for F3 / F4 / F6 in gameplay.
+    // Rising-edge detection for F3 / F4 / F6 in gameplay (RN_DEV only, cheat_hotkey).
     for (int i = 0; i < 3; i++) {
         uint8_t cur = (uint8_t)(input_key_down(hk_dik[i]) != 0);
         if (cur && !hk_prev[i] && level) cheat_hotkey(c, hk_dik[i]);

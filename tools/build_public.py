@@ -236,10 +236,17 @@ def build(game, dist, wasm_dir, cdn=True, from_head=False):
             1,
         )
         page = page.replace('href="manifest.json"', 'href="app.webmanifest"')
-        for ref in ('src="out/maxpayne2.js"', "fetch('out/maxpayne2.wasm')",
-                    "fetch('/game-files.json')", "fetch('/img-files.json')",
+        # Quoted paths, not "fetch(<path>)": the page wraps its fetches (mpFetch, 2026-12-11) and a wrapper rename broke this.
+        for ref in ('src="out/maxpayne2.js"', "'out/maxpayne2.wasm'",
+                    "'/game-files.json'", "'/img-files.json'",
                     "locateFile: p => 'out/' + p + (window.RN_V ? '?v=' + window.RN_V : '')"):
             assert ref in page, f'expected {ref} in index.html'
+        # saves.js builds RN_FILES from the game index too (MPSaves.files(null)): without this the package only booted
+        # against a leftover unhashed /game-files.json on the live bucket (static_server.py: "rnFiles.game is not iterable").
+        saves_js = dist / 'saves.js'
+        t = saves_js.read_text()
+        assert "'/game-files.json'" in t, "expected '/game-files.json' in saves.js"
+        saves_js.write_text(t.replace("'/game-files.json'", f"'/{game_index}'"))
         # Park the engine js so the page-script cache-bust regex does not add a query to a hashed name.
         page = page.replace('src="out/maxpayne2.js"', 'src="@engine-js@"')
         page = re.sub(
@@ -248,9 +255,9 @@ def build(game, dist, wasm_dir, cdn=True, from_head=False):
             page,
         )
         page = page.replace('src="@engine-js@"', f'src="out/{js_name}"')
-        page = page.replace("fetch('out/maxpayne2.wasm')", f"fetch('out/{wasm_name}')")
-        page = page.replace("fetch('/game-files.json')", f"fetch('/{game_index}')")
-        page = page.replace("fetch('/img-files.json')", f"fetch('/{img_index}')")
+        page = page.replace("'out/maxpayne2.wasm'", f"'out/{wasm_name}'")
+        page = page.replace("'/game-files.json'", f"'/{game_index}'")
+        page = page.replace("'/img-files.json'", f"'/{img_index}'")
         page = page.replace(
             "locateFile: p => 'out/' + p + (window.RN_V ? '?v=' + window.RN_V : '')",
             "locateFile: p => 'out/' + (window.RN_MAP?.[p] ?? p)",

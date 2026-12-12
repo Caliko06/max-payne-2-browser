@@ -64,13 +64,19 @@ static int read_exact(int fd, uint64_t off, uint8_t *buf, size_t n) {
 // Synthesize loose data/menu/menu.txt in memory from the user's own x_data.ras + menu_patch.inc.
 // R_File::load (0x10011e20) tries loose fopen before *.RAS, so this overrides x_data's menu.txt with zero
 // CDN/edge-cache mismatch (versioned by maxpayne.wasm / RN_V) and works identically on web, OPFS, and native.
-// MP2: MP2_Data.ras menu.txt (stored, dir "\data\menu\") + a Cheats page (id 600) before Credits. The items carry no [Message]: the
-// menu parses messages when its page is built, before any level exists, so "player->..." throws UnknownReceiverName there.
-// host/cheats.c menu_poll watches the page's focus and the select input and runs the cheat (item order = CHEAT_MENU there).
+// MP2: MP2_Data.ras menu.txt (stored, dir "\data\menu\") + a Cheats page before Credits: id 600 is a warning (its headline),
+// whose one item opens the list, id 601, nested the way menu.txt nests its own pages ([Menu] in [Menu], menu.txt L101/L123).
+// The game's own menu, so it works the same with a mouse, a touch screen and a gamepad, and keeps the pointer lock. The items
+// carry no [Message]: the menu parses messages when its page is built, before any level exists, so "player->..." throws
+// UnknownReceiverName there. host/cheats.c menu_poll watches page 601's focus and the select input and runs the cheat (item
+// order = menu_select there).
 static const char menu_cheats_page[] =
-    "\t[Menu]\r\n\t{\r\n\t\t[Properties]\r\n\t\tName = \"Cheats\";\r\n\t\tToolTip = \"Cheats, applied in the running level\";\r\n"
-    "\t\tHeadline = \"Cheats\";\r\n\t\tid = 600;\r\n\r\n"
-#define CI(n, t) "\t\t[Item]\r\n\t\t{\r\n\t\t\t[General]\r\n\t\t\tName = \"" n "\";\r\n\t\t\tToolTip = \"" t "\";\r\n\t\t\tID = MENUID_ITEM;\r\n\t\t}\r\n\r\n"
+    "\t[Menu]\r\n\t{\r\n\t\t[Properties]\r\n\t\tName = \"Cheats\";\r\n\t\tToolTip = \"Cheats change the game. Read the warning first\";\r\n"
+    "\t\tHeadline = \"Warning: cheats change the game\";\r\n\t\tid = 600;\r\n\r\n"
+    "\t\t[Menu]\r\n\t\t{\r\n\t\t\t[Properties]\r\n\t\t\tName = \"I understand, show cheats\";\r\n"
+    "\t\t\tToolTip = \"They change the game as it was made. All are off after a page reload\";\r\n"
+    "\t\t\tHeadline = \"Cheats\";\r\n\t\t\tid = 601;\r\n\r\n"
+#define CI(n, t) "\t\t\t[Item]\r\n\t\t\t{\r\n\t\t\t\t[General]\r\n\t\t\t\tName = \"" n "\";\r\n\t\t\t\tToolTip = \"" t "\";\r\n\t\t\t\tID = MENUID_ITEM;\r\n\t\t\t}\r\n\r\n"
     CI("God Mode", "Invincible, on or off")
     CI("All Weapons", "Every weapon with ammo")
     CI("Infinite Ammo", "Unlimited ammo, on or off")
@@ -78,6 +84,7 @@ static const char menu_cheats_page[] =
     CI("Full Health", "Refill health")
     CI("Painkillers", "Add 20 painkillers")
 #undef CI
+    "\t\t\t[Back]\r\n\t\t\tName = GCID_BACK;\r\n\t\t\tToolTip = GCID_BACK_TIP;\r\n\t\t\tID = 0;\r\n\t\t}\r\n\r\n"
     "\t\t[Back]\r\n\t\tName = GCID_BACK;\r\n\t\tToolTip = GCID_BACK_TIP;\r\n\t\tID = 0;\r\n\t}\r\n\r\n";
 static int virtual_menu_ensure(void) {
     if (virtual_menu_state != 0) return virtual_menu_state > 0 ? 0 : -1;
@@ -230,7 +237,7 @@ static void absolute(const char *gpath, char *out, size_t n) {
     if (np == 0) strncat(out, "/", n - strlen(out) - 1);
 }
 // C:\MaxPayne\a\b, or a\b relative to the current directory -> "a/b": 0 in the game folder, 1 in the save
-// folder, -1 outside both. D:\ is the CD-ROM drive with the game disc in it; the maintainer's folder holds those files too.
+// folder, -1 outside both. D:\ is the CD-ROM drive with the game disc in it; the OWNER's folder holds those files too.
 static int game_rel(const char *gpath, char *rel, size_t n) {
     char p[512];
     absolute(gpath, p, sizeof p);
@@ -252,11 +259,55 @@ static int game_rel(const char *gpath, char *rel, size_t n) {
 // Where the files come from: RN_FILES (web/opfs.js) is a blob: URL of {game, save}, each [[path, size, blob URL]] (size -1 =
 // a directory), for the game folder and saves the page keeps in OPFS; without it, tools/serve.py's /game-files.json and
 // /save-files.json, read by path. Module.rnUrls maps "game/<path>" / "save/<path>" to the URL web_read asks.
+// Every request of a guest thread goes through Module.rnGet (one helper, installed by web_files, the first call of each worker).
+// A sync XMLHttpRequest in a worker that never returns to its event loop keeps Blink's response buffers alive: 141 MB per
+// reload of 03_First_Hospital (tab 1230 -> 2000 MB over 5 reloads, build/lane3/base.log), the level pack (64 MB) each time.
+// In a pthread the page's own thread fetches it (web/index.html rnFetchRelay), copies the body into the caller's buffer (wasm
+// memory, or a SharedArrayBuffer), detaches it and wakes this worker through Atomics (Max Payne 1 34abd05). A blob: URL (a save
+// the page holds) stays on this thread's XHR: fetched again from the page, an OPFS file that changed answers
+// ERR_UPLOAD_FILE_CHANGED (Max Payne 1 7f46527).
+// rnGet(url, range, off, into, exact): into = a Uint8Array the body is copied to, null = fetched and dropped (warms the HTTP
+// cache), 'text' = the body as a string. range 'bytes=off-..': a 206 may be short, a 200 is cut at off and must hold all of
+// into. exact: a 200 that fits into. Returns the bytes copied (text: the string, or null), -1 a network error, -2 a wrong
+// status or size; Module.rnGetSt is the HTTP status.
 EM_JS(void, web_files, (const char *opfs, int zcap), {
+    if (!Module.rnGet) Module.rnGet = (url, range, off, into, exact) => {
+        var text = into === 'text', n = -1, st = 0;
+        var fit = (len, from) => st === 200 && text ? len : st !== 200 && st !== 206 ? -2 : exact && (st !== 200 || len > into.length) ? -2
+            : range && st === 200 && len - from < into.length ? -2 : !range && into && len > into.length ? -2 : into ? Math.min(len - from, into.length) : 0;
+        if (ENVIRONMENT_IS_PTHREAD && !url.startsWith('blob:')) {
+            var sig = Module.rnSig || (Module.rnSig = new Int32Array(new SharedArrayBuffer(12)));
+            for (;;) {
+                var buf = text ? (Module.rnTxt || (Module.rnTxt = new Uint8Array(new SharedArrayBuffer(1 << 20)))) : into;
+                Atomics.store(sig, 0, 0);
+                postMessage({ mpFetch: 1, u: url, range: range, off: off || 0, exact: !!exact, text: text, buf: buf ? buf.buffer : null,
+                              at: buf ? buf.byteOffset : 0, cap: buf ? buf.length : 0, sig: sig });
+                Atomics.wait(sig, 0, 0);
+                n = Atomics.load(sig, 1); Module.rnGetSt = Atomics.load(sig, 2);
+                if (text && n > buf.length) { Module.rnTxt = new Uint8Array(new SharedArrayBuffer(n)); continue; }
+                return text ? (n >= 0 && Module.rnGetSt === 200 ? new TextDecoder().decode(buf.slice(0, n)) : null) : n;
+            }
+        }
+        try {
+            var x = new XMLHttpRequest();
+            x.open('GET', url, false);
+            if (!text) x.responseType = 'arraybuffer';
+            else try { x.timeout = 15000; } catch (e) {}   // a sync request in a worker honours it; a document's throws (then none)
+            if (range) x.setRequestHeader('Range', range);
+            x.send();
+            st = Module.rnGetSt = x.status;
+            if (text) return st === 200 ? x.responseText : null;
+            var b = x.response, from = st === 200 && range ? off : 0;
+            n = fit(b.byteLength, from);
+            if (n > 0) into.set(new Uint8Array(b, from, n));
+            try { if (b.transfer) b.transfer(0); } catch (e) {}
+            return n;
+        } catch (e) { Module.rnGetSt = 0; return text ? null : -1; }
+    };
     if (Module.rnFiles) return;
     Module.rnZcap = zcap;
     opfs >>>= 0;
-    var get = u => { var x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); return JSON.parse(x.responseText); };
+    var get = u => JSON.parse(Module.rnGet(u, null, 0, 'text', 0));
     var u = opfs ? UTF8ToString(opfs) : '';
     Module.rnUrls = new Map();
     if (u) {
@@ -265,11 +316,7 @@ EM_JS(void, web_files, (const char *opfs, int zcap), {
         for (const [p, n, b] of Module.rnFiles.save) if (b) Module.rnUrls.set('save/' + p, b);
     } else Module.rnFiles = { game: get('/game-files.json'), save: null };
     // Compressible files also exist as 1 MB gzip pieces (tools/build_public.py gzip_pieces); a host without them answers 404.
-    var z = { piece: 1, files: {} };
-    try {
-        var x = new XMLHttpRequest(); x.open('GET', '/game-z.json', false); x.send();
-        if (x.status === 200) z = JSON.parse(x.responseText);
-    } catch (e) {}
+    var zt = Module.rnGet('/game-z.json', null, 0, 'text', 0), z = zt ? JSON.parse(zt) : { piece: 1, files: {} };
     Module.rnZ = z;
     Module.rnZc = new Map();
     Module.rnZw = new Set((z.boot || []).map(x => x[1]));   // the page fetched the boot pieces already (web/index.html)
@@ -297,21 +344,15 @@ EM_JS(double, rn_zpiece, (void), { return Module.rnZ.piece; });
 EM_JS(int, web_warm_piece, (const char *real, double k), {
     var r = UTF8ToString(real >>> 0), names = Module.rnUrls.get(r) ? null : Module.rnZ.files[r];
     if (!names || k >= names.length || Module.rnZw.has(names[k])) return 0;
-    try { var x = new XMLHttpRequest(); x.open('GET', '/game-z/' + names[k] + '.gz', false); x.responseType = 'arraybuffer'; x.send(); } catch (e) {}
+    Module.rnGet('/game-z/' + names[k] + '.gz', null, 0, null, 0);
     return 1;
 });
 // A small text file of the site: fetch its UTF-8 byte length (or -1), then copy into a caller-sized buffer.
 EM_JS(int, web_text_fetch, (const char *url), {
-    try {
-        var u = UTF8ToString(url >>> 0);
-        var x = new XMLHttpRequest();
-        x.open('GET', u, false);
-        try { x.timeout = 15000; } catch (e) {}   // a sync request in a worker honours it; a document's throws (then none)
-        x.send();
-        if (x.status !== 200) { err('files: ' + u + ': HTTP ' + x.status); return -1; }
-        Module.rnLastText = x.responseText;
-        return lengthBytesUTF8(x.responseText);
-    } catch (e) { err('files: ' + UTF8ToString(url >>> 0) + ': ' + e.message); return -1; }
+    var u = UTF8ToString(url >>> 0), t = Module.rnGet(u, null, 0, 'text', 0);
+    if (t == null) { err('files: ' + u + ': HTTP ' + Module.rnGetSt); return -1; }
+    Module.rnLastText = t;
+    return lengthBytesUTF8(t);
 });
 EM_JS(int, web_text_copy, (char *out, int cap), {
     var s = Module.rnLastText || '';
@@ -333,7 +374,7 @@ EM_JS(double, web_lookup, (const char *rel, char *real, int realsz), {
 EM_JS(int, web_save_index, (char *out, int outsz), {
     out >>>= 0;
     var list = Module.rnFiles.save;
-    if (!list) { var x = new XMLHttpRequest(); x.open('GET', '/save-files.json', false); x.send(); list = JSON.parse(x.responseText); }
+    if (!list) list = JSON.parse(Module.rnGet('/save-files.json', null, 0, 'text', 0));
     var s = '';
     for (const [p, n] of list) s += p + '\t' + n + '\n';
     if (lengthBytesUTF8(s) >= outsz) return -1;
@@ -361,36 +402,32 @@ EM_JS(int, web_read, (const char *real, double off, uint8_t *dst, int n), {
     // The game has no answer to a failed read (it hangs on its loading screen), and a play over the internet makes hundreds
     // of requests: a dropped one (a phone changing cell, a 5xx at the edge) is asked again after 0.3, 1, 2, 4 s.
     var r = UTF8ToString(real), waits = [300, 1000, 2000, 4000];
-    var get = (url, range, ok) => {
+    var get = (url, range, into) => {       // the bytes copied into into, or -1 after the last try
         for (var t = 0; ; t++) {
-            try {
-                var x = new XMLHttpRequest();
-                x.open('GET', url, false);
-                x.responseType = 'arraybuffer';
-                if (range) x.setRequestHeader('Range', range);
-                x.send();
-                if (ok(x)) return x;
-                err('files: ' + r + ' ' + url + ' ' + range + ': HTTP ' + x.status + ', try ' + (t + 1));
-            } catch (e) { err('files: ' + r + ' ' + url + ' ' + range + ': ' + e.message + ', try ' + (t + 1)); }
-            if (t === waits.length) return null;
+            var got = Module.rnGet(url, range, off, into, 0);
+            if (got >= 0) return got;
+            err('files: ' + r + ' ' + url + ' ' + range + ': HTTP ' + Module.rnGetSt + ', try ' + (t + 1));
+            if (t === waits.length) return -1;
             try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, waits[t]); }
             catch (e) { var end = Date.now() + waits[t]; while (Date.now() < end) {} }
         }
     };
-    var names = Module.rnUrls.get(r) ? null : Module.rnZ.files[r];     // a blob: of the page (web/opfs.js) wins
+    var names = Module.rnUrls.get(r) ? null : Module.rnZ.files[r];     // a blob: of the page wins
     if (names) {
-        // Gzip pieces: the browser decodes them (Content-Encoding). This worker keeps its last rnZcap (24, 8 on a phone), so the guest's 256 KB
-        // blocks of one piece cost one request.
+        // Gzip pieces: the browser decodes them (Content-Encoding). This worker keeps its last rnZcap (24, 8 on a phone) in
+        // SharedArrayBuffer slots of one piece each, reused on eviction, so the guest's 256 KB blocks of one piece cost one request.
         var P = Module.rnZ.piece, done = 0;
         while (done < n) {
             var at = off + done, k = Math.floor(at / P), name = names[k], piece = Module.rnZc.get(name);
             if (!name) break;
             if (piece) Module.rnZc.delete(name);
             else {
-                var x = get('/game-z/' + name + '.gz', null, x => x.status === 200);
-                if (!x) return -1;
-                piece = new Uint8Array(x.response);
-                if (Module.rnZc.size >= (Module.rnZcap || 4)) Module.rnZc.delete(Module.rnZc.keys().next().value);
+                var slot = null;
+                if (Module.rnZc.size >= (Module.rnZcap || 4)) { var old = Module.rnZc.keys().next().value; slot = Module.rnZc.get(old); Module.rnZc.delete(old); }
+                slot = slot ? new Uint8Array(slot.buffer) : new Uint8Array(new SharedArrayBuffer(P));
+                var got = get('/game-z/' + name + '.gz', null, slot);
+                if (got < 0) return -1;
+                piece = slot.subarray(0, got);
             }
             Module.rnZc.set(name, piece);
             var a = piece.subarray(at - k * P, Math.min(piece.length, at - k * P + n - done));
@@ -401,11 +438,7 @@ EM_JS(int, web_read, (const char *real, double off, uint8_t *dst, int n), {
         return done;
     }
     var url = Module.rnUrls.get(r) || '/' + r.split('/').map(encodeURIComponent).join('/');
-    var x = get(url, 'bytes=' + off + '-' + (off + n - 1), x => x.status === 206 || (x.status === 200 && x.response.byteLength >= off + n));
-    if (!x) return -1;
-    var a = x.status === 206 ? new Uint8Array(x.response) : new Uint8Array(x.response, off, n);
-    HEAPU8.set(a, dst);
-    return a.length;
+    return get(url, 'bytes=' + off + '-' + (off + n - 1), HEAPU8.subarray(dst, dst + n));
 });
 #endif
 
@@ -1061,6 +1094,7 @@ static void pre_parse(void) {     // the caller claimed pre_need_parse; blk_mu n
     pthread_mutex_unlock(&blk_mu);
     pthread_mutex_lock(&hint_mu);
     if (!hint_loaded) {
+        files_load();              // installs Module.rnGet in this worker
         int sz = web_text_fetch("/level_hint.tsv");
         char *t = sz >= 0 ? malloc((size_t)sz + 1) : NULL;
         int n = t ? web_text_copy(t, sz + 1) : -1;
@@ -1255,14 +1289,9 @@ EM_JS(int, pk_fetch, (const char *url, uint8_t *dst, int cap), {
     if (p && p[u]) u = p[u];
     dst >>>= 0;
     for (var t = 0; t < 4; t++) {
-        try {
-            var x = new XMLHttpRequest();
-            x.open('GET', u, false);
-            x.responseType = 'arraybuffer';
-            x.send();
-            if (x.status === 200 && x.response.byteLength <= cap) { HEAPU8.set(new Uint8Array(x.response), dst); return x.response.byteLength; }
-            err('files: ' + u + ': HTTP ' + x.status + ', ' + (x.response ? x.response.byteLength : 0) + ' B, try ' + (t + 1));
-        } catch (e) { err('files: ' + u + ': ' + e.message + ', try ' + (t + 1)); }
+        var got = Module.rnGet(u, null, 0, HEAPU8.subarray(dst, dst + cap), 1);
+        if (got >= 0) return got;
+        err('files: ' + u + ': HTTP ' + Module.rnGetSt + ', ' + got + ', try ' + (t + 1));
         try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 300 << t); } catch (e) {}
     }
     return -1;
@@ -1640,7 +1669,7 @@ int64_t gf_read(int id, uint64_t off, uint8_t *dst, uint32_t n) {
 #else
     if (fseeko(g->f, (off_t)off, SEEK_SET)) return -1;
     int64_t got = (int64_t)fread(dst, 1, n, g->f);
-    // The maintainer's archives have 64 KB-aligned all-zero blocks (census/ras/zero_runs.json): flag every read that
+    // The OWNER's archives have 64 KB-aligned all-zero blocks (census/ras/zero_runs.json): flag every read that
     // returns only zeros from a .ras, so a later trap can be told apart from a port bug (blocked-by-data).
     if (got >= 64 && strlen(g->real) > 4 && !strcasecmp(g->real + strlen(g->real) - 4, ".ras")) {
         int64_t k = 0;

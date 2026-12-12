@@ -246,7 +246,8 @@ def verify_live(base_url, dist=None, compare_dist=False):
     check(f'GET /{js_rel} (immutable)', st == 200 and len(js_body) > 1000 and cc == YEAR.split(': ', 1)[1],
           err or f'status={st} bytes={len(js_body)} cache={cc or "?"}')
 
-    m = re.search(r'fetch\(\'/((?:game|img)-files\.[0-9a-f]+\.json)\'\)', idx_body.decode('utf-8', 'replace'))
+    # The quoted path, not fetch(...): the page wraps its fetches (mpFetch), as tools/build_public.py rewrites them.
+    m = re.search(r"'/((?:game|img)-files\.[0-9a-f]+\.json)'", idx_body.decode('utf-8', 'replace'))
     if m:
         st, hdr, body, err = http_req(base + '/' + m[1], headers=auth)
         cc = hdr.get('cache-control', '')

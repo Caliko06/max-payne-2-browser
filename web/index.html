@@ -85,6 +85,18 @@ document.documentElement.dataset.device = MP_DEVICE;
     background: radial-gradient(ellipse at 50% 42%, #1a0d0c 0%, var(--ink) 55%, #000 100%); color: var(--paper2);
     opacity: 1; transition: opacity 300ms var(--E-std); user-select: none; -webkit-user-select: none; }
   #boot.off { opacity: 0; pointer-events: none; }
+  /* An Android app's built-in browser (coiNotice): the way out, over everything. Buttons press at scale(.97) in 120 ms. */
+  #coi { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+    background: var(--ink, #0b0c0b); color: var(--on, #f3efe6); font: 600 16px/1.45 var(--font, system-ui); text-align: center; }
+  #coi .c-in { width: min(480px, 100%); }
+  #coi h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; }
+  #coi .c-acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+  #coi .c-acts > * { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 2px solid currentColor; background: none;
+    color: inherit; font: inherit; text-decoration: none; cursor: pointer; transition: transform 120ms ease-out; }
+  #coi .c-acts > :first-child { background: var(--red, #c40000); border-color: var(--red, #c40000); }
+  #coi .c-acts > :active { transform: scale(.97); }
+  #coi .c-acts > :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { #coi .c-acts > * { transition: none; } #coi .c-acts > :active { transform: none; } }
   #boot .b-in { width: min(520px, 100%); text-align: center; }
   #boot h1 { margin: 0; font: 800 clamp(34px, 8vw, 64px)/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--on); }
   #boot h1::after { content: ""; display: block; width: 56px; height: 2px; margin: 14px auto 0; background: var(--red); animation: b-pulse 1.6s ease-in-out infinite; }
@@ -187,6 +199,43 @@ function line(s, cls = '') {
 addEventListener('keydown', e => { if (e.code === 'F2') document.body.classList.toggle('dbg'); });
 addEventListener('error', e => line(`JS error: ${e.message} at ${e.filename}:${e.lineno}`, 'stop'));
 addEventListener('unhandledrejection', e => line(`JS rejection: ${e.reason?.stack || e.reason}`, 'stop'));
+// Boot downloads on a weak network (Max Payne 1 4b66058: 216 'Failed to fetch' / 'Load failed' stops in 15 h). mpFetch: a network
+// error or a 408/429/5xx is asked again after 400, 1200, 2500 ms; any other status is the answer. mpNetRetry: the whole request
+// and its body again when the body broke after the headers ('WebAssembly compilation aborted: Network error').
+const mpNetErr = e => e?.name === 'TypeError' || e?.name === 'AbortError' || /network|load failed|failed to fetch|aborted/i.test(e?.message || '');
+const mpWait = i => new Promise(ok => setTimeout(ok, [400, 1200, 2500][i]));
+async function mpFetch(url, opts) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, opts);
+      if (r.ok || i === 3 || (r.status < 500 && r.status !== 408 && r.status !== 429)) return r;
+    } catch (e) { if (i === 3) throw e; }
+    await mpWait(i);
+  }
+}
+function coiNotice() {
+  const intent = `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=${location.protocol.replace(':', '')};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+  const box = document.createElement('div');
+  box.id = 'coi'; box.setAttribute('role', 'alert');
+  box.innerHTML = '<div class="c-in"><h2>Open in Chrome</h2><p>This app\'s built-in browser cannot run the game. Open this page in Chrome.</p>'
+    + '<div class="c-acts"><a></a><button type="button">Copy link</button></div></div>';
+  const [a, b] = box.querySelectorAll('.c-acts > *');
+  a.href = intent; a.textContent = 'Open in Chrome';
+  b.addEventListener('click', () => {
+    const done = ok => { b.textContent = ok ? 'Link copied' : location.href; };
+    const legacy = () => { const t = Object.assign(document.createElement('textarea'), { value: location.href }); document.body.append(t); t.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok; };
+    (navigator.clipboard?.writeText(location.href) || Promise.reject()).then(() => done(true), () => done(legacy()));
+  });
+  document.body.append(box);
+  a.focus();
+}
+async function mpNetRetry(fn) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); } catch (e) { if (i === 3 || !mpNetErr(e)) throw e; }
+    await mpWait(i);
+  }
+}
 </script>
 <script src="gate_lines.js"></script>
 <script src="crash.js"></script>
@@ -203,8 +252,47 @@ addEventListener('unhandledrejection', e => line(`JS rejection: ${e.reason?.stac
 <script src="out/maxpayne2.js"></script>
 <script>
 function instantiateStreamingSupported() { try { return typeof WebAssembly.compileStreaming === 'function'; } catch (e) { return false; } }
+// Requests of the guest threads (host/files.c Module.rnGet): a worker posts {mpFetch} and waits on sig; this thread, which
+// returns to its event loop every frame, fetches, copies the body into the worker's buffer (wasm memory or a slot), detaches
+// it and wakes the worker. A sync XHR in the worker leaked 141 MB per level reload (Max Payne 1 34abd05). sig: [done, bytes, status].
+// Pool witness (Max Payne 1 web/index.html): a pthread past the preloaded pool is created lazily, and a thread that blocks
+// on it (Atomics.wait) before the worker loads hangs the game with no error. The STOP line fails every gate (web/gate_lines.js).
+let rnPthreads = 0;
+window.Worker = class extends Worker {
+  constructor(url, opts) {
+    super(url, opts);
+    if (opts?.name !== 'em-pthread') return;
+    const cap = window.rnPool || 8;                           // the boot below sets it; 8 = build.py PTHREAD_POOL_SIZE fallback
+    if (++rnPthreads > cap) line(`STOP threads: pool exceeded, worker ${rnPthreads} past rnPool ${cap}`, 'stop');
+    this.addEventListener('message', rnFetchRelay);
+  }
+};
+async function rnFetchRelay(e) {
+  const d = e.data;
+  if (!d || !d.mpFetch) return;
+  e.stopImmediatePropagation();
+  let st = 0, n = -1;
+  try {
+    const r = await fetch(d.u, d.range ? { headers: { Range: d.range } } : undefined);
+    st = r.status;
+    const b = await r.arrayBuffer(), from = st === 200 && d.range ? d.off : 0, len = b.byteLength;
+    n = d.text ? (st === 200 ? len : -2) : st !== 200 && st !== 206 ? -2 : d.exact && (st !== 200 || len > d.cap) ? -2
+      : d.range && st === 200 && len - from < d.cap ? -2 : !d.range && d.buf && len > d.cap ? -2 : d.buf ? Math.min(len - from, d.cap) : 0;
+    if (n > 0 && n <= d.cap) new Uint8Array(d.buf, d.at, n).set(new Uint8Array(b, from, n));
+    try { b.transfer?.(0); } catch {}
+  } catch {}
+  Atomics.store(d.sig, 1, n);
+  Atomics.store(d.sig, 2, st);
+  Atomics.store(d.sig, 0, 1);
+  Atomics.notify(d.sig, 0);
+}
 (async () => {
-  if (!crossOriginIsolated) throw new Error('not cross-origin isolated (serve with web/serve.py: COOP/COEP)');
+  if (!crossOriginIsolated) {
+    // An app's built-in browser (Instagram, Facebook, TikTok on Android) gets the headers and never isolates (Max Payne 1: 2,066
+    // stops in 15 h). An intent: link hands the same URL to Chrome, or to the default browser without Chrome (browser_fallback_url).
+    if (/Android/i.test(navigator.userAgent) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) coiNotice();
+    throw new Error('not cross-origin isolated (serve with web/serve.py: COOP/COEP)');
+  }
   const q = new URLSearchParams(location.search);
   // One wasm binary (-sINITIAL_MEMORY=256MB -sMAXIMUM_MEMORY=1920MB), five memory rungs.
   // Desktop stays full (1920 MB, 1024x768, 60 fps). Phones default to compact (512 MB, 30 fps, touch HUD) and step down
@@ -273,14 +361,23 @@ function instantiateStreamingSupported() { try { return typeof WebAssembly.compi
   const memMb = forcedMb >= 256 && forcedMb <= 1920 ? forcedMb : prof.mb;
   line(`[boot] device=${window.MP_DEVICE} profile=${profileName} wasm=${memMb} MB${memTry.length ? ' (refused ' + memTry.join(',') + ' MB)' : ''}`, 'dim');
   // The engine compiles while the guest images, game index and pack table download in parallel (zero serial RTT waterfall).
-  const wasmR = window.MPLoad ? MPLoad.wasm(fetch('out/maxpayne2.wasm')) : fetch('out/maxpayne2.wasm');   // MPLoad counts bytes on a clone; compileStreaming gets this response untouched
-  const wasmP = instantiateStreamingSupported() ? WebAssembly.compileStreaming(wasmR)
-                                               : wasmR.then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b));
+  const wasmR = window.MPLoad ? MPLoad.wasm(mpFetch('out/maxpayne2.wasm')) : mpFetch('out/maxpayne2.wasm');   // MPLoad counts bytes on a clone; compileStreaming gets this response untouched
+  const wasmP = (instantiateStreamingSupported() ? WebAssembly.compileStreaming(wasmR)
+                                                : wasmR.then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)))
+    .catch(e => {
+      if (!mpNetErr(e)) throw e;      // a bad module is the answer; a body that broke is fetched again, whole
+      line(`[boot] wasm download broke (${e?.message || e}), fetching it again`, 'dim');
+      return mpNetRetry(async () => {
+        const x = await mpFetch('out/maxpayne2.wasm');
+        if (!x.ok) throw new Error('maxpayne2.wasm: HTTP ' + x.status);
+        return WebAssembly.compile(await x.arrayBuffer());
+      });
+    });
   wasmP.catch(e => line('STOP wasm compile: ' + (e?.message || e), 'stop'));
   // Start /game-files.json, /packs.tsv and /img-files.json alongside the wasm instead of awaiting serially.
-  const srvP = fetch('/game-files.json').then(r => r.ok ? r.json() : null).catch(() => null);
-  const packsTsvP = fetch('/packs.tsv').then(r => r.ok ? r.text() : '').catch(() => '');
-  const imgListP = fetch('/img-files.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  const srvP = mpNetRetry(() => mpFetch('/game-files.json').then(r => r.ok ? r.json() : null)).catch(() => null);
+  const packsTsvP = mpNetRetry(() => mpFetch('/packs.tsv').then(r => r.ok ? r.text() : '')).catch(() => '');
+  const imgListP = mpNetRetry(() => mpFetch('/img-files.json').then(r => r.ok ? r.json() : null)).catch(() => null);
   const gameSourceP = srvP.then(srv => {
     if (!srv) throw new Error('missing /game-files.json: this server holds no game');
     return { game: null, mode: 'server', stamp: `server|${srv.length}|${srv.reduce((n, e) => n + (e[1] || 0), 0)}` };
@@ -307,6 +404,7 @@ function instantiateStreamingSupported() { try { return typeof WebAssembly.compi
   const scr = /^(\d{3,4})x(\d{3,4})$/.exec(q.get('screen') || '');
   if (scr) env.RN_SCREEN = scr[0];
   if (q.get('cheats')) env.RN_CHEATS = q.get('cheats').replace(/[^a-z,]/g, '');
+  if (q.has('debug')) env.RN_DEV = '1';                     // developer hotkeys F3/F4/F6 (host/cheats.c) and the F10 drawer (web/cheats.js)
   for (const kv of (q.get('env') || '').split(',').filter(Boolean)) { const k = kv.indexOf('='); env[kv.slice(0, k)] = kv.slice(k + 1); }
   const [sw, sh] = (env.RN_SCREEN || '1024x768').split('x').map(Number);
   const canvas = document.getElementById('screen');
@@ -319,6 +417,7 @@ function instantiateStreamingSupported() { try { return typeof WebAssembly.compi
   // Workers before main(): proxied main, the game's 2nd guest thread (CreateThread 0x12e094f6 in the native log), the
   // mixer, up to 4 level prefetch workers (host/files.c); 2 spare on desktop, 1 prefetch + 1 spare on compact phone.
   const rnPool = +q.get('pool') || prof.pool;
+  window.rnPool = rnPool;                                       // the pool witness (Worker above) reads it
   // Boot snapshot (docs/snapshot.md). By default this browser keeps its own in OPFS snap/: the first load of a build boots,
   // host/snap.c streams the process state at the menu directly to the OPFS worker (gzip when supported, zero MEMFS /snap.bin)
   // and stores key.json = {wasm ETag, device, profile, this env, the game the guest was booted from, SHA-256 of every file in
@@ -510,9 +609,16 @@ function instantiateStreamingSupported() { try { return typeof WebAssembly.compi
   };
   const fetchImgs = async () => {
     warmBootPack();
-    const imgs = (await imgListP) || await (await fetch('/img-files.json')).json();
+    const imgs = (await imgListP) || await mpNetRetry(async () => (await mpFetch('/img-files.json')).json());
     window.MPLoad?.imgs(imgs.length, imgs.reduce((a, e) => a + (e[1] || 0), 0));
-    const d = await Promise.all(imgs.map(async ([n, , u]) => { const b = new Uint8Array(await (await fetch(u || ('/img/' + n))).arrayBuffer()); window.MPLoad?.img(b.length); return [n, b]; }));
+    const d = await Promise.all(imgs.map(async ([n, , u]) => {
+      const b = await mpNetRetry(async () => {
+        const x = await mpFetch(u || ('/img/' + n));
+        if (!x.ok) throw new Error(n + ': HTTP ' + x.status);
+        return new Uint8Array(await x.arrayBuffer());
+      });
+      window.MPLoad?.img(b.length); return [n, b];
+    }));
     line(`[boot] ${d.length} guest images, ${(d.reduce((a, [, b]) => a + b.length, 0) / 1048576).toFixed(1)} MB`, 'dim');
     return d;
   };
@@ -540,10 +646,20 @@ function instantiateStreamingSupported() { try { return typeof WebAssembly.compi
         const t = performance.now();
         const mod = await wasmP;
         const inst = await WebAssembly.instantiate(mod, imports);
+        try { sessionStorage.removeItem('mp.skew'); } catch {}
         tInst = performance.now() - t;
         line(`[boot] wasm instantiated in ${tInst.toFixed(0)} ms (${((performance.now() - t0) / 1000).toFixed(2)} s into the page)`);
         ok(inst, mod);
-      })().catch(e => line('STOP wasm load: ' + (e?.message || e), 'stop'));
+      })().catch(e => {
+        const m = 'STOP wasm load: ' + (e?.message || e);
+        line(m, 'stop');
+        // 'Import #38 "a" "M": function import requires a callable': maxpayne2.js and maxpayne2.wasm of two builds (a cached old
+        // page whose wasm the CDN answered with the new bytes). Refetch the page past the cache and reload, once per tab
+        // (sessionStorage mp.skew, cleared by a good instantiate): never a loop.
+        let again = false;
+        try { again = !sessionStorage.getItem('mp.skew') && (e?.name === 'LinkError' || /requires a callable|Import #\d+/.test(m)); if (again) sessionStorage.setItem('mp.skew', '1'); } catch {}
+        if (again && !navigator.webdriver) fetch(location.href, { cache: 'reload' }).catch(() => {}).finally(() => location.reload());
+      });
       return {};
     },
     rnSaveFailed: what => line('save ' + what, 'stop'),

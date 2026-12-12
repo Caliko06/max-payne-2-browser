@@ -1,6 +1,7 @@
 // Proof that each item of the in-game Cheats menu does what it says: boots a level, drives the pause menu with real keys, reads guest RAM.
 // Usage: node tools/cheatfx.mjs <url ?level=..> <tag> <step>...   steps: wait:ms | key:Name | hold:Key:ms (DIK char keys, W A S D E R Space) | click | rd:<label> (print player state) |
-//   menu:<n> (Escape, Down x7, Enter, Down x n, Enter, Escape x3 back to the game) | raw:<label> (dump player struct) | script:<line> | ctrl (wait for control)
+//   menu:<n> (Escape, Down x7, Enter = the warning page 600, Enter = its 'I understand' item -> the list 601, Down x n, Enter, Escape back to
+//   the game) | raw:<label> (dump player struct) | script:<line> | ctrl (wait for control) | pick:<i>,<j>.. (menu items by index) | reload[:<url>] (the page again, or url, same browser and saves)
 // Out: build/logs/cheatfx_<tag>.log (console + [fx] rows), build/shots/cheatfx_<tag>_*.png. Guest layout: tools/gameplay/probe.mjs MEM.
 import { createRequire } from 'node:module';
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -30,6 +31,8 @@ await page.addInitScript(() => {
     const ms = u32(0x556738 + 0xa8); if (!ms) return { mode: 'boot' };
     const act = u32(ms + 0x19), vt = act ? u32(act) : 0;
     const mode = vt === 0x4ed024 ? 'game' : vt === 0x4e9c34 ? 'menu' : vt === 0x4eea24 ? 'novel' : 'other';
+    // Menu page (host/cheats.c menu_poll): [mode+0xa9] page, +0xc id, +0x2e item count, +0x3a focused item.
+    if (mode === 'menu') { const pg = u32(act + 0xa9); return { mode, id: pg ? u32(pg + 0xc) : 0, count: pg ? u8(pg + 0x2e) : 0, focus: pg ? u8(pg + 0x3a) : 0 }; }
     if (mode !== 'game') return { mode };
     const pw = u32(act + 0x10a8), P = pw ? u32(pw + 4) : 0, s = { mode, pend: u32(act + 0xe8), camPath: u8(0x121a7aa0), ctrl: u8(act + 0x124c) };
     if (!P) return s;
@@ -52,7 +55,7 @@ const shot = async w => { const p = `build/shots/cheatfx_${tag}_${w}.png`; await
 await page.goto(url);
 const box = await page.locator('#screen').boundingBox();
 await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-let prev = null;
+let prev = null, menuPass = 0;
 for (const st of steps) {
   const [k, ...r] = st.split(':'), v = r.join(':');
   if (k === 'wait') await page.waitForTimeout(+v);
@@ -71,10 +74,22 @@ for (const st of steps) {
   else if (k === 'shot') await shot(v);
   else if (k === 'menu') {
     await key('Escape'); const m = await waitFor(s => s.mode === 'menu', 5000); note('[fx] pause menu ' + (m ? 'up' : 'NOT UP'));
-    for (let i = 0; i < 7; i++) await key('Down'); await key('Enter'); await page.waitForTimeout(500);
-    for (let i = 0; i < +v; i++) await key('Down'); await shot('menu' + v); await key('Enter'); await page.waitForTimeout(500);
-    for (let i = 0; i < 4; i++) { if ((await rd())?.mode === 'game') break; await key('Escape'); await page.waitForTimeout(500); }
+    // The game's menu keeps the last focused item: walk Down from the focus it reports to item `to`, a real key per step.
+    const focusOn = async to => { for (let i = 0; i < 24; i++) { const s = await rd(); if (!s || s.mode !== 'menu' || s.focus === to) return s; await key('Down'); } return rd(); };
+    const at = async () => { const s = await rd(); return s ? `page ${s.id} focus ${s.focus}/${s.count}` : '?'; };
+    await focusOn(7); note('[fx] root ' + await at()); await key('Enter'); await page.waitForTimeout(500);
+    note('[fx] warning ' + await at()); await shot('warn' + (++menuPass)); await focusOn(0); await key('Enter'); await page.waitForTimeout(500);
+    note('[fx] list ' + await at()); await focusOn(+v); await shot('menu' + v + '_' + menuPass); await key('Enter'); await page.waitForTimeout(500);
+    for (let i = 0; i < 5; i++) { if ((await rd())?.mode === 'game') break; await key('Escape'); await page.waitForTimeout(500); }
     const g = await waitFor(s => s.mode === 'game' && s.P, 8000); note('[fx] back in game ' + !!g);
+  }
+  else if (k === 'reload') { if (v) await page.goto(v); else await page.reload(); const b = await page.locator('#screen').boundingBox(); await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); note('[fx] page reloaded'); }
+  else if (k === 'pick') {     // pick:<i>,<j>..: on the open menu, walk the focus to item i (real Down keys), Enter, then j on the next page
+    for (const to of v.split(',').map(Number)) {
+      for (let i = 0; i < 24; i++) { const s = await rd(); if (!s || s.mode !== 'menu' || s.focus === to) break; await key('Down'); }
+      const s0 = await rd(); await shot(`pick${to}`); await key('Enter'); await page.waitForTimeout(600); const s1 = await rd();
+      note(`[fx] pick ${to}: page ${s0?.id} focus ${s0?.focus}/${s0?.count} -> ${s1?.mode} page ${s1?.id}`);
+    }
   }
   else if (k === 'sendkeys') { for (const kk of v.split(',')) await key(kk); }
 }

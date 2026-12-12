@@ -1,0 +1,38 @@
+# wk check manifest (wasm-kit: bin/wk check . ). Paths are relative to the repo root.
+[project]
+name = "payne2"
+title = "Max Payne 2"
+platform = "pc-x86"
+wasm = "web/out/payne2.wasm"
+
+[check.xhr]                      # sync binary XHR on a pthread goes through a main-thread fetch relay
+host = ["host/*.c"]
+relay = "mpFetch"
+listeners = ["web/index.html"]
+
+[check.blob]                     # Range readers also accept a 200 full body (blob: URLs ignore Range)
+host = ["host/*.c"]
+
+[check.pool]
+host = ["host/*.c"]
+roles = { "host/threads.c" = "guest", "host/dsound.c" = "mixer", "host/files.c" = "prefetch" }
+page = "web/index.html"
+build = "tools/recomp/build.py"
+var = "rnPool"
+
+[check.memory]
+build = "tools/recomp/build.py"
+page = "web/index.html"
+header = "host/host.h"
+wasm = "web/out/payne2.wasm"
+
+# [check.fresh] stays undeclared: the MP2 build writes no input stamp yet, so `--strict-fresh` fails by design
+
+[check.cheats]
+files = ["host/cheats.c"]
+state_fields = ["mask", "auto_weapons"]
+
+[check.opsec]
+
+[check.audit]                    # RSI ledger audit; only these rule ids block, other fail hits print as WARN
+block = ["MP-*"]
